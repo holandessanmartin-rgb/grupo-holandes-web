@@ -338,8 +338,8 @@ function pruebaCorreo() {
 
 /* Lee la hoja Citas: por día, por tipo y visitas programadas vs realizadas.
    Una visita cuenta como realizada si su fecha ya pasó. */
-function statsCitas(filtroPlantel) {
-  var out = { total: 0, porDia: {}, porTipo: {}, programadas: 0, realizadas: 0 };
+function statsCitas(filtroPlantel, telCamp) {
+  var out = { total: 0, porDia: {}, porTipo: {}, porCampana: {}, programadas: 0, realizadas: 0, sinCruce: 0 };
   try {
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Citas');
     if (!sh) return out;
@@ -351,6 +351,24 @@ function statsCitas(filtroPlantel) {
       if (!r[2] && !r[3]) continue;
       if (!matchPlantel(r[7], filtroPlantel)) continue;
       out.total++;
+      /* Cruce cita ↔ campaña: primero por teléfono contra los prospectos
+         dedupados (web + chatbot, telCamp). Si el teléfono no está en ninguna
+         hoja de prospectos, se atribuye por la campaña de la propia cita
+         (UTM de la web) o por su origen (bot). */
+      var tC = normTel(r[3]);
+      var cmC = (telCamp && tC && telCamp[tC]) ? telCamp[tC] : '';
+      if (!cmC) {
+        if (telCamp) out.sinCruce++;   // cita sin teléfono de prospecto en las hojas
+        cmC = canonCampana(r[16]);
+        if (cmC === 'directo') {
+          var viaC = String(r[18] || '').toLowerCase();
+          var tpC = String(r[19] || '').toLowerCase();
+          if (viaC === 'chatbot' || tpC === 'chatbot' || String(r[12] || '').indexOf('Chatbot') >= 0) {
+            cmC = 'Chatbot WhatsApp';
+          }
+        }
+      }
+      out.porCampana[cmC] = (out.porCampana[cmC] || 0) + 1;
       var dia = horaMX(r[0]).slice(0, 10);
       if (dia) out.porDia[dia] = (out.porDia[dia] || 0) + 1;
       var tp = r[19] || 'visita';
@@ -661,7 +679,7 @@ function listaProspectos(p) {
       var obj = { fecha: fecha, nombre: nom, telefono: sbot ? String(telRaw || '') : String(r[3] || ''),
         especialidad: esp, plantel: pl,
         campana: camp, cupon: sbot ? '' : (r[1] || ''),
-        horario: hor, estado: est };
+        horario: hor, estado: est, cita: conCita[tel] ? 1 : 0 };
       if (fEst && est !== fEst) continue;
       if (fPl && !matchPlantel(obj.plantel, fPl)) continue;
       if (fEs && canonEspecialidad(obj.especialidad) !== canonEspecialidad(fEs)) continue;
@@ -993,8 +1011,8 @@ function canonCampana(v) {
 
 function buildStats(filtroPlantel) {
   filtroPlantel = filtroPlantel || '';
-  var out = { total: 0, porDia: {}, porPlantel: {}, porEspecialidad: {}, porCampana: {}, recientes: [],
-              citas: null, inscripciones: null, filtro: filtroPlantel };
+  var out = { total: 0, conCita: 0, porDia: {}, porPlantel: {}, porEspecialidad: {}, porCampana: {},
+              conCitaPorCampana: {}, recientes: [], citas: null, inscripciones: null, filtro: filtroPlantel };
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName('Prospectos');
@@ -1003,6 +1021,20 @@ function buildStats(filtroPlantel) {
        "Leads Chatbot" es UN prospecto — el KPI no lo cuenta dos veces. */
     var vistos = {};
     var recientes = [];   // se mezclan las 2 hojas y se ordenan por fecha
+    /* Teléfonos con al menos 1 cita (hoja Citas): se lee ANTES de los leads
+       para poder marcar "con cita" mientras se recorre cada campaña. */
+    var citasTels = {};
+    try {
+      var shC = ss.getSheetByName('Citas');
+      if (shC) {
+        var vC = shC.getDataRange().getValues();
+        for (var ic = 1; ic < vC.length; ic++) {
+          var tCitas = normTel(vC[ic][3]);
+          if (tCitas) citasTels[tCitas] = true;
+        }
+      }
+    } catch (eCitas) { /* noop */ }
+    var telCamp = {};   // teléfono → campaña (gana la primera ocurrencia)
     var vals = sh.getDataRange().getValues();
     for (var i = 1; i < vals.length; i++) {
       var r = vals[i];
@@ -1019,8 +1051,15 @@ function buildStats(filtroPlantel) {
       out.porEspecialidad[es] = (out.porEspecialidad[es] || 0) + 1;
       var cm = canonCampana(r[16]);
       out.porCampana[cm] = (out.porCampana[cm] || 0) + 1;
+      if (telW) {
+        if (!telCamp[telW]) telCamp[telW] = cm;
+        if (citasTels[telW]) {
+          out.conCita++;
+          out.conCitaPorCampana[cm] = (out.conCitaPorCampana[cm] || 0) + 1;
+        }
+      }
       recientes.push({ fecha: horaMX(r[0]), nombre: r[2], plantel: r[7],
-                       especialidad: es, cupon: r[1] });
+                       especialidad: es, cupon: r[1], cita: !!(telW && citasTels[telW]) });
     }
     /* Leads Chatbot (bot + Meta/CTWA): mismas métricas, columnas propias. */
     var shL = ss.getSheetByName('Leads Chatbot');
@@ -1041,14 +1080,21 @@ function buildStats(filtroPlantel) {
         out.porEspecialidad[esB] = (out.porEspecialidad[esB] || 0) + 1;
         var cmB = canonCampana(b[13] || 'Chatbot WhatsApp');
         out.porCampana[cmB] = (out.porCampana[cmB] || 0) + 1;
+        if (telB) {
+          if (!telCamp[telB]) telCamp[telB] = cmB;
+          if (citasTels[telB]) {
+            out.conCita++;
+            out.conCitaPorCampana[cmB] = (out.conCitaPorCampana[cmB] || 0) + 1;
+          }
+        }
         recientes.push({ fecha: horaMX(b[0]), nombre: b[1], plantel: b[3],
-                         especialidad: esB, cupon: '' });
+                         especialidad: esB, cupon: '', cita: !!(telB && citasTels[telB]) });
       }
     }
     recientes.sort(function (x, y) { return y.fecha < x.fecha ? -1 : 1; });
     out.recientes = recientes.slice(0, 10);
   } catch (err) { out.error = String(err); }
-  out.citas = statsCitas(filtroPlantel);
+  out.citas = statsCitas(filtroPlantel, telCamp);
   out.inscripciones = statsInscripciones(filtroPlantel);
   out.interacciones = statsInteracciones(filtroPlantel);
   out.finanzas = finanzas(filtroPlantel);

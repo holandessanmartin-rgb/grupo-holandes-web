@@ -27,6 +27,7 @@
       <button class="btn-primary btn-sm" id="d-filter">Filtrar</button></div>
     <div class="dash-cards">
       <div class="dash-card"><strong id="d-total">0</strong><span>Prospectos</span></div>
+      <div class="dash-card"><strong id="d-concita">0</strong><span id="d-concita-lbl">Con cita</span></div>
       <div class="dash-card"><strong id="d-citas">0</strong><span>Citas</span></div>
       <div class="dash-card"><strong id="d-visitas">0</strong><span>Visitas realizadas</span></div>
       <div class="dash-card"><strong id="d-insc">0</strong><span>Inscripciones</span></div>
@@ -36,9 +37,16 @@
       <h3>📈 Corte por campaña <span class="muted" id="cut-name"></span></h3>
       <div class="dash-cards" id="cut-kpis"></div>
       <div class="table-wrap"><table class="admin-table"><thead><tr>
-        <th>Fecha</th><th>Nombre</th><th>Plantel</th><th>Especialidad</th><th>Estado</th><th>Cupón</th>
+        <th>Fecha</th><th>Nombre</th><th>Plantel</th><th>Especialidad</th><th>Estado</th><th>Cupón</th><th>Cita</th>
       </tr></thead><tbody id="cut-rows"></tbody></table></div>
       <p class="muted" id="cut-note"></p>
+    </div>
+    <div class="info-card" style="margin-bottom:20px"><h3>🔗 Citas × prospectos por campaña</h3>
+      <p class="muted">Cruce por teléfono entre las hojas Prospectos, Leads Chatbot y Citas — web y chatbot juntos, prospectos sin duplicar.</p>
+      <div class="table-wrap"><table class="admin-table"><thead><tr>
+        <th>Campaña</th><th>Prospectos</th><th>Con cita</th><th>Tasa cita</th><th>Citas</th>
+      </tr></thead><tbody id="cruce-rows"></tbody></table></div>
+      <p class="muted" id="cruce-note"></p>
     </div>
     <div class="info-card" style="margin-bottom:20px"><h3>💰 Finanzas por campaña</h3>
       <p class="muted">Registra inversión en la hoja <strong>Costos</strong> (campaña, canal, monto, inicio, fin, plantel y especialidad opcionales). El costo por etapa se calcula con los prospectos atribuidos a cada campaña.</p>
@@ -73,7 +81,7 @@
         <p class="muted">Se alimenta de la hoja “Inscripciones” (fecha, nombre, plantel, especialidad, cupón).</p></div>
     </div>
     <div class="info-card" style="margin-top:20px"><h3>Últimos registros</h3>
-      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Fecha</th><th>Nombre</th><th>Plantel</th><th>Especialidad</th><th>Cupón</th></tr></thead><tbody id="d-rows"></tbody></table></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Fecha</th><th>Nombre</th><th>Plantel</th><th>Especialidad</th><th>Cupón</th><th>Cita</th></tr></thead><tbody id="d-rows"></tbody></table></div>
       <p><button class="btn-primary btn-sm" id="d-reload">🔄 Actualizar</button> <span class="muted" id="d-ts"></span></p>
     </div>
   </div>
@@ -118,17 +126,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = fin.find(x => String(x.campana).toLowerCase() === camp.toLowerCase());
     const fmt$ = v => v == null ? '—' : '$' + Number(v).toLocaleString('es-MX', { maximumFractionDigits: 2 });
     const n = (s.porCampana || {})[camp] || (row && row.leads) || 0;
+    /* Citas de ESTA campaña: primero el cruce por teléfono (web + chatbot);
+       si la campaña no tiene citas en el cruce, el dato de la hoja Costos. */
+    const crCit = (s.citas || {}).porCampana || {};
+    const nCit = crCit[camp] !== undefined ? crCit[camp] : (row ? row.citas : 0);
+    const nCc = (s.conCitaPorCampana || {})[camp] || 0;
+    const tasaCc = n ? Math.round(1000 * nCc / n) / 10 : 0;
+    const costoCit = (row && nCit) ? +(row.monto / nCit).toFixed(2) : null;
     document.getElementById('cut-kpis').innerHTML = `
       <div class="dash-card"><strong>${n}</strong><span>Prospectos</span></div>
+      <div class="dash-card"><strong>${nCc}</strong><span>Con cita · ${tasaCc}%</span></div>
       <div class="dash-card"><strong>${row ? fmt$(row.monto) : '—'}</strong><span>Inversión</span></div>
       <div class="dash-card"><strong>${row ? fmt$(row.cpl) : '—'}</strong><span>Costo / prospecto</span></div>
-      <div class="dash-card"><strong>${row ? row.citas : '—'}</strong><span>Citas</span></div>
-      <div class="dash-card"><strong>${row ? fmt$(row.costoCita) : '—'}</strong><span>Costo / cita</span></div>
+      <div class="dash-card"><strong>${nCit}</strong><span>Citas</span></div>
+      <div class="dash-card"><strong>${fmt$(costoCit)}</strong><span>Costo / cita</span></div>
       <div class="dash-card"><strong>${row ? row.inscritos : '—'}</strong><span>Inscritos</span></div>
       <div class="dash-card"><strong>${row ? fmt$(row.costoInscrito) : '—'}</strong><span>Costo / inscrito</span></div>
       <div class="dash-card"><strong>${row ? row.conv + '%' : '—'}</strong><span>Conversión</span></div>`;
     const tb = document.getElementById('cut-rows');
-    tb.innerHTML = '<tr><td colspan="6" class="muted">Cargando leads de la campaña…</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" class="muted">Cargando leads de la campaña…</td></tr>';
     document.getElementById('cut-note').textContent = '';
     try {
       const r = await fetch(base + '?action=prospectos&key=' + encodeURIComponent(key) + '&plantel=' + encodeURIComponent(pl || '') + '&campana=' + encodeURIComponent(camp));
@@ -136,12 +152,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (d.ok === false) throw new Error(d.error || 'Error');
       const ps = d.prospectos || [];
       const insc = ps.filter(x => x.estado === 'inscrito').length;
+      const conc = ps.filter(x => x.cita).length;
       tb.innerHTML = ps.map(x =>
-        `<tr><td>${GH.esc(x.fecha)}</td><td>${GH.esc(x.nombre)}</td><td>${GH.esc(x.plantel)}</td><td>${GH.esc(x.especialidad)}</td><td>${GH.esc(x.estado)}</td><td>${GH.esc(x.cupon)}</td></tr>`).join('')
-        || '<tr><td colspan="6" class="muted">Sin prospectos con esta campaña.</td></tr>';
-      document.getElementById('cut-note').textContent = ps.length ? `${ps.length} prospectos · ${insc} inscritos · lista truncada a 5,000` : 'Sin prospectos para esta campaña.';
+        `<tr><td>${GH.esc(x.fecha)}</td><td>${GH.esc(x.nombre)}</td><td>${GH.esc(x.plantel)}</td><td>${GH.esc(x.especialidad)}</td><td>${GH.esc(x.estado)}</td><td>${GH.esc(x.cupon)}</td><td>${x.cita ? '✓' : '—'}</td></tr>`).join('')
+        || '<tr><td colspan="7" class="muted">Sin prospectos con esta campaña.</td></tr>';
+      document.getElementById('cut-note').textContent = ps.length ? `${ps.length} prospectos · ${conc} con cita · ${insc} inscritos · lista truncada a 5,000` : 'Sin prospectos para esta campaña.';
     } catch (e) {
-      tb.innerHTML = '<tr><td colspan="6" class="muted">Error al cargar los prospectos de la campaña.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="7" class="muted">Error al cargar los prospectos de la campaña.</td></tr>';
     }
   }
   function cum(days, map) {
@@ -168,6 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('dir-key-wrap').style.display = 'none';
     document.getElementById('dir-dash').style.display = 'block';
     document.getElementById('d-total').textContent = s.total;
+    const cc = s.conCita || 0;
+    document.getElementById('d-concita').textContent = cc;
+    document.getElementById('d-concita-lbl').textContent = 'Con cita · ' + (s.total ? Math.round(100 * cc / s.total) : 0) + '%';
     document.getElementById('d-citas').textContent = (s.citas || {}).total || 0;
     document.getElementById('d-visitas').textContent = (s.citas || {}).realizadas || 0;
     document.getElementById('d-insc').textContent = (s.inscripciones || {}).total || 0;
@@ -190,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
       data: { labels: Object.keys(s.porCampana), datasets: [{ data: Object.values(s.porCampana), backgroundColor: '#f5a623' }] },
       options: { plugins: { legend: { display: false } } } }));
     document.getElementById('d-rows').innerHTML = (s.recientes || []).map(x =>
-      `<tr><td>${GH.esc(x.fecha)}</td><td>${GH.esc(x.nombre)}</td><td>${GH.esc(x.plantel)}</td><td>${GH.esc(x.especialidad)}</td><td>${GH.esc(x.cupon)}</td></tr>`).join('');
+      `<tr><td>${GH.esc(x.fecha)}</td><td>${GH.esc(x.nombre)}</td><td>${GH.esc(x.plantel)}</td><td>${GH.esc(x.especialidad)}</td><td>${GH.esc(x.cupon)}</td><td>${x.cita ? '✓' : '—'}</td></tr>`).join('');
     const fin = s.finanzas || { campanas: [], global: null };
     const fmt$ = v => v == null ? '—' : '$' + Number(v).toLocaleString('es-MX', { maximumFractionDigits: 2 });
     if (fin.global) {
@@ -205,6 +225,21 @@ document.addEventListener('DOMContentLoaded', () => {
         `<tr><td><strong>${GH.esc(x.campana)}</strong></td><td>${GH.esc(x.canal || '')}</td><td>${fmt$(x.monto)}</td><td>${x.leads}</td><td>${fmt$(x.cpl)}</td><td>${x.citas}</td><td>${fmt$(x.costoCita)}</td><td>${x.visitas}</td><td>${fmt$(x.costoVisita)}</td><td>${x.inscritos}</td><td><strong>${fmt$(x.costoInscrito)}</strong></td><td>${x.conv}%</td></tr>`).join('')
         || '<tr><td colspan="12" class="muted">Sin renglones en la hoja Costos.</td></tr>';
     }
+    /* Cruce citas × prospectos por campaña (web + chatbot, sin duplicados). */
+    const ciX = s.citas || {};
+    const crCamps = new Set([...Object.keys(s.porCampana || {}), ...Object.keys(s.conCitaPorCampana || {}), ...Object.keys(ciX.porCampana || {})]);
+    const crRows = Array.from(crCamps).filter(Boolean).map(k => {
+      const n = (s.porCampana || {})[k] || 0;
+      const c = (s.conCitaPorCampana || {})[k] || 0;
+      const ct = (ciX.porCampana || {})[k] || 0;
+      return { k, n, c, ct, tasa: n ? Math.round(1000 * c / n) / 10 : 0 };
+    }).sort((a, b) => b.n - a.n || b.ct - a.ct);
+    document.getElementById('cruce-rows').innerHTML = crRows.map(x =>
+      `<tr><td><strong>${GH.esc(x.k)}</strong></td><td>${x.n}</td><td>${x.c}</td><td>${x.tasa}%</td><td>${x.ct}</td></tr>`).join('')
+      || '<tr><td colspan="5" class="muted">Sin datos.</td></tr>';
+    document.getElementById('cruce-note').textContent =
+      `${s.total} prospectos · ${cc} con cita · ${ciX.total || 0} citas` +
+      ((ciX.sinCruce || 0) ? ` · ${ciX.sinCruce} sin teléfono en las hojas de prospectos (atribuidas por su propia campaña/origen)` : '');
     renderCorte(s, key, pl).catch(() => {});
     try {
       const camps = new Set([...Object.keys(s.porCampana || {}), ...(fin.campanas || []).map(x => x.campana)]);
@@ -235,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ci = s.citas || { total: 0, porDia: {}, porTipo: {}, programadas: 0, realizadas: 0 };
     const ins = s.inscripciones || { total: 0, porDia: {} };
     charts.push(new Chart(document.getElementById('ch-embudo'), { type: 'bar',
-      data: { labels: ['Prospectos', 'Citas', 'Inscripciones'], datasets: [{ data: [s.total, ci.total, ins.total], backgroundColor: ['#0f3460', '#f5a623', '#1a7f4b'] }] },
+      data: { labels: ['Prospectos', 'Con cita', 'Citas', 'Inscripciones'], datasets: [{ data: [s.total, cc, ci.total, ins.total], backgroundColor: ['#0f3460', '#e10600', '#f5a623', '#1a7f4b'] }] },
       options: { plugins: { legend: { display: false } } } }));
     const cdias = Object.keys(ci.porDia).sort().slice(-30);
     charts.push(new Chart(document.getElementById('ch-citas-dia'), { type: 'bar',
