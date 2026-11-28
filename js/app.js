@@ -642,16 +642,21 @@
     metaUserData(payload);
     try {
       const d = await postAPI('/api/leads', payload);
-      // El servidor respondió que ese teléfono ya registró en las últimas 24 h
-      // (duplicate: true) y devolvió el cupón existente. No se agrega otra fila
-      // a la hoja: cada reenvío inflaba el conteo de "Prospectos" (una persona
+      // La fila de la hoja la escribe AQUÍ el servidor, en el mismo POST
+      // (escribirHoja en server.js): si también la escribiéramos desde el
+      // navegador saldría dos veces. Y si el servidor contestó `duplicate`
+      // (mismo teléfono en las últimas 24 h) no hay fila nueva, igual que
+      // antes: cada reenvío inflaba el conteo de "Prospectos" (una persona
       // llegó a contar 5 veces). El paso 2 del wizard no pasa por aquí —llama
       // a postAPI directo—, así que no se pierde ningún dato de enriquecimiento.
-      if (!d.duplicate) notifySheets('registro', payload, { cupon: d.cupon, via: 'api' });
       return { data: d, via: 'api' };
     } catch (e) {
       await submitNetlify('registro', payload);
-      queueLead(payload);
+      // Este lead NUNCA llegó al servidor: aquí sí hay que escribir la hoja,
+      // o se perdería por completo. Se marca en la cola para que, cuando por
+      // fin entre por /api/leads (flushQueue), el servidor NO la escriba otra
+      // vez — la marca es "ya la escribimos desde el navegador".
+      queueLead({ ...payload, hojaEscrita: true });
       const d = {
         success: true, id: 'netlify-' + Date.now(), cupon: genCoupon(),
         cuponMonto: 100, cuponConcepto: 'Válido por $100 de descuento al agendar tu cita e inscribirte'
@@ -664,9 +669,14 @@
     metaUserData(payload); // mismas coincidencias avanzadas para el evento Schedule
     try {
       const d = await postAPI('/api/citas', payload);
-      notifySheets('citas', { ...payload, tipo: payload.tipo, fechaCita: payload.fecha, horarioCita: payload.horario }, { via: 'api' });
+      // La hoja la escribe el servidor en este mismo POST (escribirHoja en
+      // server.js): aquí solo quedaría la fila doble.
       return { data: d, via: 'api' };
     } catch (e) {
+      // Este POST falló: la cita no quedó en ningún lado, así que la hoja la
+      // escribe el navegador (no hay cola de reintentos para citas, por eso NO
+      // se marca hojaEscrita: si lo hiciéramos y este envío fallara, la cita
+      // no aparecería nunca).
       await submitNetlify('citas', payload);
       notifySheets('citas', { ...payload, tipo: payload.tipo, fechaCita: payload.fecha, horarioCita: payload.horario }, { via: 'netlify' });
       return { data: { success: true, id: 'netlify-' + Date.now() }, via: 'netlify' };

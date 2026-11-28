@@ -310,6 +310,55 @@ function notificarEstadoHoja(lead, previo, auth) {
     body: JSON.stringify(body), signal: AbortSignal.timeout(15000) }).catch(() => {});
 }
 
+/* Aplana igual que `flatten()` de js/app.js: arrays con ", " y objetos como
+   JSON. Code.gs hace appendRow con la lista de COLUMNAS, así que un objeto
+   crudo saldría "[object Object]" en la celda. */
+function flattenHoja(obj) {
+  const out = {};
+  Object.entries(obj || {}).forEach(([k, v]) => {
+    out[k] = Array.isArray(v) ? v.join(', ')
+      : (v && typeof v === 'object' ? JSON.stringify(v) : String(v == null ? '' : v));
+  });
+  return out;
+}
+
+/* Escritura en la hoja desde el SERVIDOR: es el respaldo del envío del
+   navegador (notifySheets en js/app.js).
+   Motivo: el navegador mandaba la fila con fetch(..., mode:'no-cors') y
+   .catch(() => {}). Si el visitante cerraba la pestaña antes de que saliera,
+   un bloqueador cortaba script.google.com o la petición fallaba, la fila se
+   perdía EN SILENCIO y leads.json (que sí se guardaba) quedaba adelante de la
+   hoja: 521 en el panel contra 280 en "Prospectos".
+   Ahora quien escribe la hoja es el servidor, que ya guardó el lead y no se
+   puede ir con la pestaña cerrada. El navegador solo escribe cuando el POST
+   al servidor falla (respaldo netlify) — nunca los dos, o habría doble fila.
+   Fire-and-forget: no bloquea ni puede hacer fallar el guardado del lead.
+   El cuerpo es el mismo que armaría notifySheets() para que Code.gs no cambie. */
+function escribirHoja(form, payload, extra) {
+  if (!SHEETS_URL) return;
+  try {
+    const { campana, consent, ...rest } = payload || {};
+    const cs = consent || {};
+    const body = JSON.stringify({
+      form, ...flattenHoja(rest), campana: campana || null,
+      /* Espejo de privacyVersion() en js/app.js (mismo valor por defecto). */
+      privacy_version: cs.privacyVersion || '2026-09-30',
+      consent_marketing: !!cs.consentMarketing,
+      consent_analytics: !!cs.consentAnalytics,
+      ubicacion_pref: !!cs.ubicacionPref,
+      tutor_autorizado: cs.tutorAutorizado === true ? true : (cs.tutorAutorizado === false ? false : ''),
+      ...(extra || {}),
+      fecha: ahoraMX()
+    });
+    fetch(SHEETS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body, signal: AbortSignal.timeout(15000) })
+      .then(r => { if (!r.ok) console.warn(`[HOJA] escritura rechazada (${form}): HTTP ${r.status}`); })
+      .catch(e => console.warn(`[HOJA] no se pudo escribir (${form}): ${e && e.message || e}`));
+  } catch (e) {
+    console.warn(`[HOJA] no se pudo escribir (${form}): ${e && e.message || e}`);
+  }
+}
+
 /* ---------- http helpers ---------- */
 function sendJSON(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json' });
@@ -828,6 +877,11 @@ async function handleAPI(req, res) {
     };
     leads.push(lead); saveJSON('leads.json', leads);
     console.log(`[LEAD] ${lead.nombre} | ${lead.telefono} | ${lead.especialidad} | ${lead.plantelId} | ${lead.cupon}`);
+    /* La fila de la hoja la escribe AQUÍ el servidor. `hojaEscrita: true` lo
+       manda solo quien ya la escribió por su cuenta (la cola de respaldo de
+       js/app.js y scripts/test_flow.js, que fechas las filas atrás a propósito):
+       sin esa marca saldría dos veces. */
+    if (!b.hojaEscrita) escribirHoja('registro', b, { cupon: lead.cupon, via: 'servidor' });
     return sendJSON(res, 201, { success: true, id: lead.id, cupon: lead.cupon, cuponMonto: lead.cuponMonto, cuponConcepto: lead.cuponConcepto });
   }
 
@@ -1002,6 +1056,10 @@ async function handleAPI(req, res) {
       }
     }
     console.log(`[CITA] ${cita.nombre} | ${cita.tipo} | ${cita.campusId} | ${cita.fecha} ${cita.horario}`);
+    /* Ídem: la fila de la hoja la escribe el servidor. `fechaCita` y
+       `horarioCita` van aparte porque la columna `fecha` es el momento del
+       registro (Code.gs la pisa con la hora actual, igual que notifySheets). */
+    if (!b.hojaEscrita) escribirHoja('citas', b, { fechaCita: b.fecha, horarioCita: b.horario, via: 'servidor' });
     return sendJSON(res, 201, { success: true, id: cita.id });
   }
   if (url.pathname === '/api/citas' && method === 'GET') {

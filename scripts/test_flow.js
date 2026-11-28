@@ -4,8 +4,8 @@
    (prefijo "Test") y deja 5 de ellos con cita agendada. La especialidad
    se elige al azar entre las que ofrece cada plantel.
 
-   Doble escritura, igual que el formulario real:
-     1) POST {BASE}/api/leads y /api/citas  -> dashboard y estadísticas
+   Doble escritura (la hoja ya NO la escribe el formulario real):
+     1) POST {BASE}/api/leads y /api/citas  -> dashboard y estadísticas (y el SERVIDOR escribe la hoja, salvo que el body traiga `hojaEscrita: true`)
      2) POST a la Google Sheet              -> /admin/prospectos lee la hoja
 
    Uso:
@@ -178,7 +178,11 @@ async function main() {
         campana: { source: 'test', medium: 'interno', campaign: 'pruebas', content: '' },
         canalPreferido: 'whatsapp', marketing: true,
         tutorAutorizado: it.edad < 18 ? true : null,
-        consent: consentRec, dispositivo: 'test-flujo'
+        consent: consentRec, dispositivo: 'test-flujo',
+        /* El servidor escribe la hoja él solo; esta marca le dice que no la
+           escriba, para que esta corrida pueda fechar las filas atrás a
+           propósito (postSheet de más abajo). Sin la marca saldrían dobles. */
+        hojaEscrita: true
       };
       let leadId = null, cupon = '';
       try {
@@ -214,7 +218,9 @@ async function main() {
           tipo: pick(TIPOS_CITA), especialidadId: it.espId, campusId: g.plantel.id,
           fecha: ymd(proximaFechaCita()), horario: pick(HORAS_CITA),
           comentarios: COMENTARIO, marketing: true,
-          tutorAutorizado: it.edad < 18 ? true : null, consent: consentRec
+          tutorAutorizado: it.edad < 18 ? true : null, consent: consentRec,
+          /* Ídem: no escribas la hoja, la escribe postSheet más abajo. */
+          hojaEscrita: true
         };
         try {
           await postJSON(BASE + '/api/citas', citaBody);
