@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return code;
     }
 
-    // api.whatsapp.com en lugar de wa.me: la redirección de wa.me degrada los emojis a �
+    // api.whatsapp.com en lugar de wa.me: la redirección de wa.me degrada los emojis a U+FFFD
     function waUrl(sel, lines) {
       const num = (sel.whatsapp || '529512446714').replace(/\D/g, '');
       lines.push('', 'Ref: ' + GH.refCode());

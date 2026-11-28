@@ -1619,10 +1619,10 @@ function repararMigracion() {
 }
 
 /* ================================================================
-   PURGE DE RESIDUOS "Prueba" â€” UNA vez â–¶ purgePruebas
+   PURGE DE RESIDUOS "Prueba" — UNA vez ► purgePruebas
    Borra cualquier fila cuyo nombre contenga "prueba" (en cualquier
-   posiciÃ³n, no distingue mayÃºsculas), tanto en "Prospectos" como en
-   "Leads Chatbot". Deja reporte en View â–¸ Logs.
+   posición, no distingue mayúsculas), tanto en "Prospectos" como en
+   "Leads Chatbot". Deja reporte en View ▸ Logs.
    ================================================================ */
 function purgePruebas() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();

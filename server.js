@@ -1407,7 +1407,7 @@ async function handleAPI(req, res) {
 }
 
 /* ---------- páginas / URLs amigables ---------- */
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'text/xml', '.txt': 'text/plain' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml; charset=utf-8', '.ico': 'image/x-icon', '.xml': 'text/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 
 /* Directorios que el navegador puede leer y archivos sueltos de la raíz.
    ⚠️ Sin esta lista, `resolvePage` devolvía tal cual CUALQUIER archivo con
@@ -1532,7 +1532,7 @@ function respondHTML(res, html) {
   res.end(html);
 }
 function noEncontrada(res) {
-  res.writeHead(404, { 'Content-Type': 'text/html' });
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
   res.end('<h1>404 — Página no encontrada</h1><p><a href="/">Volver al inicio</a></p>');
 }
 
@@ -1735,8 +1735,8 @@ const server = http.createServer((req, res) => {
   }
 
   const page = resolvePage(req.url);
-  if (!page) { res.writeHead(404, { 'Content-Type': 'text/html' }); res.end('<h1>404 — Página no encontrada</h1><p><a href="/">Volver al inicio</a></p>'); return; }
-  if (!servible(page)) { res.writeHead(404, { 'Content-Type': 'text/html' }); res.end('<h1>404 — Página no encontrada</h1><p><a href="/">Volver al inicio</a></p>'); return; }
+  if (!page) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); res.end('<h1>404 — Página no encontrada</h1><p><a href="/">Volver al inicio</a></p>'); return; }
+  if (!servible(page)) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); res.end('<h1>404 — Página no encontrada</h1><p><a href="/">Volver al inicio</a></p>'); return; }
   const filePath = path.normalize(path.join(ROOT, page));
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
   if (filePath.startsWith(DATA_DIR) && path.extname(filePath) !== '.js') { res.writeHead(403); res.end('Forbidden'); return; }
