@@ -755,6 +755,76 @@ const A8 = {
   ]
 };
 
-const ARTICLES = [A1, A2, A3, A4, A5, A6, A7, A8];
+const A9 = {
+  slug: 'grupo-holandes-vs-cedva-cetea',
+  categoria: 'Guías de admisión',
+  fechaISO: '2026-12-04',
+  fechaTexto: '4 de diciembre de 2026',
+  titulo: 'Grupo Holandés vs CEDVA y CETEA: qué ofrece cada escuela',
+  metaTitle: 'Comparativa: Grupo Holandés, CEDVA y CETEA',
+  metaDesc: 'Comparativa de escuelas de mecánica automotriz: Grupo Holandés, CEDVA y CETEA: planteles, especialidades, duración, práctica y reconocimiento oficial.',
+  extracto: 'Qué ofrece cada institución según su sitio oficial: especialidades, duración de la mecánica automotriz, número de planteles, modelo de práctica y reconocimiento de la SEP.',
+  hero: 'villahermosa/5.jpg',
+  heroAlt: 'Estudiantes diagnosticando el sistema eléctrico de una motocicleta con un multímetro durante una clase práctica',
+  body: `
+<p>Estás comparando escuelas de mecánica automotriz y te topaste con <strong>Grupo Holandés</strong>, <strong>CEDVA</strong> y <strong>CETEA</strong>. Las tres enseñan oficio automotriz en el sur y centro de México, pero no son la misma cosa: cambian las especialidades, la duración, la forma de practicar y dónde está el plantel más cercano a ti.</p>
+<p><strong>Respuesta corta:</strong> Grupo Holandés es una escuela de mecánica con 18 planteles + CEMAS y 5 especialidades con RVOE, enfocada en práctica de taller; CETEA es un centro tecnológico especializado en automotriz con planteles en Chiapas y Tabasco; CEDVA es un grupo educativo con más de 40 planteles que ofrece bachillerato, licenciaturas y especialidades de formación para el trabajo. A continuación, qué dice cada uno en su propio sitio.</p>
+
+<h2 id="criterios">Qué comparar antes de decidir</h2>
+<p>Cuando miras tres escuelas lado a lado, casi siempre las diferencias caen en cinco puntos:</p>
+<ul class="mod-list">
+<li>🎯 <strong>Especialidades:</strong> si solo quieres mecánica de autos, o también te interesan diésel, electrónica, motos o una licenciatura.</li>
+<li>⏱️ <strong>Duración:</strong> cuánto tardas en terminar y con qué horario (matutino, vespertino o sabatino).</li>
+<li>📍 <strong>Planteles:</strong> dónde queda el más cercano y si hay sedes fuera de tu estado.</li>
+<li>🔧 <strong>Práctica:</strong> si tocas herramienta desde el primer mes o solo al final de la carrera.</li>
+<li>🎓 <strong>Reconocimiento oficial:</strong> RVOE, incorporación a la SEP o título con validez oficial.</li>
+</ul>
+
+<h2 id="holandes">Grupo Holandés: práctica de taller y 5 especialidades con RVOE</h2>
+<p>Grupo Holandés opera <strong>18 planteles + CEMAS</strong>, 14 de ellos en Oaxaca, con presencia también en Veracruz, Puebla, Guerrero y Tabasco. El modelo es de <strong>clases 90% prácticas sobre vehículos reales</strong>, con plan de estudios por módulos y horarios matutinos, vespertinos y sabatinos.</p>
+<p>Las 5 especialidades con RVOE y su duración oficial son:</p>
+<ul class="mod-list">
+<li>🔧 <strong>Mecánica Automotriz</strong> — 1 año 9 meses (RVOE 14FT259).</li>
+<li>⚡ <strong>Electrónica Automotriz</strong> — 1 año 6 meses (RVOE 16FT329).</li>
+<li>🛢️ <strong>Mecánica Diésel</strong> — 1 año 6 meses (RVOE 16FT330).</li>
+<li>🏍️ <strong>Reparación de Motocicletas</strong> — 1 año 6 meses (RVOE 18FT179).</li>
+<li>🎓 <strong>Licenciatura en Ingeniería Mecánica Automotriz</strong> — 3 años (9 cuatrimestres), en Tule, Xoxocotlán y Huajuapan.</li>
+</ul>
+{{fig:tehuacan/16.jpg | Estudiantes desarmando una motocicleta en el taller del plantel de Tehuacán | La práctica sobre motores y motos reales es el centro del modelo de enseñanza}}
+<p>Si quieres ver el detalle de cada programa, están en <a href="/especialidades">las especialidades</a>, y las sedes en <a href="/planteles">el directorio de planteles</a>.</p>
+
+<h2 id="cetea">CETEA: centro tecnológico especializado en automotriz</h2>
+<p>El Centro Tecnológico de Especialidades Automotrices (CETEA) publica en su sitio una oferta centrada en el sector automotriz. Su especialidad de <strong>Mecánica Automotriz dura 1 año y 3 meses</strong> y está dividida en cinco módulos de tres meses: electricidad automotriz, inyección electrónica, seguridad automotriz, ajuste de motor y chasis. El modelo es <strong>cíclico</strong>: puedes iniciar con cualquier módulo, siempre que curses todos para concluir.</p>
+<p>La modalidad es <strong>presencial</strong>: dos horas de martes a viernes, o un día con horario intensivo el sábado, domingo o lunes. Al terminar, según la propia escuela, puedes tramitar un diploma con validez oficial por su incorporación a la Secretaría de Educación Pública a través de la Dirección General de Centros de Formación para el Trabajo.</p>
+<p>Además de mecánica automotriz, CETEA ofrece electricidad automotriz, autotrónica, hojalatería y pintura, mecánica para motocicletas, electrónica automotriz y electromecánica, así como opciones de bachillerato, universidad y consultoría empresarial. Sus planteles publicados son <strong>Tuxtla Gutiérrez (Chiapas)</strong> y <strong>Villahermosa (Tabasco)</strong>.</p>
+
+<h2 id="cedva">CEDVA: grupo educativo con bachillerato, licenciaturas y técnica</h2>
+<p>CEDVA (Grupo CEDVA) es un grupo educativo con, según su sitio, <strong>más de 40 planteles</strong>. Su oferta combina tres niveles: <strong>bachillerato</strong>, <strong>licenciatura</strong> y <strong>especialidades de formación para el trabajo</strong>.</p>
+<p>En el área automotriz destaca la <strong>Licenciatura en Ingeniería Mecánica Automotriz</strong>, con simulador automotriz, y también publica la Ingeniería en Mecánica Automotriz con especialidad en Vehículos Eléctricos e Híbridos en modalidad en línea. Sus sedes incluyen la Escuela Superior de Ingeniería Mecánica en León y Pachuca, y el Centro Universitario Internacional de México en Oaxaca y Puebla.</p>
+<p>Sobre la práctica, CEDVA indica que se realiza en laboratorios de plantel, talleres especializados o agencias automotrices, <strong>"de acuerdo con la disponibilidad y los convenios vigentes"</strong>.</p>
+
+<h2 id="diferencias">Las diferencias en corto</h2>
+<ul class="mod-list">
+<li>📍 <strong>Cobertura:</strong> Grupo Holandés tiene 18 planteles + CEMAS concentrados en el sur (14 en Oaxaca); CETEA publica 2 planteles (Chiapas y Tabasco); CEDVA supera los 40 planteles en el centro y norte del país, con un plantel en Oaxaca.</li>
+<li>🎯 <strong>Enfoque:</strong> Holandés y CETEA son escuelas de mecánica; CEDVA es un grupo con bachillerato y licenciaturas además de la técnica.</li>
+<li>⏱️ <strong>Duración de mecánica automotriz:</strong> Holandés publica 1 año 9 meses; CETEA publica 1 año 3 meses; CEDVA publica su programa dentro de la licenciatura.</li>
+<li>🔧 <strong>Práctica:</strong> Holandés anuncia 90% de práctica en vehículos reales; CETEA anuncia prácticas desde el inicio, con un módulo por vez; CEDVA anuncia práctica en laboratorios o agencias según convenio.</li>
+<li>🎓 <strong>Reconocimiento:</strong> Holandés trabaja con RVOE por especialidad; CETEA con incorporación a la SEP vía la DGCFt; CEDVA opera como grupo con bachillerato y licenciaturas.</li>
+</ul>
+
+<h2 id="elegir">Cómo elegir según tu caso</h2>
+<p>Si vives en Oaxaca o cerca y quieres <strong>solo mecánica con práctica intensiva</strong>, empieza por los planteles de Grupo Holandés: hay 14 en el estado y el más cercano probablemente te quede a unos minutos. Si estás en Chiapas o Tabasco y te acomoda el modelo de módulos cortos con horario vespertino o intensivo de fin de semana, revisa CETEA. Si además de la técnica buscas <strong>bachillerato o una licenciatura</strong> en un grupo grande, CEDVA entra en la lista.</p>
+<p>La mejor decisión siempre es la misma: <strong>visita el plantel, pregunta por el plan de estudios y mira el taller</strong>. Puedes <a href="/citas">agendar una visita</a> o <a href="/registro">solicitar información</a> sin compromiso.</p>
+`,
+  faq: [
+    { q: '¿Cuánto dura la especialidad de mecánica automotriz en cada escuela?', a: 'Grupo Holandés publica 1 año 9 meses para Mecánica Automotriz (RVOE 14FT259); CETEA publica 1 año y 3 meses, divididos en cinco módulos de tres meses; CEDVA ofrece la formación dentro de su Licenciatura en Ingeniería Mecánica Automotriz, con duración en su plan de estudios.' },
+    { q: '¿Cuántos planteles tiene cada escuela?', a: 'Grupo Holandés opera 18 planteles + CEMAS, 14 de ellos en Oaxaca. CETEA publica dos planteles: Tuxtla Gutiérrez, Chiapas, y Villahermosa, Tabasco. CEDVA declara en su sitio más de 40 planteles, con sedes como León, Pachuca, Oaxaca y Puebla.' },
+    { q: '¿Qué especialidades ofrece Grupo Holandés?', a: 'Cinco con RVOE: Mecánica Automotriz, Electrónica Automotriz, Mecánica Diésel, Reparación de Motocicletas y la Licenciatura en Ingeniería Mecánica Automotriz, todas con plan de estudios por módulos y horarios matutinos, vespertinos y sabatinos.' },
+    { q: '¿Cómo es el modelo de clases de CETEA?', a: 'Su especialidad de Mecánica Automotriz se divide en cinco módulos de tres meses con un enfoque cíclico: puedes empezar por cualquier módulo siempre que curses todos. La asistencia es presencial, dos horas de martes a viernes o un día intensivo el fin de semana.' },
+    { q: '¿Cuál escuela practica más desde el inicio?', a: 'Grupo Holandés anuncia clases 90% prácticas sobre vehículos reales desde el inicio de la especialidad. CETEA anuncia prácticas desde el inicio reforzando cada módulo teórico. CEDVA indica que la práctica ocurre en laboratorios de plantel, talleres o agencias según la disponibilidad y los convenios vigentes.' }
+  ]
+};
+
+const ARTICLES = [A1, A2, A3, A4, A5, A6, A7, A8, A9];
 
 module.exports = { ARTICLES };
