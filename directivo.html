@@ -52,7 +52,7 @@
       <p class="muted">Registra inversión en la hoja <strong>Costos</strong> (campaña, canal, monto, inicio, fin, plantel y especialidad opcionales). El costo por etapa se calcula con los prospectos atribuidos a cada campaña.</p>
       <div class="dash-cards" id="fin-kpis"></div>
       <div class="table-wrap"><table class="admin-table"><thead><tr>
-        <th>Campaña</th><th>Canal</th><th>Inversión</th><th>Prospectos</th><th>CPL</th><th>Citas</th><th>$ / cita</th><th>Visitas</th><th>$ / visita</th><th>Inscritos</th><th>$ / inscrito</th><th>Conv.%</th>
+        <th>Campaña</th><th>Canal</th><th>Inversión</th><th>Prospectos</th><th>CPL</th><th>Citas</th><th>Visitas</th><th>Inscritos</th><th>Conv.%</th>
       </tr></thead><tbody id="fin-rows"></tbody></table></div>
     </div>
     <div class="two-col" style="margin-bottom:20px">
@@ -132,16 +132,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const nCit = crCit[camp] !== undefined ? crCit[camp] : (row ? row.citas : 0);
     const nCc = (s.conCitaPorCampana || {})[camp] || 0;
     const tasaCc = n ? Math.round(1000 * nCc / n) / 10 : 0;
-    const costoCit = (row && nCit) ? +(row.monto / nCit).toFixed(2) : null;
     document.getElementById('cut-kpis').innerHTML = `
       <div class="dash-card"><strong>${n}</strong><span>Prospectos</span></div>
       <div class="dash-card"><strong>${nCc}</strong><span>Con cita · ${tasaCc}%</span></div>
       <div class="dash-card"><strong>${row ? fmt$(row.monto) : '—'}</strong><span>Inversión</span></div>
       <div class="dash-card"><strong>${row ? fmt$(row.cpl) : '—'}</strong><span>Costo / prospecto</span></div>
       <div class="dash-card"><strong>${nCit}</strong><span>Citas</span></div>
-      <div class="dash-card"><strong>${fmt$(costoCit)}</strong><span>Costo / cita</span></div>
       <div class="dash-card"><strong>${row ? row.inscritos : '—'}</strong><span>Inscritos</span></div>
-      <div class="dash-card"><strong>${row ? fmt$(row.costoInscrito) : '—'}</strong><span>Costo / inscrito</span></div>
       <div class="dash-card"><strong>${row ? row.conv + '%' : '—'}</strong><span>Conversión</span></div>`;
     const tb = document.getElementById('cut-rows');
     tb.innerHTML = '<tr><td colspan="7" class="muted">Cargando leads de la campaña…</td></tr>';
@@ -217,13 +214,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const g = fin.global;
       document.getElementById('fin-kpis').innerHTML = `
         <div class="dash-card"><strong>${fmt$(g.monto)}</strong><span>Inversión total</span></div>
-        <div class="dash-card"><strong>${fmt$(g.cpl)}</strong><span>Costo / prospecto</span></div>
-        <div class="dash-card"><strong>${fmt$(g.costoCita)}</strong><span>Costo / cita</span></div>
-        <div class="dash-card"><strong>${fmt$(g.costoVisita)}</strong><span>Costo / visita</span></div>
-        <div class="dash-card"><strong>${fmt$(g.costoInscrito)}</strong><span>Costo / inscrito</span></div>`;
+        <div class="dash-card"><strong>${fmt$(g.cpl)}</strong><span>Costo / prospecto</span></div>`;
       document.getElementById('fin-rows').innerHTML = (fin.campanas || []).map(x =>
-        `<tr><td><strong>${GH.esc(x.campana)}</strong></td><td>${GH.esc(x.canal || '')}</td><td>${fmt$(x.monto)}</td><td>${x.leads}</td><td>${fmt$(x.cpl)}</td><td>${x.citas}</td><td>${fmt$(x.costoCita)}</td><td>${x.visitas}</td><td>${fmt$(x.costoVisita)}</td><td>${x.inscritos}</td><td><strong>${fmt$(x.costoInscrito)}</strong></td><td>${x.conv}%</td></tr>`).join('')
-        || '<tr><td colspan="12" class="muted">Sin renglones en la hoja Costos.</td></tr>';
+        `<tr><td><strong>${GH.esc(x.campana)}</strong></td><td>${GH.esc(x.canal || '')}</td><td>${fmt$(x.monto)}</td><td>${x.leads}</td><td>${fmt$(x.cpl)}</td><td>${x.citas}</td><td>${x.visitas}</td><td>${x.inscritos}</td><td>${x.conv}%</td></tr>`).join('')
+        || '<tr><td colspan="9" class="muted">Sin renglones en la hoja Costos.</td></tr>';
     }
     /* Cruce citas × prospectos por campaña (web + chatbot, sin duplicados). */
     const ciX = s.citas || {};
