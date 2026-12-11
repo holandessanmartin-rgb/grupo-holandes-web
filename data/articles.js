@@ -980,7 +980,7 @@ const A11 = {
 <p>Es una de las especialidades más solicitadas del rubro, y se aprende tocando:</p>
 <ul class="mod-list">
 <li>🏍️ <a href="/especialidades/mecanica-motocicletas">Reparación de Motocicletas</a> — 1 año 6 meses (RVOE 18FT179), con módulos de inyección electrónica Honda/Suzuki, Yamaha/Bajaj y Elite CB190, diagnóstico por escáner y tren motriz.</li>
-<li>🔌 En el <strong>Plantel San Martín</strong> se imparte además un módulo específico de <strong>reparación de ECUs</strong>.</li>
+<li>🔌 Dentro de esa misma especialidad se estudia un módulo de <strong>reparación de ECUs</strong>: se aprende a diagnosticar la computadora de la moto —alimentación, tierra y señales— y a decidir si se repara o se sustituye, en vez de cambiarla a ciegas.</li>
 </ul>
 <p>Las clases son 90% prácticas sobre motos reales, con herramienta proporcionada. Puedes <a href="/citas">agendar una visita sin compromiso</a> para ver el taller y el banco de pruebas en funcionamiento.</p>
 
@@ -992,7 +992,7 @@ const A11 = {
     { q: '¿Por qué mi moto no arranca si tiene gasolina y batería?', a: 'Las causas más comunes son el sensor de cigüeñal (CKP), el sistema de chispa (bujía, bobina), la bomba o el relé de combustible, un fusible o un conector corroído. Antes de cambiar la ECU hay que comprobar que haya combustible, chispa y señales de sensores.' },
     { q: '¿Cómo sé si el sensor de cigüeñal está mal?', a: 'Suele fallar en caliente: la moto arranca fría y se apaga cuando calienta, o pierde potencia de forma intermitente, con código de falla del sensor en el escáner. Se confirma midiendo la resistencia del sensor con un multímetro; se sustituye sin cambiar la ECU.' },
     { q: '¿Se puede reparar o hay que cambiar la ECU?', a: 'Primero se diagnostica: si la ECU no responde al escáner o no envía señal a inyectores y bobina aunque reciba alimentación, tierra y datos de los sensores, está dañada. Muchas fallas sospechosas terminan siendo conectores, fusibles o sensores, no la computadora.' },
-    { q: '¿Dónde aprendo a diagnosticar y reparar ECUs de motos?', a: 'En la especialidad de Reparación de Motocicletas de Grupo Holandés: 1 año 6 meses, RVOE 18FT179, con inyección electrónica multimarca, diagnóstico por escáner y práctica con banco de pruebas. En el Plantel San Martín hay un módulo específico de reparación de ECUs.' }
+    { q: '¿Dónde aprendo a diagnosticar y reparar ECUs de motos?', a: 'En la especialidad de Reparación de Motocicletas de Grupo Holandés: 1 año 6 meses, RVOE 18FT179, con inyección electrónica multimarca, diagnóstico por escáner y práctica con banco de pruebas. El plan de estudios incluye un módulo de reparación de ECUs dentro de la misma especialidad.' }
   ]
 };
 
