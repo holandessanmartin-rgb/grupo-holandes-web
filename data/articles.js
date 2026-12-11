@@ -826,6 +826,307 @@ const A9 = {
   ]
 };
 
-const ARTICLES = [A1, A2, A3, A4, A5, A6, A7, A8, A9];
+/* A10 — Licenciatura en Ingeniería Mecánica Automotriz (guía de admisión).
+   Cierra el hueco de GSC "ingeniería mecánica / ingeniería automotriz"
+   (impresiones sin clics). Datos SOLO oficiales de data/specialties.js
+   (3 años / 9 cuatrimestres, sedes Tule-Xoxocotlán-Huajuapan) y de las
+   infografías del CEMAS en img/planteles/cemas/. Sin precios. */
+const A10 = {
+  slug: 'licenciatura-en-ingenieria-mecanica-automotriz',
+  categoria: 'Guías de admisión',
+  fechaISO: '2026-12-10',
+  fechaTexto: '10 de diciembre de 2026',
+  titulo: 'Licenciatura en Ingeniería Mecánica Automotriz: guía de admisión',
+  metaTitle: 'Licenciatura en Ingeniería Mecánica Automotriz',
+  metaDesc: 'Guía de admisión: qué es la Licenciatura en Ingeniería Mecánica Automotriz, cuánto dura (3 años, 9 cuatrimestres), dónde se estudia y qué documentos necesitas.',
+  extracto: '3 años, 9 cuatrimestres con laboratorio automotriz en cada uno y sedes en Tule, Xoxocotlán y Huajuapan: así es la licenciatura en Ingeniería Mecánica Automotriz.',
+  hero: 'cemas/cemas1.jpeg',
+  heroAlt: 'Infografía del CEMAS con el plan de estudios por cuatrimestres de la Licenciatura en Ingeniería Mecánica Automotriz, de 3 años',
+  body: `
+<p>Si ya te gustaba desarmar cosas de niño y hoy buscas una carrera con los pies en la tierra, la <strong>Licenciatura en Ingeniería Mecánica Automotriz</strong> es el programa superior que conecta el oficio del taller con la ingeniería: diagnóstico avanzado, diseño, manufactura y gestión de un negocio automotriz.</p>
+<p><strong>Respuesta rápida:</strong> dura <strong>3 años (9 cuatrimestres)</strong> con un laboratorio automotriz en cada cuatrimestre, se imparte en tres sedes de Oaxaca —<strong>Santa María del Tule</strong> (donde tiene su sede el CEMAS), <strong>Santa Cruz Xoxocotlán</strong> y <strong>Huajuapan de León</strong>— y para inscribirte necesitas el <strong>bachillerato terminado</strong> junto con tu expediente de documentos.</p>
+
+<h2 id="que-es">Qué es la Licenciatura en Ingeniería Mecánica Automotriz</h2>
+<p>Es una carrera de nivel superior (3 años, 9 cuatrimestres) que forma ingenieros capaces de resolver problemas de vehículo con criterio técnico: no solo diagnosticar y reparar, sino entender <em>por qué</em> falla un sistema, cómo se diseña y cómo se gestiona un taller o una flotilla.</p>
+<p>Se diferencia de una <strong>especialidad técnica</strong> en el alcance: la especialidad (como <a href="/especialidades/mecanica-automotriz">Mecánica Automotriz</a>, de 1 año 9 meses) te forma para el piso de taller desde el primer día; la licenciatura agrega matemáticas, ingeniería, proyectos y administración sobre esa misma base. Por eso muchas personas empiezan por la especialidad y después dan el salto, y otras entran directo a la licenciatura.</p>
+
+<h2 id="plan">Plan de estudios: 9 cuatrimestres con laboratorio</h2>
+<p>El programa avanza cuatrimestre por cuatrimestre, con un laboratorio automotriz en cada uno:</p>
+<ul class="mod-list">
+<li><strong>1er cuatrimestre:</strong> Motores de Combustión Interna.</li>
+<li><strong>2do cuatrimestre:</strong> Chasis.</li>
+<li><strong>3er cuatrimestre:</strong> Electricidad del Automóvil.</li>
+<li><strong>4to cuatrimestre:</strong> Afinación.</li>
+<li><strong>5to cuatrimestre:</strong> Motores Diésel.</li>
+<li><strong>6to cuatrimestre:</strong> Motocicletas.</li>
+<li><strong>7mo cuatrimestre:</strong> Inyección Electrónica.</li>
+<li><strong>8vo cuatrimestre:</strong> Autotrónica.</li>
+<li><strong>9no cuatrimestre:</strong> Híbridos y Eléctricos.</li>
+</ul>
+<p>Nota el recorrido: de lo más mecánico a lo más electrónico. Terminas tocando diagnóstico por computadora, autotrónica y vehículos híbridos y eléctricos, que es hacia donde se mueve el parque vehicular.</p>
+{{fig:cemas/cemas2.jpeg | Infografía con los requisitos de inscripción de la Licenciatura en Ingeniería Mecánica Automotriz en el CEMAS | Requisitos oficiales de inscripción a la licenciatura (original y dos copias)}}
+
+<h2 id="sedes">Dónde se estudia: tres sedes en Oaxaca</h2>
+<p>La licenciatura se imparte en:</p>
+<ul class="mod-list">
+<li>📍 <strong>Plantel Santa María del Tule</strong> — Privada de la Cruz n. 5, C.P. 68297. Aquí tiene su sede el <strong>CEMAS</strong> (Centro Educativo de Mecánica Automotriz del Sureste).</li>
+<li>📍 <strong>Plantel Santa Cruz Xoxocotlán</strong> — Calle Progreso N. 929, C.P. 71230.</li>
+<li>📍 <strong>Plantel Huajuapan de León</strong> — Calle Galeana 25, Colonia Centro.</li>
+</ul>
+<p>Las tres sedes tienen laboratorio automotriz propio. Usa el <a href="/planteles#buscar">buscador de planteles</a> para ver cómo llegar a cada una.</p>
+
+<h2 id="requisitos">Requisitos de inscripción</h2>
+<p>Para la licenciatura sí necesitas el <strong>bachillerato terminado</strong> (a diferencia de las especialidades técnicas, que no lo exigen). Según los requisitos oficiales del CEMAS, tu expediente lleva:</p>
+<ul class="mod-list">
+<li>📄 Acta de nacimiento actualizada</li>
+<li>📄 CURP</li>
+<li>📄 INE del alumno</li>
+<li>📄 Comprobante de domicilio</li>
+<li>📄 INE del tutor</li>
+<li>📄 Certificado médico</li>
+<li>📄 Certificado de bachillerato</li>
+<li>📄 4 fotografías tamaño infantil</li>
+</ul>
+<p>(Original y dos copias en blanco y negro.)</p>
+
+<h2 id="caminos">Licenciatura o especialidad técnica: dos caminos</h2>
+<ul class="mod-list">
+<li><strong>Directo a la licenciatura:</strong> si ya terminaste el bachillerato y quieres el título de ingeniero. 3 años, 9 cuatrimestres.</li>
+<li><strong>Primero la especialidad, después la licenciatura:</strong> entras a una técnica como <a href="/especialidades/mecanica-automotriz">Mecánica Automotriz</a> (1 año 9 meses), sacas el oficio con práctica intensiva y luego continúas con la licenciatura en el mismo grupo, sin cambiar de escuela.</li>
+</ul>
+<p>Las <a href="/especialidades">5 especialidades</a> y la licenciatura conviven en el mismo grupo educativo, con reconocimiento oficial (CCT 20PBT0186W y RVOE por especialidad).</p>
+
+<h2 id="inscripcion">Cómo inscribirte</h2>
+<p>El proceso es sencillo y sin compromiso:</p>
+<ul class="mod-list">
+<li>1️⃣ <a href="/citas">Agenda una visita</a> al plantel más cercano: mira el taller, habla con los instructores y resuelve tus dudas.</li>
+<li>2️⃣ <a href="/registro">Solicita información</a> y te contactamos con los detalles del plan y de la sede que te quede más cerca.</li>
+<li>3️⃣ Reúne tu expediente (los documentos de arriba) y formaliza tu inscripción.</li>
+</ul>
+
+<h2 id="conclusion">En resumen</h2>
+<p>La Licenciatura en Ingeniería Mecánica Automotriz dura 3 años (9 cuatrimestres), tiene laboratorio en cada cuatrimestre, se estudia en Tule (sede del CEMAS), Xoxocotlán o Huajuapan, y pide bachillerato terminado. Es el camino si quieres ir más allá del taller: ingeniería aplicada a los vehículos, con la misma base práctica de todas las formaciones del grupo.</p>
+<p>¿Te late? <a href="/citas">Agenda tu visita</a> o <a href="/registro">solicita información</a> y te contamos cómo viene el siguiente inicio de clases.</p>
+`,
+  faq: [
+    { q: '¿Qué es la Licenciatura en Ingeniería Mecánica Automotriz?', a: 'Es una carrera de nivel superior de 3 años (9 cuatrimestres) que forma ingenieros para diagnosticar, diseñar y gestionar sistemas y negocios automotrices: incluye motores, chasis, electricidad, diésel, motocicletas, inyección electrónica, autotrónica y vehículos híbridos y eléctricos, con laboratorio automotriz en cada cuatrimestre.' },
+    { q: '¿Cuánto dura y cuántos cuatrimestres tiene?', a: '3 años en 9 cuatrimestres, con un laboratorio automotriz en cada uno. El plan avanza de los motores de combustión interna y el chasis hasta la inyección electrónica, la autotrónica y los vehículos híbridos y eléctricos.' },
+    { q: '¿Dónde se imparte la licenciatura?', a: 'En tres sedes de Oaxaca: Plantel Santa María del Tule (donde tiene su sede el CEMAS, Privada de la Cruz n. 5, C.P. 68297), Plantel Santa Cruz Xoxocotlán (Calle Progreso N. 929, C.P. 71230) y Plantel Huajuapan de León (Calle Galeana 25, Colonia Centro).' },
+    { q: '¿Qué necesito para inscribirme?', a: 'Bachillerato terminado y tu expediente: acta de nacimiento actualizada, CURP, INE del alumno, comprobante de domicilio, INE del tutor, certificado médico, certificado de bachillerato y 4 fotografías (original y dos copias en blanco y negro).' },
+    { q: '¿Cuál es la diferencia con la especialidad de Mecánica Automotriz?', a: 'La especialidad de Mecánica Automotriz dura 1 año 9 meses, no pide preparatoria y te forma para el piso de taller desde el primer día. La licenciatura agrega 3 años de ingeniería, matemáticas, proyectos y administración sobre esa misma base. También puedes empezar por la especialidad y después continuar con la licenciatura en el mismo grupo.' }
+  ]
+};
+
+/* A11 — Reparación de ECU de motocicletas (long-tail "moto no arranca":
+   ECU vs sensor de cigüeñal). Evidencia en la fanpage: módulo de
+   Reparación de ECUs (6/dic) y electrónica de motos con banco de pruebas
+   propio (9/dic). Datos de data/specialties.js (Reparación de
+   Motocicletas, RVOE 18FT179). Sin precios. */
+const A11 = {
+  slug: 'reparacion-de-ecu-de-motocicletas',
+  categoria: 'Motos',
+  fechaISO: '2026-12-10',
+  fechaTexto: '10 de diciembre de 2026',
+  titulo: 'Reparación de ECU de motocicletas: cómo diagnosticar la falla',
+  metaTitle: 'Reparación de ECU de Motocicletas: Guía',
+  metaDesc: 'Moto que no arranca o se apaga: cómo distinguir una ECU dañada de un sensor de cigüeñal malo, qué revisar primero y cómo se diagnostica con escáner.',
+  extracto: 'Síntomas de una ECU dañada frente a un sensor de cigüeñal defectuoso, las causas que se revisan antes de culpar a la computadora y cómo se aprende a diagnosticarla.',
+  hero: 'san-martin-oaxaca/motos1.jpeg',
+  heroAlt: 'Tres alumnos revisando una motocicleta en el taller del Plantel San Martín',
+  body: `
+<p>La moto no arranca, o arranca y se apaga a media calle, y lo primero que todo el mundo dice es: <strong>"se fue la ECU"</strong>. A veces sí; muchas veces no. Diagnosticar la <strong>reparación de la ECU de una motocicleta</strong> sin adivinar es la diferencia entre un taller que resuelve y uno que cambia piezas de repuesto hasta que el cliente se rinde.</p>
+<p><strong>Respuesta corta:</strong> antes de condenar la ECU hay que comprobar tres cosas: que haya <strong>combustible</strong>, que haya <strong>chispa</strong> y que los <strong>sensores</strong> le estén mandando señal. El sensor de cigüeñal (CKP) es el que más se confunde con una ECU muerta: falla igual (la moto no arranca), pero se cambia sin cambiar la computadora.</p>
+
+<h2 id="que-es">Qué es la ECU de una motocicleta</h2>
+<p>La <strong>ECU</strong> (unidad de control del motor, por sus siglas en inglés) es la computadora que gobierna el motor. Recibe información de los sensores —posición de la mariposa (TPS), presión del múltiple (MAP), <strong>cigüeñal (CKP)</strong>, temperatura— y decide en cada vuelta cuánto inyectar y cuándo hacer saltar la chispa.</p>
+<p>En las motos modernas la ECU reemplazó al carburador: en lugar de una mezcla que se ajusta a mano, la computadora calcula la dosis exacta de combustible. Por eso, cuando la ECU deja de recibir o de procesar bien una señal, la moto se comporta como si tuviera el encendido viciado: falla al ralentí, pierde potencia o simplemente no arranca.</p>
+
+<h2 id="ecu-vs-ckp">ECU dañada o sensor de cigüeñal: cómo distinguirlos</h2>
+<p>El <strong>sensor de cigüeñal</strong> le dice a la ECU en qué punto está el pistón para sincronizar inyección y encendido. Si falla, la ECU se queda sin sincronía y apaga todo: es una de las fallas más comunes en motos de inyección.</p>
+<ul class="mod-list">
+<li>🔧 <strong>Síntomas de sensor de cigüeñal (CKP) malo:</strong> la moto no arranca en caliente o arranca y se apaga en cuanto calienta; marcha intermitente; pierde potencia sin razón; el escáner marca un código del sensor. Se sustituye sin tocar la ECU.</li>
+<li>🖥 <strong>Síntomas de ECU dañada:</strong> no responde al escáner (no comunica), no llega señal a inyectores ni a la bobina aunque el sensor esté bien, o arrancó después de un chaparrón, una sobretensión o una batería conectada al revés. Antes de cambiarla se comprueba que <strong>le lleguen alimentación, tierra y las señales</strong> de los sensores.</li>
+<li>⚡ <strong>Ojo con el falso positivo:</strong> un conector corroído, un fusible quemado o un relé de la bomba de combustible producen los mismos síntomas que una ECU muerta. El multímetro lo resuelve en minutos.</li>
+</ul>
+
+<h2 id="antes">Qué revisar antes de culpar a la ECU</h2>
+<p>Orden recomendado de diagnóstico:</p>
+<ul class="mod-list">
+<li>🔋 <strong>Batería y carga:</strong> sin voltaje estable, nada arranca bien.</li>
+<li>⛽ <strong>Combustible:</strong> relé y bomba de combustible, presión en el riel, inyector tapado.</li>
+<li>🔌 <strong>Chispa:</strong> bujía, bobina y cable de encendido.</li>
+<li>📡 <strong>Sensores:</strong> sobre todo cigüeñal (CKP) y posición de mariposa (TPS).</li>
+<li>🔌 <strong>Conectores:</strong> oxidosos, sueltos o mojados.</li>
+</ul>
+
+<h2 id="diagnostico">Cómo se diagnostica: escáner, multímetro y banco de pruebas</h2>
+<p>El diagnóstico de electrónica de motos se hace con tres herramientas:</p>
+<ul class="mod-list">
+<li>📡 <strong>Escáner multimarca para motos:</strong> lee códigos de falla, datos en vivo y el estado de los monitores. Un código señala el síntoma, no siempre la causa.</li>
+<li>🔢 <strong>Multímetro:</strong> mide la resistencia del sensor de cigüeñal, la alimentación de la ECU y la presencia de pulsos.</li>
+<li>🧪 <strong>Banco de pruebas:</strong> permite reproducir la falla fuera de la moto, con la ECU y los sensores sobre la mesa. En Grupo Holandés la electrónica de motos se practica con banco de pruebas propio, para que el diagnóstico se demuestre y no se adivine.</li>
+</ul>
+{{fig:tehuacan/17.jpg | Alumnos trabajando la parte trasera de una motocicleta en el taller del plantel de Tehuacán | El diagnóstico en motos empieza por medir, no por cambiar piezas}}
+
+<h2 id="errores">Errores comunes en la reparación</h2>
+<ul class="mod-list">
+<li>❌ Cambiar la ECU "por si acaso" sin comprobar alimentación, tierra y señales primero.</li>
+<li>❌ Comprar una ECU usada sin verificar compatibilidad y programación con la moto.</li>
+<li>❌ Dejar limpio el sensor pero sucio el conector: la falla regresa al mes.</li>
+<li>❌ Ignorar el sistema de carga (estator, regulador/rectificador): una batería que no carga simula una ECU dañada.</li>
+</ul>
+
+<h2 id="aprender">Cómo aprender a reparar ECUs de motocicletas</h2>
+<p>Es una de las especialidades más solicitadas del rubro, y se aprende tocando:</p>
+<ul class="mod-list">
+<li>🏍️ <a href="/especialidades/mecanica-motocicletas">Reparación de Motocicletas</a> — 1 año 6 meses (RVOE 18FT179), con módulos de inyección electrónica Honda/Suzuki, Yamaha/Bajaj y Elite CB190, diagnóstico por escáner y tren motriz.</li>
+<li>🔌 En el <strong>Plantel San Martín</strong> se imparte además un módulo específico de <strong>reparación de ECUs</strong>.</li>
+</ul>
+<p>Las clases son 90% prácticas sobre motos reales, con herramienta proporcionada. Puedes <a href="/citas">agendar una visita sin compromiso</a> para ver el taller y el banco de pruebas en funcionamiento.</p>
+
+<h2 id="conclusion">En resumen</h2>
+<p>Una ECU dañada no es la primera sospecha, es la última: primero combustible, chispa y sensores. El sensor de cigüeñal es el que más se confunde con la computadora, y el escáner más el multímetro son los que separan el diagnóstico de la adivinación. Si te interesa ese tipo de problemas, <a href="/especialidades/mecanica-motocicletas">conoce la especialidad de Reparación de Motocicletas</a>.</p>
+`,
+  faq: [
+    { q: '¿Qué es la ECU de una motocicleta?', a: 'Es la computadora del motor: recibe datos de los sensores (cigüeñal, mariposa, presión, temperatura) y decide cuánto inyectar y cuándo generar la chispa en cada vuelta. En las motos de inyección electrónica reemplaza al carburador.' },
+    { q: '¿Por qué mi moto no arranca si tiene gasolina y batería?', a: 'Las causas más comunes son el sensor de cigüeñal (CKP), el sistema de chispa (bujía, bobina), la bomba o el relé de combustible, un fusible o un conector corroído. Antes de cambiar la ECU hay que comprobar que haya combustible, chispa y señales de sensores.' },
+    { q: '¿Cómo sé si el sensor de cigüeñal está mal?', a: 'Suele fallar en caliente: la moto arranca fría y se apaga cuando calienta, o pierde potencia de forma intermitente, con código de falla del sensor en el escáner. Se confirma midiendo la resistencia del sensor con un multímetro; se sustituye sin cambiar la ECU.' },
+    { q: '¿Se puede reparar o hay que cambiar la ECU?', a: 'Primero se diagnostica: si la ECU no responde al escáner o no envía señal a inyectores y bobina aunque reciba alimentación, tierra y datos de los sensores, está dañada. Muchas fallas sospechosas terminan siendo conectores, fusibles o sensores, no la computadora.' },
+    { q: '¿Dónde aprendo a diagnosticar y reparar ECUs de motos?', a: 'En la especialidad de Reparación de Motocicletas de Grupo Holandés: 1 año 6 meses, RVOE 18FT179, con inyección electrónica multimarca, diagnóstico por escáner y práctica con banco de pruebas. En el Plantel San Martín hay un módulo específico de reparación de ECUs.' }
+  ]
+};
+
+/* A12 — Mecánica diésel: especialidad sin artículo propio (evidencia en la
+   fanpage: 28/nov y 5/dic). Datos SOLO de data/specialties.js (1 año 6
+   meses, RVOE 16FT330, motores Caterpillar/Cummins/Detroit/Perkins/Scania).
+   Sedes de data/campuses.js: Tule, Huajuapan, Tehuacán y Villahermosa. */
+const A12 = {
+  slug: 'mecanica-diesel-que-es',
+  categoria: 'Formación',
+  fechaISO: '2026-12-10',
+  fechaTexto: '10 de diciembre de 2026',
+  titulo: 'Mecánica diésel: qué es y en qué se diferencia de la gasolina',
+  metaTitle: 'Mecánica Diésel: Qué Es y En Qué Se Diferencia',
+  metaDesc: 'Qué es la mecánica diésel: cómo funciona un motor diésel, sus sistemas de inyección y turbo, las fallas más comunes y qué incluye la especialidad de 1 año 6 meses.',
+  extracto: 'Cómo funciona un motor diésel, sus sistemas (inyección, turbo, precalentamiento), las fallas más comunes y qué se aprende en la especialidad de Mecánica Diésel.',
+  hero: 'huajuapan-leon/5.jpg',
+  heroAlt: 'Alumnos y su instructor trabajando un motor en el taller del plantel de Huajuapan de León',
+  body: `
+<p>La <strong>mecánica diésel</strong> es la rama del oficio dedicada a mantener y reparar motores diésel: desde los de una camioneta de trabajo hasta los de carga pesada y maquinaria. Es el terreno donde el torque manda, la inyección trabaja a altas presiones y el diagnóstico no perdona.</p>
+<p><strong>Respuesta corta:</strong> un motor diésel funciona por <strong>compresión e inyección directa</strong>, sin bujías de encendido: el aire se comprime tanto que se calienta y el combustible enciende solo al entrar. Entrega más torque que uno de gasolina y por eso es el estándar en camiones, autobuses y maquinaria pesada. La mecánica diésel aprende a ajustarlos, afinarlos y diagnosticarlos.</p>
+
+<h2 id="diferencia">Diésel vs gasolina: la diferencia de fondo</h2>
+<ul class="mod-list">
+<li>🔥 <strong>Encendido:</strong> el gasolina usa bujías para encender la mezcla; el diésel enciende por la temperatura de la compresión (y usa bujías de <em>precalentamiento</em> solo para arrancar en frío).</li>
+<li>⛽ <strong>Combustible:</strong> el diésel se inyecta directo al cilindro a mucha más presión; de ahí que bomba e inyectores sean el corazón del sistema.</li>
+<li>💪 <strong>Entrega:</strong> más torque a bajas revoluciones. Por eso mueve flotillas, camiones y maquinaria, y por eso su mecánica trabaja piezas más robustas.</li>
+</ul>
+
+<h2 id="sistemas">Los sistemas que revisa un mecánico diésel</h2>
+<ul class="mod-list">
+<li>⛽ <strong>Inyección de alta presión:</strong> bomba, inyectores y riel. Es el sistema que más falla y el que más exige precisión.</li>
+<li>🌀 <strong>Turbocompresor e intercooler:</strong> entrega de aire; si falla, el motor pierde potencia y echa humo.</li>
+<li>🌡 <strong>Precalentamiento:</strong> las bujías de precalentamiento permiten el arranque en frío; una falla típica cuando el clima aprieta.</li>
+<li>🛢 <strong>Filtros de combustible y agua:</strong> el diésel atrae la humedad; el separador de agua es preventivo obligatorio.</li>
+<li>🔌 <strong>Electricidad y sensores:</strong> servicio ligero y pesado, desde la batería hasta los sensores de presión y cigüeñal.</li>
+</ul>
+{{fig:villahermosa/10.jpg | Instructor revisando la culata de un motor sobre la mesa de trabajo del plantel de Villahermosa | Ajuste de motor: revisión de la culata y de sus piezas}}
+
+<h2 id="fallas">Fallas más comunes</h2>
+<ul class="mod-list">
+<li>❌ <strong>No arranca en frío:</strong> precalentamiento defectuoso o baja compresión.</li>
+<li>❌ <strong>Pierde potencia:</strong> filtros tapados, fuga de aire en el sistema de admisión o turbo gastado.</li>
+<li>❌ <strong>Humo excesivo:</strong> inyectores desgastados o aire sucio hacia el motor.</li>
+<li>❌ <strong>Se apaga en marcha:</strong> sensores, regulador de presión o problema eléctrico de servicio pesado.</li>
+</ul>
+
+<h2 id="donde">Dónde se usa (y por qué hay trabajo)</h2>
+<p>El diésel está en <strong>camionetas de trabajo, camiones, autobuses, flotillas de reparto y maquinaria</strong>: todo lo que necesita durar horas cargando. En la especialidad se trabaja con motores reales de marcas como <strong>Caterpillar, Cummins, Detroit Diesel Allison, Perkins y Scania</strong> (incluidos los seres DD15 y DD60).</p>
+
+<h2 id="especialidad">La especialidad de Mecánica Diésel en Grupo Holandés</h2>
+<ul class="mod-list">
+<li>🚚 <strong>Duración:</strong> 1 año 6 meses (6 módulos de 3 meses c/u), con <strong>RVOE 16FT330</strong>.</li>
+<li>🔧 <strong>Módulos:</strong> Ajuste de motor diésel · Afinación de diésel · Electricidad de servicio ligero y pesado · Chasis pesado · Serie 60 · Eurovan.</li>
+<li>🛠 <strong>Modelo:</strong> 90% de práctica sobre motores y unidades reales, herramienta proporcionada y diplomado al finalizar.</li>
+<li>📍 <strong>Planteles:</strong> Santa María del Tule, Huajuapan de León, Tehuacán y Villahermosa. Usa el <a href="/planteles#buscar">buscador de planteles</a> para ubicar el más cercano.</li>
+</ul>
+
+<h2 id="conclusion">En resumen</h2>
+<p>La mecánica diésel es el oficio de los motores que mueven al país: inyección a alta presión, turbo, precalentamiento y electricidad de servicio pesado. Si te llama el mundo de las flotillas y la carga, <a href="/especialidades/mecanica-diesel">conoce el detalle de la especialidad</a> o <a href="/citas">agenda una visita</a> a uno de los cuatro planteles que la imparten.</p>
+`,
+  faq: [
+    { q: '¿Qué es la mecánica diésel?', a: 'Es la rama de la mecánica que mantiene y repara motores diésel: ajuste, afinación, inyección de alta presión, turbo, electricidad de servicio ligero y pesado, y chasis pesado. Se aplica a camionetas de trabajo, camiones, flotillas y maquinaria.' },
+    { q: '¿Qué diferencia hay entre un motor diésel y uno de gasolina?', a: 'El diésel funciona por compresión e inyección directa, sin bujías de encendido: el aire se comprime hasta calentarse y el combustible enciende solo. Entrega más torque y es el estándar en camiones, autobuses y maquinaria pesada.' },
+    { q: '¿Qué fallas tienen los motores diésel?', a: 'Las más comunes: no arranca en frío (precalentamiento o compresión), pérdida de potencia (filtros, fugas de aire o turbo), humo excesivo (inyectores) y apagones en marcha (sensores o presión). El mantenimiento de filtros y separador de agua previene la mayoría.' },
+    { q: '¿Qué se aprende en la especialidad de Mecánica Diésel?', a: 'Ajuste y reconstrucción de motores, afinación de sistemas diésel, electricidad de servicio ligero y pesado, y chasis pesado, trabajando con motores reales como Caterpillar, Cummins, Detroit Diesel Allison, Perkins y Scania. Dura 1 año 6 meses con RVOE 16FT330.' },
+    { q: '¿Dónde se estudia Mecánica Diésel en Grupo Holandés?', a: 'En los plantel Santa María del Tule, Huajuapan de León, Tehuacán y Villahermosa. Las clases son 90% prácticas sobre motores y unidades reales, con herramienta proporcionada durante las clases.' }
+  ]
+};
+
+/* A13 — Electrónica automotriz: especialidad sin artículo propio (evidencia
+   en la fanpage: reel del MOSFET 6/dic y banco de pruebas 9/dic). Datos
+   SOLO de data/specialties.js (1 año 6 meses, RVOE 16FT329, 7 módulos). */
+const A13 = {
+  slug: 'electronica-automotriz-que-es',
+  categoria: 'Formación',
+  fechaISO: '2026-12-10',
+  fechaTexto: '10 de diciembre de 2026',
+  titulo: 'Electrónica automotriz: qué es y qué aprendes en la especialidad',
+  metaTitle: 'Electrónica Automotriz: Qué Es y Qué Aprendes',
+  metaDesc: 'Qué es la electrónica automotriz: sensores, ECU, escáner OBDII, frenos ABS, llaves codificadas y vehículos híbridos. Qué incluye la especialidad de 1 año 6 meses.',
+  extracto: 'Sensores, actuadores, ECU, escáner OBDII y sistemas de seguridad: qué estudia un técnico en electrónica automotriz y cómo se diagnostica un vehículo moderno.',
+  hero: 'huajuapan-leon/11.jpg',
+  heroAlt: 'Alumnos midiendo circuitos con un multímetro en la zona de electricidad del plantel de Huajuapan de León',
+  body: `
+<p>Abre el capó de un auto moderno y ya no ves solo piezas: ves <strong>redes de sensores, computadoras y actuadores</strong>. La <strong>electrónica automotriz</strong> es la especialidad que enseña a leer ese lenguaje: diagnosticar por qué un vehículo no arranca, no frene igual o enciende una lámpara de aviso.</p>
+<p><strong>Respuesta corta:</strong> es la rama que estudia los sistemas electrónicos del vehículo —gestión del motor, inyección, frenos ABS, bolsas de aire, llaves codificadas, alarmas y ahora híbridos y eléctricos— y su diagnóstico con escáner. En Grupo Holandés dura <strong>1 año 6 meses</strong> con <strong>RVOE 16FT329</strong>.</p>
+
+<h2 id="componentes">De qué se compone</h2>
+<ul class="mod-list">
+<li>📡 <strong>Sensores:</strong> cigüeñal, posición de mariposa (TPS), presión (MAP), temperatura, oxígeno. Son los "sentidos" del vehículo.</li>
+<li>⚡ <strong>Actuadores:</strong> inyectores, bobinas, electroválvulas: lo que la ECU manda a mover.</li>
+<li>🖥 <strong>ECU:</strong> la computadora que recibe sensores y decide.</li>
+<li>🔌 <strong>Componentes de potencia:</strong> relés, fusibles y semiconductores como el <strong>MOSFET</strong>, un transistor que conmuta cargas (encendido, inyectores, bombas) de forma rápida y sin contactos mecánicos.</li>
+</ul>
+
+<h2 id="diagnostico">El diagnóstico: escáner OBDII y multímetro</h2>
+<p>El escáner <strong>OBDII multimarcas</strong> es la herramienta central: lee códigos de falla, datos en vivo y monitores del motor, la transmisión, los frenos y las emisiones. Pero un código señala el síntoma, no siempre la causa: llegar al origen de la falla es donde entra el multímetro, el esquema eléctrico y el criterio.</p>
+<p>Ese método —medir, contrastar con el esquema, comprobar— es exactamente lo que se practica en la especialidad, con equipos de diagnóstico computarizado y vehículos reales.</p>
+
+<h2 id="sistemas">Los sistemas que vas a dominar</h2>
+<ul class="mod-list">
+<li>⛽ Inyección electrónica y afinación (OBDII multimarcas).</li>
+<li>🛑 Frenos <strong>ABS, ASR y ESP</strong>: el ABS evita el bloqueo al frenar, el ASR controla la tracción y el ESP estabiliza el vehículo.</li>
+<li>🛟 <strong>Bolsas de aire</strong> y sistemas de seguridad.</li>
+<li>🔑 <strong>Llaves codificadas</strong> e inmovilizador: el auto no arranca sin la llave que reconoce la computadora.</li>
+<li>🚨 <strong>Alarmas</strong> y accesorios.</li>
+<li>🔋 Sistemas eléctricos de <strong>vehículos híbridos y eléctricos</strong>.</li>
+</ul>
+{{fig:villahermosa/14.jpg | Alumno revisando el sistema eléctrico del tablero de un vehículo con un cuaderno de notas | Diagnóstico a bordo: seguir el esquema y medir antes de cambiar piezas}}
+
+<h2 id="por-que">Por qué crece esta especialidad</h2>
+<p>Cada modelo nuevo trae más electrónica: más sensores, más computadoras y más razones para que una lámpara de aviso se encienda. Quien sabe leer un esquema y medir un circuito resuelve lo que el mecánico "de martillo" ya no puede. Por eso la electrónica automotriz es una de las ramas con más salida al taller y a la flotilla.</p>
+
+<h2 id="especialidad">La especialidad de Electrónica Automotriz en Grupo Holandés</h2>
+<ul class="mod-list">
+<li>⚡ <strong>Duración:</strong> 1 año 6 meses, con <strong>RVOE 16FT329</strong>.</li>
+<li>📚 <strong>Módulos:</strong> Electricidad automotriz · Afinación en sistemas de inyección de combustible · Inyección electrónica multimarcas OBDII · Frenos ABS, ASR y ESP · Bolsas de aire · Llaves codificadas · Alarmas.</li>
+<li>🛠 <strong>Modelo:</strong> 90% de práctica con vehículos y módulos reales, equipos de diagnóstico computarizado, herramienta proporcionada y diplomado al finalizar.</li>
+</ul>
+<p>Está disponible en la mayoría de nuestros planteles; revisa la lista en <a href="/especialidades/electronica-automotriz">la ficha de la especialidad</a> y ubica el más cercano con el <a href="/planteles#buscar">buscador de planteles</a>.</p>
+
+<h2 id="conclusion">En resumen</h2>
+<p>La electrónica automotriz es leer y resolver el lado computacional del vehículo: sensores, ECU, escáner OBDII, frenos electrónicos, llaves codificadas e híbridos. Si te interesa el diagnóstico más que el desarme, <a href="/especialidades/electronica-automotriz">conoce el plan completo</a> o <a href="/citas">agenda una visita</a> al taller.</p>
+`,
+  faq: [
+    { q: '¿Qué es la electrónica automotriz?', a: 'Es la rama que estudia los sistemas electrónicos del vehículo —gestión del motor, inyección, frenos ABS, bolsas de aire, llaves codificadas, alarmas y vehículos híbridos— y su diagnóstico con escáner. Se ocupa de sensores, actuadores y computadoras a bordo.' },
+    { q: '¿Qué hace un técnico en electrónica automotriz?', a: 'Diagnostica y repara circuitos y sistemas electrónicos: lee códigos con un escáner OBDII multimarcas, mide con multímetro, sigue esquemas eléctricos y comprueba que sensores y actuadores respondan antes de cambiar piezas.' },
+    { q: '¿Qué es el sistema OBDII?', a: 'Es el protocolo estándar de diagnóstico a bordo: permite leer códigos de falla, datos en vivo y monitores del motor, la transmisión, los frenos y las emisiones con un escáner. Un código señala el síntoma, no siempre la causa.' },
+    { q: '¿Qué son los frenos ABS, ASR y ESP?', a: 'Son sistemas electrónicos de seguridad: el ABS evita el bloqueo de las ruedas al frenar, el ASR controla la tracción al acelerar y el ESP estabiliza el vehículo. Diagnosticarlos y repararlos es parte del plan de estudios.' },
+    { q: '¿Cuánto dura la especialidad de Electrónica Automotriz?', a: '1 año 6 meses con RVOE 16FT329, organizada en 7 módulos: electricidad automotriz, afinación de inyección, inyección electrónica multimarcas OBDII, frenos ABS/ASR/ESP, bolsas de aire, llaves codificadas y alarmas. Es 90% práctica con vehículos reales.' }
+  ]
+};
+
+const ARTICLES = [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10, A11, A12, A13];
 
 module.exports = { ARTICLES };

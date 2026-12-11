@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reparación de ECU de Motocicletas: Guía | Grupo Holandés</title>
+  <link rel="canonical" href="https://grupoholandes.com/blog/reparacion-de-ecu-de-motocicletas">
+  <meta name="description" content="Moto que no arranca o se apaga: cómo distinguir una ECU dañada de un sensor de cigüeñal malo, qué revisar primero y cómo se diagnostica con escáner.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reparación de ECU de motocicletas: cómo diagnosticar la falla | Grupo Holandés">
+  <meta property="og:description" content="Moto que no arranca o se apaga: cómo distinguir una ECU dañada de un sensor de cigüeñal malo, qué revisar primero y cómo se diagnostica con escáner.">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:url" content="https://grupoholandes.com/blog/reparacion-de-ecu-de-motocicletas">
+  <meta property="og:image" content="https://grupoholandes.com/img/planteles/san-martin-oaxaca/motos1.jpeg">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reparación de ECU de motocicletas: cómo diagnosticar la falla | Grupo Holandés">
+  <meta name="twitter:image" content="https://grupoholandes.com/img/planteles/san-martin-oaxaca/motos1.jpeg">
+  <link rel="icon" href="/img/logotipo.png" type="image/png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Reparación de ECU de motocicletas: cómo diagnosticar la falla","description":"Moto que no arranca o se apaga: cómo distinguir una ECU dañada de un sensor de cigüeñal malo, qué revisar primero y cómo se diagnostica con escáner.","image":"https://grupoholandes.com/img/planteles/san-martin-oaxaca/motos1.jpeg","datePublished":"2026-12-10","inLanguage":"es-MX","mainEntityOfPage":"https://grupoholandes.com/blog/reparacion-de-ecu-de-motocicletas","author":{"@type":"Organization","name":"Grupo Holandés"},"publisher":{"@type":"EducationalOrganization","name":"Grupo Holandés","logo":{"@type":"ImageObject","url":"https://grupoholandes.com/img/logotipo.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://grupoholandes.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://grupoholandes.com/blog"},{"@type":"ListItem","position":3,"name":"Reparación de ECU de motocicletas: cómo diagnosticar la falla","item":"https://grupoholandes.com/blog/reparacion-de-ecu-de-motocicletas"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es la ECU de una motocicleta?","acceptedAnswer":{"@type":"Answer","text":"Es la computadora del motor: recibe datos de los sensores (cigüeñal, mariposa, presión, temperatura) y decide cuánto inyectar y cuándo generar la chispa en cada vuelta. En las motos de inyección electrónica reemplaza al carburador."}},{"@type":"Question","name":"¿Por qué mi moto no arranca si tiene gasolina y batería?","acceptedAnswer":{"@type":"Answer","text":"Las causas más comunes son el sensor de cigüeñal (CKP), el sistema de chispa (bujía, bobina), la bomba o el relé de combustible, un fusible o un conector corroído. Antes de cambiar la ECU hay que comprobar que haya combustible, chispa y señales de sensores."}},{"@type":"Question","name":"¿Cómo sé si el sensor de cigüeñal está mal?","acceptedAnswer":{"@type":"Answer","text":"Suele fallar en caliente: la moto arranca fría y se apaga cuando calienta, o pierde potencia de forma intermitente, con código de falla del sensor en el escáner. Se confirma midiendo la resistencia del sensor con un multímetro; se sustituye sin cambiar la ECU."}},{"@type":"Question","name":"¿Se puede reparar o hay que cambiar la ECU?","acceptedAnswer":{"@type":"Answer","text":"Primero se diagnostica: si la ECU no responde al escáner o no envía señal a inyectores y bobina aunque reciba alimentación, tierra y datos de los sensores, está dañada. Muchas fallas sospechosas terminan siendo conectores, fusibles o sensores, no la computadora."}},{"@type":"Question","name":"¿Dónde aprendo a diagnosticar y reparar ECUs de motos?","acceptedAnswer":{"@type":"Answer","text":"En la especialidad de Reparación de Motocicletas de Grupo Holandés: 1 año 6 meses, RVOE 18FT179, con inyección electrónica multimarca, diagnóstico por escáner y práctica con banco de pruebas. En el Plantel San Martín hay un módulo específico de reparación de ECUs."}}]}</script>
+</head>
+<body>
+<div id="gh-header"></div>
+<div class="page-hero"><div class="container">
+  <nav class="art-crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › <a href="/blog">Blog</a> › <span>Motos</span></nav>
+  <h1>Reparación de ECU de motocicletas: cómo diagnosticar la falla</h1>
+  <p class="art-meta">📅 10 de diciembre de 2026 · 🏷 Motos · 📖 4 min de lectura</p>
+</div></div>
+<main class="page-body"><div class="container art-wrap">
+  <nav class="art-toc" aria-label="Índice del artículo"><strong>En este artículo</strong><ul><li><a href="#que-es">Qué es la ECU de una motocicleta</a></li><li><a href="#ecu-vs-ckp">ECU dañada o sensor de cigüeñal: cómo distinguirlos</a></li><li><a href="#antes">Qué revisar antes de culpar a la ECU</a></li><li><a href="#diagnostico">Cómo se diagnostica: escáner, multímetro y banco de pruebas</a></li><li><a href="#errores">Errores comunes en la reparación</a></li><li><a href="#aprender">Cómo aprender a reparar ECUs de motocicletas</a></li><li><a href="#conclusion">En resumen</a></li></ul></nav>
+  <article class="art-body">
+
+<p>La moto no arranca, o arranca y se apaga a media calle, y lo primero que todo el mundo dice es: <strong>"se fue la ECU"</strong>. A veces sí; muchas veces no. Diagnosticar la <strong>reparación de la ECU de una motocicleta</strong> sin adivinar es la diferencia entre un taller que resuelve y uno que cambia piezas de repuesto hasta que el cliente se rinde.</p>
+<p><strong>Respuesta corta:</strong> antes de condenar la ECU hay que comprobar tres cosas: que haya <strong>combustible</strong>, que haya <strong>chispa</strong> y que los <strong>sensores</strong> le estén mandando señal. El sensor de cigüeñal (CKP) es el que más se confunde con una ECU muerta: falla igual (la moto no arranca), pero se cambia sin cambiar la computadora.</p>
+
+<h2 id="que-es">Qué es la ECU de una motocicleta</h2>
+<p>La <strong>ECU</strong> (unidad de control del motor, por sus siglas en inglés) es la computadora que gobierna el motor. Recibe información de los sensores —posición de la mariposa (TPS), presión del múltiple (MAP), <strong>cigüeñal (CKP)</strong>, temperatura— y decide en cada vuelta cuánto inyectar y cuándo hacer saltar la chispa.</p>
+<p>En las motos modernas la ECU reemplazó al carburador: en lugar de una mezcla que se ajusta a mano, la computadora calcula la dosis exacta de combustible. Por eso, cuando la ECU deja de recibir o de procesar bien una señal, la moto se comporta como si tuviera el encendido viciado: falla al ralentí, pierde potencia o simplemente no arranca.</p>
+
+<h2 id="ecu-vs-ckp">ECU dañada o sensor de cigüeñal: cómo distinguirlos</h2>
+<p>El <strong>sensor de cigüeñal</strong> le dice a la ECU en qué punto está el pistón para sincronizar inyección y encendido. Si falla, la ECU se queda sin sincronía y apaga todo: es una de las fallas más comunes en motos de inyección.</p>
+<ul class="mod-list">
+<li>🔧 <strong>Síntomas de sensor de cigüeñal (CKP) malo:</strong> la moto no arranca en caliente o arranca y se apaga en cuanto calienta; marcha intermitente; pierde potencia sin razón; el escáner marca un código del sensor. Se sustituye sin tocar la ECU.</li>
+<li>🖥 <strong>Síntomas de ECU dañada:</strong> no responde al escáner (no comunica), no llega señal a inyectores ni a la bobina aunque el sensor esté bien, o arrancó después de un chaparrón, una sobretensión o una batería conectada al revés. Antes de cambiarla se comprueba que <strong>le lleguen alimentación, tierra y las señales</strong> de los sensores.</li>
+<li>⚡ <strong>Ojo con el falso positivo:</strong> un conector corroído, un fusible quemado o un relé de la bomba de combustible producen los mismos síntomas que una ECU muerta. El multímetro lo resuelve en minutos.</li>
+</ul>
+
+<h2 id="antes">Qué revisar antes de culpar a la ECU</h2>
+<p>Orden recomendado de diagnóstico:</p>
+<ul class="mod-list">
+<li>🔋 <strong>Batería y carga:</strong> sin voltaje estable, nada arranca bien.</li>
+<li>⛽ <strong>Combustible:</strong> relé y bomba de combustible, presión en el riel, inyector tapado.</li>
+<li>🔌 <strong>Chispa:</strong> bujía, bobina y cable de encendido.</li>
+<li>📡 <strong>Sensores:</strong> sobre todo cigüeñal (CKP) y posición de mariposa (TPS).</li>
+<li>🔌 <strong>Conectores:</strong> oxidosos, sueltos o mojados.</li>
+</ul>
+
+<h2 id="diagnostico">Cómo se diagnostica: escáner, multímetro y banco de pruebas</h2>
+<p>El diagnóstico de electrónica de motos se hace con tres herramientas:</p>
+<ul class="mod-list">
+<li>📡 <strong>Escáner multimarca para motos:</strong> lee códigos de falla, datos en vivo y el estado de los monitores. Un código señala el síntoma, no siempre la causa.</li>
+<li>🔢 <strong>Multímetro:</strong> mide la resistencia del sensor de cigüeñal, la alimentación de la ECU y la presencia de pulsos.</li>
+<li>🧪 <strong>Banco de pruebas:</strong> permite reproducir la falla fuera de la moto, con la ECU y los sensores sobre la mesa. En Grupo Holandés la electrónica de motos se practica con banco de pruebas propio, para que el diagnóstico se demuestre y no se adivine.</li>
+</ul>
+<figure class="art-fig"><img src="/img/planteles/tehuacan/17.jpg" srcset="/img/planteles/tehuacan/thumbs/17.jpg 640w, /img/planteles/tehuacan/17.jpg 1400w" sizes="(max-width: 900px) 94vw, 720px" alt="Alumnos trabajando la parte trasera de una motocicleta en el taller del plantel de Tehuacán" loading="lazy" decoding="async"><figcaption>El diagnóstico en motos empieza por medir, no por cambiar piezas</figcaption></figure>
+
+<h2 id="errores">Errores comunes en la reparación</h2>
+<ul class="mod-list">
+<li>❌ Cambiar la ECU "por si acaso" sin comprobar alimentación, tierra y señales primero.</li>
+<li>❌ Comprar una ECU usada sin verificar compatibilidad y programación con la moto.</li>
+<li>❌ Dejar limpio el sensor pero sucio el conector: la falla regresa al mes.</li>
+<li>❌ Ignorar el sistema de carga (estator, regulador/rectificador): una batería que no carga simula una ECU dañada.</li>
+</ul>
+
+<h2 id="aprender">Cómo aprender a reparar ECUs de motocicletas</h2>
+<p>Es una de las especialidades más solicitadas del rubro, y se aprende tocando:</p>
+<ul class="mod-list">
+<li>🏍️ <a href="/especialidades/mecanica-motocicletas">Reparación de Motocicletas</a> — 1 año 6 meses (RVOE 18FT179), con módulos de inyección electrónica Honda/Suzuki, Yamaha/Bajaj y Elite CB190, diagnóstico por escáner y tren motriz.</li>
+<li>🔌 En el <strong>Plantel San Martín</strong> se imparte además un módulo específico de <strong>reparación de ECUs</strong>.</li>
+</ul>
+<p>Las clases son 90% prácticas sobre motos reales, con herramienta proporcionada. Puedes <a href="/citas">agendar una visita sin compromiso</a> para ver el taller y el banco de pruebas en funcionamiento.</p>
+
+<h2 id="conclusion">En resumen</h2>
+<p>Una ECU dañada no es la primera sospecha, es la última: primero combustible, chispa y sensores. El sensor de cigüeñal es el que más se confunde con la computadora, y el escáner más el multímetro son los que separan el diagnóstico de la adivinación. Si te interesa ese tipo de problemas, <a href="/especialidades/mecanica-motocicletas">conoce la especialidad de Reparación de Motocicletas</a>.</p>
+
+  </article>
+  <section class="art-faq" aria-label="Preguntas frecuentes">
+    <h2 id="faq">Preguntas frecuentes</h2>
+<h3>¿Qué es la ECU de una motocicleta?</h3><p>Es la computadora del motor: recibe datos de los sensores (cigüeñal, mariposa, presión, temperatura) y decide cuánto inyectar y cuándo generar la chispa en cada vuelta. En las motos de inyección electrónica reemplaza al carburador.</p>
+<h3>¿Por qué mi moto no arranca si tiene gasolina y batería?</h3><p>Las causas más comunes son el sensor de cigüeñal (CKP), el sistema de chispa (bujía, bobina), la bomba o el relé de combustible, un fusible o un conector corroído. Antes de cambiar la ECU hay que comprobar que haya combustible, chispa y señales de sensores.</p>
+<h3>¿Cómo sé si el sensor de cigüeñal está mal?</h3><p>Suele fallar en caliente: la moto arranca fría y se apaga cuando calienta, o pierde potencia de forma intermitente, con código de falla del sensor en el escáner. Se confirma midiendo la resistencia del sensor con un multímetro; se sustituye sin cambiar la ECU.</p>
+<h3>¿Se puede reparar o hay que cambiar la ECU?</h3><p>Primero se diagnostica: si la ECU no responde al escáner o no envía señal a inyectores y bobina aunque reciba alimentación, tierra y datos de los sensores, está dañada. Muchas fallas sospechosas terminan siendo conectores, fusibles o sensores, no la computadora.</p>
+<h3>¿Dónde aprendo a diagnosticar y reparar ECUs de motos?</h3><p>En la especialidad de Reparación de Motocicletas de Grupo Holandés: 1 año 6 meses, RVOE 18FT179, con inyección electrónica multimarca, diagnóstico por escáner y práctica con banco de pruebas. En el Plantel San Martín hay un módulo específico de reparación de ECUs.</p>
+  </section>
+  <div class="cta-band art-cta">
+    <p><strong>¿Quieres verlo en persona?</strong></p>
+    <p><a href="/citas" class="btn-outline">Agendar visita</a> <a href="/registro" class="btn-primary">Solicitar información</a></p>
+  </div>
+  <p style="text-align:center;margin-top:18px"><a href="/blog">← Volver al blog</a></p>
+</div></main>
+<div id="gh-footer"></div>
+<script src="/data/app-config.js"></script>
+<script src="/data/campuses.js"></script>
+<script src="/data/specialties.js"></script>
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  try { GHtrack('article_view', { article: 'reparacion-de-ecu-de-motocicletas' }); } catch (e) {}
+  var cta = document.querySelector('.art-cta');
+  if (cta) {
+    cta.querySelectorAll('a').forEach(function (el) {
+      el.addEventListener('click', function () {
+        try { GHtrack('article_cta_click', { article: 'reparacion-de-ecu-de-motocicletas', label: el.getAttribute('href') }); } catch (e) {}
+      });
+    });
+  }
+});
+</script>
+</body>
+</html>
