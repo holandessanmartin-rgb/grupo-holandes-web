@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscritos | Admin Grupo Holandés</title>
+  <link rel="canonical" href="https://grupoholandes.com/admin/inscritos">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="/img/logotipo.png" type="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inscritos | Admin Grupo Holandés">
+  <meta name="twitter:image" content="https://grupoholandes.com/img/logotipo.png">
+</head>
+<body>
+<div id="gh-header"><div class="top-bar"><div class="container"><div class="top-bar-left"><a class="top-bar-item" href="https://api.whatsapp.com/send?phone=529512446714" target="_blank" rel="noopener">💬 +52 951 244 6714</a></div><div class="top-bar-right"><a href="/planteles#buscar" class="top-bar-cta">📍 Encuentra tu plantel</a></div></div></div><nav class="navbar" id="navbar"><div class="container"><a href="/" class="navbar-brand"><img src="/img/logotipo.png" alt="Grupo Holandés" class="navbar-logo"><span>GRUPO <span>HOLANDÉS</span></span></a><ul class="navbar-nav" id="navbar-nav"><li><a href="/">Inicio</a></li><li><a href="/nosotros">Nosotros</a></li><li><a href="/especialidades">Especialidades</a></li><li><a href="/planteles">Planteles</a></li><li><a href="/admisiones">Admisiones</a></li><li><a href="/cursos">Cursos</a></li><li><a href="/blog">Blog</a></li><li><a href="/contacto">Contacto</a></li><li><a href="/registro" class="btn-nav-cta">Quiero información</a></li></ul><button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button></div></nav></div>
+<div class="page-hero"><div class="container"><h1>Alumnos <span class="highlight">inscritos</span></h1><p>Altas registradas en la hoja Inscripciones. Consulta de solo lectura.</p></div></div>
+<main class="page-body"><div class="container">
+  <div class="info-card" id="i-aviso" style="display:none;margin-bottom:16px"></div>
+  <div id="i-controles" style="display:none;margin-bottom:16px">
+    <div class="form-group" style="max-width:320px"><label for="i-plantel">Plantel</label><select id="i-plantel"></select></div>
+    <div class="form-group" style="max-width:320px"><label for="i-buscar">Buscar (nombre, teléfono, especialidad)</label><input id="i-buscar" type="search" autocomplete="off" placeholder="ej. 951 o María"></div>
+  </div>
+  <p class="muted" id="i-count"></p>
+  <div class="table-wrap"><table class="admin-table"><thead><tr>
+    <th>Fecha</th><th>Nombre</th><th>Teléfono</th><th>Especialidad</th><th>Plantel</th><th>Cupón</th>
+  </tr></thead><tbody id="i-rows"><tr><td colspan="6" class="muted">Cargando…</td></tr></tbody></table></div>
+</div></main>
+<div id="gh-footer"><footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="/img/logotipo.png" alt="Grupo Holandés" class="footer-logo"><p>Escuela de Mecánica Automotriz con clases 90% prácticas en vehículos reales.</p></div><div class="footer-column"><h3>Especialidades</h3><ul><li><a href="/especialidades/mecanica-automotriz">Mecánica Automotriz</a></li><li><a href="/especialidades/mecanica-motocicletas">Reparación de Motocicletas</a></li><li><a href="/especialidades/mecanica-diesel">Mecánica Diésel</a></li><li><a href="/especialidades/electronica-automotriz">Electrónica Automotriz</a></li><li><a href="/especialidades/licenciatura-mecanica-automotriz">Licenciatura en Ingeniería Mecánica Automotriz</a></li></ul></div><div class="footer-column"><h4>Planteles</h4><ul><li><a href="/planteles">Plantel San Martín, Oaxaca</a></li><li><a href="/planteles">Plantel Santa María del Tule</a></li><li><a href="/planteles">Plantel Santa Cruz Xoxocotlán</a></li><li><a href="/planteles">Plantel Zimatlán de Álvarez</a></li><li><a href="/planteles">Plantel Ocotlán de Morelos</a></li><li><a href="/planteles">Plantel Miahuatlán de Porfirio Díaz</a></li><li><a href="/planteles">Plantel Puerto Escondido</a></li><li><a href="/planteles">Plantel Pinotepa Nacional</a></li></ul><p><a href="/planteles">Ver los 18 planteles →</a></p></div><div class="footer-column"><h4>Contacto</h4><ul><li>💬 <a href="https://api.whatsapp.com/send?phone=529512446714" target="_blank" rel="noopener">+52 951 244 6714</a></li><li>📍 Privada de la Cruz n. 5, Santa María del Tule, Oaxaca, C.P. 68297</li><li>📌 <a href="/planteles/santa-maria-del-tule">Ficha del plantel</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Grupo Holandés. <a href="/contacto">Contacto</a> · <a href="/aviso-privacidad">Aviso de privacidad</a> · <a href="/terminos-cupon">Términos del cupón</a> · <a href="/admin">Acceso asesores</a></p></div></div></footer><a class="floating-whatsapp" id="gh-wa-float" href="https://wa.me/529512446714?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Grupo%20Holand%C3%A9s." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a></div>
+<script src="/data/app-config.js" defer></script>
+<script src="/data/campuses.js" defer></script>
+<script src="/data/specialties.js" defer></script>
+<script src="/js/app.js" defer></script>
+<script src="/js/admin.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* Mismo guard que el resto del panel: sin sesión no se entra. La lista la
+     sirve el servidor SOLO para admin (sesión admin o llave maestra), así que
+     un directivo o encargado vería el aviso, no datos. */
+  let u = null;
+  try { u = JSON.parse(sessionStorage.getItem('gh_user') || 'null'); } catch (e) {}
+  if (!sessionStorage.getItem('gh_admin_key') && !u) { location.href = '/admin'; return; }
+  const $ = id => document.getElementById(id);
+  const aviso = $('i-aviso'), rows = $('i-rows'), count = $('i-count');
+  const mostrarAviso = html => { aviso.style.display = 'block'; aviso.innerHTML = html; };
+
+  if (u && u.rol !== 'admin') {
+    mostrarAviso('<p>Tu cuenta no consulta inscritos. <a href="/admin">Volver al panel</a>.</p>');
+    count.textContent = '';
+    rows.innerHTML = '<tr><td colspan="6" class="muted">Sin permiso para ver esta lista.</td></tr>';
+    return;
+  }
+
+  let datos = [];
+  $('i-plantel').innerHTML = '<option value="">Todos los planteles</option>' +
+    GH.campuses().map(c => `<option value="${GH.esc(c.id)}">${GH.esc(c.nombre)}</option>`).join('');
+
+  /* El teléfono llega de la hoja como 10 dígitos; con lada se lee mejor. */
+  const tel = t => { const d = String(t || '').replace(/\D/g, ''); return d.length === 10 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : (t || '—'); };
+
+  function pintar() {
+    const q = $('i-buscar').value.trim().toLowerCase();
+    const visibles = !q ? datos : datos.filter(x =>
+      [x.nombre, x.telefono, x.especialidad, x.plantel].join(' ').toLowerCase().includes(q));
+    count.textContent = visibles.length + ' de ' + datos.length + ' inscritos';
+    rows.innerHTML = visibles.map(x => `
+      <tr><td>${GH.esc(x.fecha || '—')}</td>
+      <td><strong>${GH.esc(x.nombre || '—')}</strong></td>
+      <td>${GH.esc(tel(x.telefono))}</td>
+      <td>${GH.esc(x.especialidad || '—')}</td>
+      <td>${GH.esc(x.plantel || '—')}</td>
+      <td>${GH.esc(x.cupon || '—')}</td></tr>`).join('')
+      || '<tr><td colspan="6" class="muted">Sin coincidencias.</td></tr>';
+  }
+
+  async function load() {
+    try {
+      const p = $('i-plantel').value;
+      const d = await GHadmin.inscritos(p ? '?plantel=' + encodeURIComponent(p) : '');
+      if (d.fuente === 'sin-hoja') {
+        mostrarAviso('<p>' + GH.esc(d.aviso || 'La hoja no respondió.') + '</p>');
+        datos = [];
+        count.textContent = '';
+        rows.innerHTML = '<tr><td colspan="6" class="muted">Sin datos por ahora.</td></tr>';
+        return;
+      }
+      aviso.style.display = 'none';
+      $('i-controles').style.display = 'block';
+      datos = Array.isArray(d.inscritos) ? d.inscritos : [];
+      if (!datos.length) {
+        count.textContent = '0 inscritos';
+        rows.innerHTML = '<tr><td colspan="6" class="muted">Aún no hay inscritos registrados.</td></tr>';
+        return;
+      }
+      pintar();
+    } catch (e) {
+      mostrarAviso('<p>No se pudo cargar: ' + GH.esc(e.message || '') + ' <a href="/admin">Volver al panel</a>.</p>');
+      rows.innerHTML = '<tr><td colspan="6" class="muted">No se pudo cargar la lista.</td></tr>';
+    }
+  }
+  $('i-plantel').addEventListener('change', load);
+  $('i-buscar').addEventListener('input', () => { if (datos.length) pintar(); });
+  load();
+});
+</script>
+
+</body>
+</html>

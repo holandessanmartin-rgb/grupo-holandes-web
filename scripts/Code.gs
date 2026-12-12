@@ -118,6 +118,13 @@ function doGet(e) {
   if (p.action === 'stats') {
     return salida({ ok: true, stats: buildStats(plantelFiltro) });
   }
+  if (p.action === 'inscripcionesLista') {
+    /* Lista detallada de la hoja Inscripciones para /admin/inscritos.
+       SOLO LEE. La pide el servidor con sesión admin; aquí se queda el
+       filtro por plantel de quien no es admin (mismo criterio que stats). */
+    if (!auth.admin) return salida({ ok: false, error: 'solo-admin' });
+    return salida(listaInscripciones(plantelFiltro));
+  }
   if (p.action === 'timeline') {
     return salida({ ok: true, eventos: timeline(p.telefono || '') });
   }
@@ -405,6 +412,39 @@ function statsInscripciones(filtroPlantel) {
   return out;
 }
 
+/* Lista detallada de la hoja Inscripciones (mismas columnas que
+   statsInscripciones: 0 fecha, 1 cupon, 2 nombre, 3 telefono,
+   5 especialidad, 7 plantel, 12 origen). La usa /admin/inscritos.
+   Solo LEE: no escribe ni borra nada. Tope 500 filas, lo más reciente
+   primero — el panel es para consultar, no para exportar. */
+function listaInscripciones(filtroPlantel) {
+  var out = { ok: true, total: 0, inscritos: [] };
+  try {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Inscripciones');
+    if (!sh) { out.nota = 'aun sin inscritos'; return out; }
+    var vals = sh.getDataRange().getValues();
+    for (var i = 1; i < vals.length; i++) {
+      var r = vals[i];
+      if (!r[2] && !r[3]) continue; // nombre / telefono
+      if (!matchPlantel(r[7], filtroPlantel)) continue; // plantel
+      out.inscritos.push({
+        fecha: horaMX(r[0]),
+        cupon: String(r[1] || ''),
+        nombre: String(r[2] || ''),
+        telefono: String(r[3] || ''),
+        especialidad: String(r[5] || ''),
+        plantel: String(r[7] || ''),
+        origen: String(r[12] || '')
+      });
+    }
+    /* Lo más reciente primero: quien abre la página quiere ver las altas nuevas. */
+    out.inscritos.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+    out.total = out.inscritos.length;
+    if (out.inscritos.length > 500) out.inscritos = out.inscritos.slice(0, 500);
+  } catch (err) { out.ok = false; out.error = String(err); }
+  return out;
+}
+
 /* Borra filas de prueba: nombre que empieza con PRUEBA o TEST, filas vacías
    (sin nombre, teléfono ni evento) y duplicados exactos en Prospectos
    (mismo nombre + mismo teléfono, se conserva la fila más antigua).
@@ -671,12 +711,16 @@ function listaProspectos(p) {
       var pl = sbot ? (r[3] || '') : (r[7] || '');
       var camp = canonCampana(sbot ? (r[13] || 'Chatbot WhatsApp') : r[16]);
       var hor = sbot ? String(r[5] || '') : String(r[9] || '');
-      var fecha = horaMX(r[0]).slice(0, 10);
+      /* fechaHora = fecha completa 'yyyy-MM-dd HH:mm' (hora MX). Sirve al
+         broadcast para cortar por el ÚLTIMO CORREO y no repetir leads
+         capturados el mismo día pero ANTES de la hora del correo. */
+      var fechaHora = horaMX(r[0]);
+      var fecha = fechaHora.slice(0, 10);
       var est;
       if (sbot) est = r[7] || 'nuevo';
       else est = (insc[tel] || (r[1] && insc['CUPON:' + String(r[1])])) ? 'inscrito'
         : (conCita[tel] ? 'cita-agendada' : 'nuevo');
-      var obj = { fecha: fecha, nombre: nom, telefono: sbot ? String(telRaw || '') : String(r[3] || ''),
+      var obj = { fecha: fecha, fechaHora: fechaHora, nombre: nom, telefono: sbot ? String(telRaw || '') : String(r[3] || ''),
         especialidad: esp, plantel: pl,
         campana: camp, cupon: sbot ? '' : (r[1] || ''),
         horario: hor, estado: est, cita: conCita[tel] ? 1 : 0 };
@@ -1739,17 +1783,81 @@ function autorizarPlantel(p) {
 
 
 /* =========================================================
+   CORTE POR PLANTEL (hoja 'Cortes')
+   Guarda cuándo se envió el ÚLTIMO correo a cada plantel y cuántos
+   leads/citas llevaba. El broadcast solo incluye lo capturado DESPUÉS
+   de ese corte → cada correo trae lo nuevo, sin repetir.
+   · Se crea sola en el primer uso.
+   · Si el envío FALLA, el corte NO avanza: el siguiente correo
+     reintegra esos leads (cero pérdida).
+   · Editable a mano: para reenviar un plantel desde cero, borra su
+     fila y el próximo correo vuelve a mandar todo (primer envío).
+   ========================================================= */
+var COLS_CORTES = ['plantel', 'ultimoEnvio', 'leads', 'citas'];
+
+function hojaCortes() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Cortes');
+  if (!sh) {
+    sh = ss.insertSheet('Cortes');
+    sh.appendRow(COLS_CORTES);
+    sh.setFrozenRows(1);
+  } else if (sh.getLastRow() === 0) {
+    sh.appendRow(COLS_CORTES);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+/* { 'san-martin-oaxaca': '2026-11-29 07:00', ... } — sin entrada = primer envío. */
+function leerCortes() {
+  var out = {};
+  try {
+    var sh = hojaCortes();
+    var v = sh.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      var k = canonPlantel(v[i][0] || '');
+      if (!k) continue;
+      var ts = (v[i][1] instanceof Date)
+        ? Utilities.formatDate(v[i][1], 'America/Mexico_City', 'yyyy-MM-dd HH:mm')
+        : String(v[i][1] || '').slice(0, 16).replace('T', ' ');
+      out[k] = ts;
+    }
+  } catch (e) { Logger.log('leerCortes error: ' + e); }
+  return out;
+}
+
+function guardarCorte(slug, leads, citas) {
+  try {
+    var sh = hojaCortes();
+    var k = canonPlantel(slug);
+    var ahora = Utilities.formatDate(new Date(), 'America/Mexico_City', 'yyyy-MM-dd HH:mm');
+    var v = sh.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      if (canonPlantel(v[i][0] || '') === k) {
+        sh.getRange(i + 1, 2, 1, 3).setValues([[ahora, leads, citas]]);
+        return;
+      }
+    }
+    sh.appendRow([k, ahora, leads, citas]);
+  } catch (e) { Logger.log('guardarCorte error: ' + e); }
+}
+
+/* =========================================================
    BROADCAST UNA SOLA VEZ → encargados por planel (email directo)
    No requiere token al encargado; cada correo contiene **solo**
    los leads de su plantel + link a wa.me para seguimiento.
+   CORTE: solo lo capturado DESPUÉS del último correo de ese plantel
+   (primer envío = historial completo). Sin novedad → no se envía.
    ========================================================= */
 
 function broadcastLeadsAEncargados() {
-  var rep = { enviados: 0, planteles: [], faltantes: [] };
+  var rep = { enviados: 0, planteles: [], faltantes: [], sinNovedad: [] };
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var cortes = leerCortes();
   /* Citas por plantel: se leen una sola vez. Columnas COLUMNAS:
-     [2] nombre, [3] telefono, [5] especialidad, [7] plantel,
-     [20] fechaCita, [21] horarioCita. */
+     [0] fecha de registro, [2] nombre, [3] telefono, [5] especialidad,
+     [7] plantel, [20] fechaCita, [21] horarioCita. */
   var citasPorPlantel = {};
   try {
     var ci = ss.getSheetByName('Citas');
@@ -1767,18 +1875,45 @@ function broadcastLeadsAEncargados() {
 
   Object.keys(MAIL_PANEL).forEach(function(p) {
     var correos = String(MAIL_PANEL[p]).split(',').map(function(s){return s.trim();}).filter(function(s){return s;});
-    var res = listaProspectos({ plantel: p });
+    if (!correos.length) { rep.faltantes.push(p + ' - sin correo configurado'); return; }
+
+    var corte = cortes[canonPlantel(p)] || '';   // '' = primer envío
+    var primerEnvio = !corte;
+
+    /* LEADS: desde el corte (o historial completo en el primer envío).
+       listaProspectos filtra por FECHA (día); el corte fino es por HORA
+       aquí abajo, para no repetir lo capturado el mismo día ANTES de la
+       hora del correo. */
+    var res = listaProspectos({ plantel: p, desde: corte ? corte.slice(0, 10) : '' });
     var leads = (res && res.prospectos) ? res.prospectos : [];
+    if (corte) leads = leads.filter(function(l) {
+      return String(l.fechaHora || l.fecha || '') > corte;
+    });
+
+    /* CITAS: solo las registradas después del corte (col 0 = fecha de registro). */
+    var todasCitas = citasPorPlantel[canonPlantel(p)] || [];
+    var citas = todasCitas.filter(function(c) {
+      if (!corte) return true;
+      var f = horaMX(c[0]);
+      return f ? f > corte : false;
+    });
+
+    /* Sin novedad → NO se envía correo (cero ruido). El corte no se
+       toca: no hay nada que perder y el próximo día se vuelve a mirar. */
+    if (!leads.length && !citas.length) {
+      rep.sinNovedad.push(p);
+      return;
+    }
+
     var block = leads.map(function(l, i) {
       var tel = normTel(l.telefono);
       var wa = tel ? 'https://wa.me/' + tel : '(sin telefono)';
       return (i+1)+'. ' + (l.nombre || '(Por confirmar)') + ' | wa.me: ' + wa + ' | Estado: ' + (l.estado || 'nuevo') + (l.especialidad ? ' | Esp: ' + l.especialidad : '');
     });
-    if (!block.length) block = ['(Sin leads hoy)'];
+    if (!block.length) block = ['(Sin leads nuevos)'];
     var max = block.slice(0, 100);
 
     /* CITAS AGENDADAS de este plantel */
-    var citas = citasPorPlantel[canonPlantel(p)] || [];
     var cits = citas.map(function(c, i) {
       var telC = normTel(c[3]);
       var waC = telC ? 'https://wa.me/' + telC : '(sin telefono)';
@@ -1803,11 +1938,14 @@ function broadcastLeadsAEncargados() {
     if (!cits.length) cits = ['(Sin citas agendadas)'];
     var maxC = cits.slice(0, 60);
 
+    var cuerpoConteo = primerEnvio
+      ? 'Primer envío: historial completo del plantel'
+      : 'Nuevos desde el último correo';
     var body = [
       'Hola encargado de ' + p + ',',
       '',
       'Resumen diario (unificado: web + chatbot)',
-      'Leads nuevos hoy: ' + leads.length + ' | Citas agendadas: ' + citas.length,
+      cuerpoConteo + ': ' + leads.length + ' lead(s) | ' + citas.length + ' cita(s)',
       '',
       'LISTA DE LEADS (wa.me directo):',
       max.join('\n'),
@@ -1817,6 +1955,7 @@ function broadcastLeadsAEncargados() {
       '',
       'Equipo Grupo Holandes'
     ].join('\n');
+    var okEstePlantel = 0;
     correos.forEach(function(c){
       try {
         /* HTML con pixel de apertura (1x1) identificado por plantel+correo.
@@ -1834,9 +1973,14 @@ function broadcastLeadsAEncargados() {
           '</div>';
         MailApp.sendEmail({ to: c, subject: 'Leads - ' + p + ' (grupo holandes)', body: body, htmlBody: htmlBody });
         rep.enviados++;
+        okEstePlantel++;
       } catch (err) { rep.faltantes.push(c + ' - ' + err); }
     });
-    rep.planteles.push(p + ' (' + leads.length + ' leads, ' + citas.length + ' citas)');
+    /* El corte solo avanza si AL MENOS UN correo salió: si fallaron
+       todos, el siguiente broadcast reintegra estos leads (cero pérdida). */
+    if (okEstePlantel > 0) guardarCorte(p, leads.length, citas.length);
+    rep.planteles.push(p + ' (' + leads.length + ' leads, ' + citas.length + ' citas' +
+      (okEstePlantel > 0 ? ', corte actualizado' : ', NO enviado') + ')');
   });
   Logger.log('BROADCAST LISTO: ' + JSON.stringify(rep));
   return rep;
@@ -1846,12 +1990,12 @@ function broadcastLeadsAEncargados() {
 /* ================================================================
    ENVIO DIARIO AUTOMATICO (disparador interno de Apps Script)
    - Corre UNA vez:  instalarBroadcastDiario()
-   - Se ejecuta a las 7:00 AM hora de Mexico y SOLO envia
-     lunes, miercoles y viernes (los demas dias se omite).
+   - Se ejecuta a las 7:00 AM hora de Mexico TODOS LOS DIAS
+     (con corte por plantel: cada correo solo trae lo nuevo).
    - Idempotente: instalar de nuevo no duplica triggers.
    - Para quitarlo:  desinstalarBroadcastDiario()
    ================================================================ */
-var DIAS_BROADCAST = [1, 3, 5]; // 1=lunes, 3=miercoles, 5=viernes (formato ISO-8601)
+var DIAS_BROADCAST = [1, 2, 3, 4, 5, 6, 7]; // lun..dom (formato ISO-8601)
 
 function instalarBroadcastDiario() {
   var viejos = ScriptApp.getProjectTriggers().filter(function(t) {
@@ -1864,8 +2008,8 @@ function instalarBroadcastDiario() {
     .atHour(7)
     .inTimezone('America/Mexico_City')
     .create();
-  Logger.log('TRIGGER INSTALADO: broadcastDiario 7:00 AM MX, lun/mie/vie');
-  return 'instalado: broadcastDiario 7:00 AM (lun, mie, vie)';
+  Logger.log('TRIGGER INSTALADO: broadcastDiario 7:00 AM MX, todos los dias');
+  return 'instalado: broadcastDiario 7:00 AM (todos los dias)';
 }
 
 function desinstalarBroadcastDiario() {

@@ -221,8 +221,11 @@ function foroAuth(req, res) {
 // SHEETS_OFF=1 deja el webhook vacío. Es obligatorio al probar el panel en local:
 // cambiar un estado dispara una escritura real en la hoja de Google, y ahí no se
 // pueden meter datos de prueba. En producción la variable no existe y nada cambia.
+// GH_SHEETS_URL (solo pruebas) apunta el webhook a un doble local: sirve para
+// probar LECTURAS (como /api/admin/inscritos) sin tocar la hoja real. En
+// producción tampoco existe y nada cambia.
 const SHEETS_URL = process.env.SHEETS_OFF === '1' ? ''
-  : (() => { try { return require('./data/app-config.js').APP_CONFIG.sheetsWebhookUrl || ''; } catch (e) { return ''; } })();
+  : (process.env.GH_SHEETS_URL || (() => { try { return require('./data/app-config.js').APP_CONFIG.sheetsWebhookUrl || ''; } catch (e) { return ''; } })());
 function normTxt(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
@@ -906,6 +909,24 @@ async function handleAPI(req, res) {
       citasProximas: citas.filter(c => (c.fecha || '') >= hoy).length,
       ultimos: leads.slice(-10).reverse(),
       alcance: solo ? solo.nombre : 'todos'
+    });
+  }
+  /* Inscritos: la hoja "Inscripciones" ya recibe las altas de /registro, pero
+     solo existía el conteo (statsInscripciones). Aquí se LEE la lista para
+     /admin/inscritos. Mismo guard que la cola del foro: solo-admin (sesión
+     admin o llave maestra) — es el panel de una sola persona. Si la hoja no
+     responde se degrada con aviso, no con un error rojo: la página sirve
+     para decir por qué está vacía. */
+  if (url.pathname === '/api/admin/inscritos' && method === 'GET') {
+    if (!foroAuth(req, res)) return;
+    const filtro = String(url.searchParams.get('plantel') || '').trim();
+    const hoja = await fetchHoja('inscripcionesLista', filtro ? 'plantel=' + encodeURIComponent(filtro) : '');
+    if (hoja && Array.isArray(hoja.inscritos)) {
+      return sendJSON(res, 200, { fuente: 'hoja', total: hoja.total || 0, inscritos: hoja.inscritos });
+    }
+    return sendJSON(res, 200, {
+      fuente: 'sin-hoja', total: 0, inscritos: [],
+      aviso: 'La hoja de Inscripciones no respondió. Vuelve a intentar en unos minutos.'
     });
   }
   if (url.pathname === '/api/geo' && method === 'GET') {
