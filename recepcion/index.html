@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recepción de Vehículo - Grupo Holandés</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://grupoholandes.com/recepcion/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d3f57">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--azul:#0d3f57;--azul2:#14749e;--azul-claro:#2aa3cf;--rojo:#c11f2b;--rojo2:#8e141d;--plata:#c7d0d8;--carbon:#1c1e22;--gris:#e8edf2;--borde:#9fb3c3}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#d6dee6,#eef2f6);color:#1a1a1a}
+header.app{background:linear-gradient(100deg,#081f2c 0%,#0d3f57 45%,#14749e 100%);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:10;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--rojo)}
+header.app::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:6px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/16px 16px;opacity:.9}
+.brand{display:flex;gap:12px;align-items:center;flex:1;min-width:260px}
+.brand img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:12px;padding:3px;border:2px solid var(--plata);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+header.app h1{font-size:17px;margin:0;flex:1;letter-spacing:.3px}
+header.app small{display:block;font-weight:400;font-size:12px;opacity:.92}
+.sub-inst{font-size:11px;color:#ffd7da;background:rgba(193,31,43,.35);border:1px solid rgba(255,255,255,.4);padding:3px 8px;border-radius:20px}
+.btn{border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font-weight:bold}
+.btn-p{background:#fff;color:var(--azul)}
+.btn-a{background:var(--azul2);color:#fff}
+.btn-r{background:var(--rojo);color:#fff}
+.btn-g{background:#2e7d32;color:#fff}
+.btn-o{background:#ef6c00;color:#fff}
+main{max-width:1150px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(13,63,87,.18);border-top:4px solid var(--azul)}
+.card h2{background:linear-gradient(90deg,#0d3f57,#14749e 70%,#c11f2b 130%);color:#fff;font-size:15px;padding:8px 12px;border-radius:6px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:bold;display:block;margin:8px 0 4px}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;padding:8px;border:1.5px solid var(--borde);border-radius:6px;font-size:14px;background:#fbfdff}
+textarea{min-height:70px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:400}
+.checks label{font-weight:400;display:flex;gap:5px;align-items:center;margin:4px 0}
+table.insp{width:100%;border-collapse:collapse;font-size:13px}
+table.insp th{background:#dce8f5;padding:6px;border:1px solid var(--borde)}
+table.insp td{border:1px solid var(--borde);padding:5px}
+table.insp input[type=text]{border:0;background:transparent}
+.hist-table{width:100%;border-collapse:collapse;font-size:13px}
+.hist-table th,.hist-table td{border:1px solid var(--borde);padding:6px;text-align:left}
+canvas.firma{width:100%;height:130px;border:2px dashed var(--azul2);border-radius:8px;background:#fff;touch-action:none;cursor:crosshair}
+canvas.dano{width:100%;height:220px;border:2px solid var(--borde);border-radius:8px;background:#f7fbff;cursor:crosshair}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{display:inline-block;background:var(--azul);color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}
+/* ---- Avance del formato ---- */
+.avance-wrap{position:sticky;top:78px;z-index:9;background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:14px;box-shadow:0 3px 12px rgba(13,63,87,.28);border-top:4px solid var(--azul2)}
+.avance-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.avance-num{background:var(--azul);color:#fff;font-weight:bold;padding:3px 12px;border-radius:20px;font-size:14px}
+.avance-pct{font-weight:bold;color:var(--azul2);font-size:15px}
+.avance-bar{height:16px;background:var(--gris);border:1.5px solid var(--borde);border-radius:20px;overflow:hidden;margin:7px 0 5px}
+#avanceFill{height:100%;width:0;background:linear-gradient(90deg,#c11f2b,#ef6c00 45%,#2e7d32);transition:width .35s;border-radius:20px}
+.avance-lista{display:flex;gap:5px;flex-wrap:wrap;max-height:64px;overflow:auto}
+.avance-chip{font-size:11.5px;padding:3px 9px;border-radius:14px;background:#fdecea;color:#8e141d;border:1px solid #f0b6b9;cursor:pointer;white-space:nowrap}
+.avance-chip.ok{background:#e6f4e7;color:#1b5e20;border-color:#a5d6a7}
+.avance-chip.opc{background:#fff4e0;color:#8a4b00;border-color:#f0cfa0}
+/* Destacado del campo que falta */
+.falta-campo{outline:3px solid var(--rojo)!important;outline-offset:2px;background:#fff6f6!important;animation:parpadea 1.2s ease 3}
+@keyframes parpadea{0%,100%{outline-color:var(--rojo)}50%{outline-color:#ffb3b8}}
+/* Contador de fotos obligatorias */
+.fotos-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fotos-badge{font-size:14px;font-weight:bold;padding:6px 14px;border-radius:20px;background:#fdecea;color:#8e141d;border:2px solid var(--rojo)}
+.fotos-badge.ok{background:#e6f4e7;color:#1b5e20;border-color:#2e7d32}
+.fotos-sugerencia{font-size:12px;color:#5a6b7a}
+.fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.foto-item{border:2px solid var(--borde);border-radius:8px;overflow:hidden;background:#f7fafc}
+.foto-item img{width:100%;height:120px;object-fit:cover;display:block}
+.foto-item input{width:100%;border:0;border-top:1px solid var(--borde);font-size:12px;padding:5px}
+.foto-item button{width:100%;border:0;background:var(--rojo);color:#fff;font-weight:bold;padding:6px;cursor:pointer}
+.marca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.marca-item{position:relative;border:2px solid var(--azul);border-radius:8px;overflow:hidden;background:#000;cursor:pointer}
+.marca-item img{width:100%;height:110px;object-fit:cover;display:block}
+.marca-item .n{position:absolute;top:4px;right:4px;background:var(--rojo);color:#fff;font-size:11px;font-weight:bold;border-radius:12px;padding:2px 8px}
+.marca-item .t{position:absolute;bottom:0;left:0;right:0;background:rgba(13,63,87,.85);color:#fff;font-size:11px;padding:3px;text-align:center}
+#modalMarca{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:center;justify-content:center;padding:12px}
+#modalMarca.open{display:flex}
+.modal-box{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:12px;border-top:6px solid var(--rojo)}
+#cvMarca{width:100%;border:2px solid var(--azul);border-radius:8px;touch-action:none;cursor:crosshair;background:#000}
+.rol-staff .solo-admin{display:none !important}
+.rol-maestro .solo-admin{display:none !important}
+.rol-staff .solo-stats{display:none !important}
+.rol-staff .solo-captura{display:none !important}
+#loginGate{position:fixed;inset:0;background:linear-gradient(160deg,#081f2c,#0d3f57);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.login-box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px;text-align:center;border-top:8px solid var(--rojo)}
+.login-box img{width:90px;height:90px;object-fit:contain}
+.login-box input{margin:8px 0}
+#lgMenu{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+#lgMenu button{flex:1;line-height:1.5}
+/* ===== HOJA IMPRIMIBLE (optimizada para 1 sola hoja A4) ===== */
+#hojaWrap,#hoja{display:none}
+@page{size:A4;margin:5mm}
+#hoja{background:#fff;color:#000;font-size:9.5px}
+#hoja .h-head{display:flex;border:2px solid var(--azul);margin-bottom:4px;align-items:stretch}
+#hoja .h-logo{width:20%;background:linear-gradient(180deg,#0d3f57,#14749e);color:#fff;display:flex;gap:4px;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:8px;padding:4px}
+#hoja .h-logo img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+#hoja .h-title{flex:1;text-align:center;padding:2px}
+#hoja .h-title b{font-size:12px;color:var(--azul)}
+#hoja .h-side{width:24%;background:var(--azul);color:#fff;padding:4px;font-size:9px}
+#hoja .h-side .red{background:var(--rojo);padding:2px;text-align:center;font-weight:bold;margin-top:2px}
+#hoja .sec{border:1.5px solid var(--azul);margin-bottom:3px}
+#hoja .sec-t{background:var(--azul);color:#fff;font-weight:bold;padding:2px 6px;font-size:10px}
+#hoja .sec-b{padding:3px 5px}
+#hoja .sec-b>img{height:40px}
+#hoja .fotos-collage{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-height:132px;overflow:hidden}
+#hoja .fotos-collage figure{margin:0;border:1px solid #666;overflow:hidden}
+#hoja .fotos-collage img{width:100%;height:46px;object-fit:cover;display:block}
+#hoja .fotos-collage figcaption{font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 2px;background:#eee}
+#hoja .row{display:flex;gap:5px}#hoja .row>div{flex:1}
+#hoja .line{border-bottom:1px solid #333;min-height:12px;display:inline-block;min-width:120px}
+#hoja table.p{width:100%;border-collapse:collapse;font-size:8.5px}
+#hoja table.p th{background:#dce8f5;border:1px solid #666;padding:1.5px 3px}
+#hoja table.p td{border:1px solid #666;padding:1.5px 3px}
+#hoja .firmas{display:flex;gap:10px;text-align:center;font-size:9px}
+#hoja .firmas div{flex:1}#hoja .firmas img{max-width:100%;height:40px;object-fit:contain}
+#hoja .cierre{background:var(--rojo);color:#fff;font-weight:bold;padding:2px 6px;font-size:10px}
+#hoja .small{font-size:8.5px}
+.small{font-size:10px}
+@media print{
+  html,body{margin:0 !important;padding:0 !important;background:#fff}
+  header.app,main.no-print,#listaWrap{display:none !important}
+  #hojaWrap,#hoja{display:block !important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #hoja .sec{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="app">
+  <div class="brand">
+    <img src="logo.png" alt="Escudo Grupo Holandés">
+    <h1>FORMATO DE RECEPCIÓN DE VEHÍCULO <small>ESCUELA DE MECÁNICA AUTOMOTRIZ DEL GRUPO HOLANDÉS — Del aula al taller</small></h1>
+  </div>
+  <span class="sub-inst">Pasión que se convierte en profesión</span>
+  <button class="btn btn-p" onclick="nuevo()">＋ Nuevo</button>
+  <button class="btn btn-g" onclick="guardar()">💾 Guardar</button>
+  <button class="btn btn-o" onclick="vistaPrevia()">🖨️ Vista / Imprimir</button>
+  <span id="modo" class="badge" style="background:#616161">● conectando...</span>
+  <button class="btn btn-p" id="outboxBadge" hidden onclick="syncOutbox(true)" title="Formatos sin enviar - tocar para reintentar">⏳ 0 por enviar</button>
+  <button class="btn btn-p" id="btnInstalar" hidden onclick="instalarApp()">📲 Instalar app</button>
+  <button class="btn btn-o" id="btnAvisos" hidden onclick="activarNotificaciones()" title="Recibe avisos en tu celular aunque la app este cerrada">🔔 Avisos al celular</button>
+  <button class="btn btn-r" id="btnSalir" hidden onclick="salir()">⏻ Salir</button>
+</header>
+<div id="loginGate"><div class="login-box">
+  <img src="logo.png" alt="Grupo Holandés">
+  <h2 style="margin:6px 0">Recepción de Vehículo</h2>
+  <p class="small">Escuela de Mecánica Automotriz del Grupo Holandés — entra con tu cuenta del portal</p>
+  <div id="lgMenu">
+    <input type="text" id="lgUser" placeholder="Usuario o correo" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" inputmode="email">
+    <input type="password" id="lgPass" placeholder="Contraseña" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()">
+    <button class="btn btn-g" style="min-height:44px;font-size:16px;padding:12px 18px;-webkit-tap-highlight-color:rgba(255,255,255,.2)" onclick="entrar()" ontouchend="setTimeout(entrar,50);return false">Entrar (toque aquí)</button>
+    <p class="small" id="lgErr" style="color:var(--rojo)"></p>
+    <p class="small" style="opacity:.75;margin:2px 0">Si aún no tienes cuenta, pídela a administración (se crea desde el panel del sitio).</p>
+  </div>
+</div></div>
+
+  <div id="avisoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;padding:16px">
+    <div class="login-box" style="text-align:left;max-width:520px;border-top:8px solid var(--rojo)">
+      <h2 style="text-align:center;margin:0 0 8px">AVISO DE LA ADMINISTRACIÓN</h2>
+      <div id="avisoText2" class="small" style="margin:8px 0;white-space:pre-wrap"></div>
+      <div id="avisoActualizado2" class="small" style="opacity:.7;margin-bottom:8px"></div>
+      <div class="toolbar" style="justify-content:center"><button class="btn btn-g" onclick="cerrarAviso()" style="min-width:180px">Entendido</button></div>
+    </div>
+  </div>
+
+<main class="no-print">
+  <div class="card" id="avisoCard" style="border-left:4px solid var(--rojo);background:#fff3e0" hidden>
+    <h2 style="background:#c11f2b">AVISO DE LA ADMINISTRACIÓN (LEE Y VERIFICA)</h2>
+    <div id="avisoText" class="small"></div>
+    <div id="avisoActualizado" class="small" style="opacity:.7;margin-top:4px"></div>
+  </div>
+
+  <div class="avance-wrap" id="avanceWrap">
+    <div class="avance-top">
+      <b>📋 Avance del formato</b>
+      <span class="avance-num" id="avanceNum">0/13</span>
+      <span class="avance-pct" id="avancePct">0%</span>
+    </div>
+    <div class="avance-bar"><div id="avanceFill"></div></div>
+    <div class="avance-lista" id="avanceLista"></div>
+  </div>
+
+  <div class="card solo-captura" id="histCard">
+    <div class="toolbar">
+      <span class="badge" id="statGuardados">0 guardados</span>
+      <input type="text" id="buscar" placeholder="🔍 Folio, nombre, placas o maestro... (escribe 'sin asignar' para ver pendientes)" style="flex:1;min-width:220px" oninput="renderLista()">
+      <select id="filtroMaestro" style="max-width:190px" onchange="renderLista()"><option value="">Todos los maestros</option></select>
+      <button class="btn btn-a solo-admin" onclick="exportar()">⬇ Exportar respaldo</button>
+      <button class="btn btn-a solo-admin" onclick="document.getElementById('fileImp').click()">⬆ Importar</button>
+      <input type="file" id="fileImp" accept=".json" hidden onchange="importar(event)">
+    </div>
+    <div id="listaWrap"><div style="max-height:180px;overflow:auto"><table class="hist-table"><thead><tr><th>Folio</th><th>Fecha</th><th>Propietario</th><th>Vehículo / Placas</th><th>Maestro</th><th>Acciones</th></tr></thead><tbody id="lista"></tbody></table></div></div>
+  </div>
+
+  <div class="card solo-stats" id="statsCard">
+    <h2>ESTADÍSTICAS DE PRÁCTICAS POR MAESTRO</h2>
+    <div class="small">Total de prácticas registradas: <b id="statsTotal">0</b></div>
+    <canvas id="statsChart" width="900" height="420" style="width:100%;max-width:900px;height:360px;border:1px solid var(--borde);border-radius:8px;margin:8px 0;background:#f7fafc"></canvas>
+    <div id="statsLegend" class="small" style="margin:6px 0"></div>
+    <div id="statsTableWrap" style="margin-top:8px"></div>
+    <div class="toolbar" style="margin-top:8px">
+      <button class="btn btn-a" onclick="renderStats()">↻ Actualizar gráfico y datos</button>
+    </div>
+    <div id="teacherAdmin" class="solo-admin" style="margin-top:12px;border-top:1.5px solid var(--borde);padding-top:10px">
+      <b>Administrar listado de maestros (solo administrador)</b>
+      <ul id="teacherListAdmin" style="margin:6px 0"></ul>
+      <div class="toolbar" style="align-items:center">
+        <input type="text" id="teacherNew" placeholder="Nombre del nuevo maestro" style="flex:1">
+        <button class="btn btn-g" onclick="agregarMaestro()">Agregar</button>
+      </div>
+      <div style="margin-top:8px">
+        <b>Renombrar un maestro (actualiza prácticas existentes)</b><br>
+        <div class="toolbar" style="align-items:center;margin-top:4px">
+          <select id="renameOld" style="flex:1"></select>
+          <span>→</span>
+          <input type="text" id="renameNew" placeholder="Nuevo nombre" style="flex:1">
+          <button class="btn btn-g" onclick="renombrarMaestro()">Renombrar</button>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <b>Asignar prácticas anteriores a un maestro</b>
+        <div class="toolbar" style="align-items:center;margin-top:4px">
+          <select id="assignFilter" style="flex:1">
+            <option value="sin">Solo sin asignar</option>
+            <option value="todos">Todas las prácticas</option>
+          </select>
+          <button class="btn btn-a" onclick="renderPanelAsignacion()">Cargar</button>
+        </div>
+        <div id="assignPanelWrap"></div>
+        <div class="toolbar" style="margin-top:6px">
+          <select id="assignTarget" style="flex:1"></select>
+          <button class="btn btn-g" onclick="asignarMaestros()">Asignar seleccionadas</button>
+        </div>
+      </div>
+      <div style="margin-top:10px;border-top:1.5px solid var(--borde);padding-top:10px">
+        <b>Enviar aviso a todos los capturistas</b>
+        <textarea id="avisoEditor" rows="3" placeholder="Mensaje visible al entrar y capturar" style="width:100%;margin-top:4px"></textarea>
+        <div class="toolbar" style="margin-top:6px">
+          <button class="btn btn-g" onclick="publicarAviso()">Publicar aviso</button>
+        </div>
+      </div>
+      <p class="small">Agrega, renombra o reasigna maestros. Renombra actualizará también prácticas ya registradas.</p>
+    </div>
+  </div>
+
+  <div class="card"><h2>FOLIO Y FECHA DE INGRESO</h2>
+    <div class="grid3">
+      <div><label>Folio (automático, no se repite)</label><input type="text" id="folio" readonly style="background:#eef2f6;font-weight:bold"></div>
+      <div><label>Fecha de ingreso</label><input type="date" id="fecha_ing"></div>
+      <div><label>Hora de ingreso</label><input type="time" id="hora_ing"></div>
+    </div>
+    <div><label>Recibido por — nombre de quien realiza la recepción (obligatorio)</label><input type="text" id="recibido_por" placeholder="Ej: Juan Pérez, grupo 3-A"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>1. DATOS DEL PROPIETARIO / RESPONSABLE</h2>
+      <label>Nombre</label><input type="text" id="prop_nombre">
+      <div class="grid2"><div><label>Teléfono</label><input type="tel" id="prop_tel"></div><div><label>Correo</label><input type="email" id="prop_correo"></div></div>
+      <label>Dirección</label><input type="text" id="prop_dir">
+    </div>
+    <div class="card"><h2>2. DATOS DEL VEHÍCULO</h2>
+      <div class="checks">
+        <label><input type="radio" name="tipo" value="Automóvil" checked> Automóvil</label>
+        <label><input type="radio" name="tipo" value="Motocicleta"> Motocicleta</label>
+      </div>
+      <div class="grid2">
+        <div><label>Marca</label><input type="text" id="v_marca"></div><div><label>Modelo</label><input type="text" id="v_modelo"></div>
+        <div><label>Año</label><input type="text" id="v_ano"></div><div><label>Color</label><input type="text" id="v_color"></div>
+        <div><label>Placas</label><input type="text" id="v_placas"></div><div><label>No. Serie (VIN/NIV)</label><input type="text" id="v_vin"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card"><h2>MAESTRO / INSTRUCTOR RESPONSABLE DE LA PRÁCTICA</h2>
+    <label>Maestro que imparte la práctica (obligatorio para las estadísticas)</label>
+    <select id="v_maestro"></select>
+    <div id="maestroOtro" hidden>
+      <label>Otro / nuevo maestro</label>
+      <input type="text" id="v_maestro_otro" placeholder="Nombre completo del maestro">
+    </div>
+    <p class="small">El alumno selecciona al maestro; el sistema registra la práctica para sus estadísticas.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>3. CONDICIONES DE INGRESO</h2>
+      <label>Kilometraje (km)</label><input type="number" id="km_ing">
+      <label>Combustible</label><div class="checks" id="comb_ing">
+        <label><input type="radio" name="comb_ing" value="Vacío">Vacío</label><label><input type="radio" name="comb_ing" value="1/4">1/4</label><label><input type="radio" name="comb_ing" value="1/2">1/2</label><label><input type="radio" name="comb_ing" value="3/4">3/4</label><label><input type="radio" name="comb_ing" value="Lleno">Lleno</label>
+      </div>
+      <label>Batería</label><div class="checks"><label><input type="radio" name="bat" value="Buena">Buena</label><label><input type="radio" name="bat" value="Descargada">Descargada</label><label><input type="radio" name="bat" value="No aplica">No aplica</label></div>
+      <div class="grid3"><div><label>Llaves ¿Trae?</label><div class="checks"><label><input type="radio" name="llaves" value="Sí">Sí</label><label><input type="radio" name="llaves" value="No">No</label></div></div><div><label>Cantidad</label><input type="number" id="llaves_cant" value="1"></div><div><label>Llega</label><select id="llega"><option>Rodando</option><option>En grúa</option><option>Otro</option></select></div></div>
+      <label>Otro (llega)</label><input type="text" id="llega_otro">
+    </div>
+    <div class="card"><h2>4. MOTIVO DE INGRESO / ACTIVIDAD PRÁCTICA</h2>
+      <div class="checks" style="flex-direction:column;align-items:flex-start">
+        <label><input type="checkbox" id="mot1"> Diagnóstico</label>
+        <label><input type="checkbox" id="mot2"> Mantenimiento</label>
+        <label><input type="checkbox" id="mot3"> Reparación específica</label>
+        <label><input type="checkbox" id="mot4"> Práctica didáctica</label>
+        <label><input type="checkbox" id="mot5"> Otro: <input type="text" id="mot_otro" style="width:180px"></label>
+      </div>
+      <label>Descripción de la falla reportada / actividad solicitada</label><textarea id="falla_desc" rows="4"></textarea>
+    </div>
+  </div>
+
+  <div class="card"><h2>5. INSPECCIÓN VISUAL AL INGRESO</h2>
+    <table class="insp"><thead><tr><th>ELEMENTO</th><th>BUEN ESTADO</th><th>DETALLES / DAÑOS</th></tr></thead><tbody id="inspBody"></tbody></table>
+  </div>
+
+  <div class="card"><h2>6. DAÑOS — FOTOS DEL VEHÍCULO <span id="fotosReqTitulo" style="background:#fff;color:#c11f2b;padding:2px 8px;border-radius:12px;font-size:12px">MÍNIMO 4 OBLIGATORIAS</span></h2>
+    <div class="fotos-meta">
+      <span class="fotos-badge" id="fotosBadge">📷 0 / 4 fotos</span>
+      <span class="fotos-sugerencia" id="fotosFalta">Faltan 4: toma frente, atrás y los 2 laterales</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-a" onclick="document.getElementById('fotoCam').click()">📷 Tomar foto</button>
+      <button class="btn btn-a" onclick="document.getElementById('fotoFile').click()">🖼️ Subir fotos</button>
+    </div>
+    <p class="small">Tome fotos del vehículo (frente, atrás, laterales y detalles). <b>Son obligatorias mínimo 4</b>. Luego toque cada foto y marque los daños con X rojas.</p>
+    <div class="marca-grid" id="marcaFotosGrid"></div>
+    <input type="file" id="fotoCam" accept="image/*" capture="environment" hidden onchange="onFotosSel(this)">
+    <input type="file" id="fotoFile" accept="image/*" multiple hidden onchange="onFotosSel(this)">
+    <div class="fotos-grid" id="fotosGrid"></div>
+    <p class="small">Las fotos se comprimen solas y se guardan en el expediente (compartido). Toque la imagen para anotar la nota al pie.</p>
+    <label>Notas de daños preexistentes</label><textarea id="danos_notas" placeholder="Ej: rayón puerta delantera derecha, faro trasero roto..."></textarea>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h2>7. INVENTARIO DE ACCESORIOS</h2>
+      <div class="checks" style="flex-direction:column;align-items:flex-start">
+        <label><input type="checkbox" id="inv1"> Llave de tuercas / seguridad</label>
+        <label><input type="checkbox" id="inv2"> Gato</label>
+        <label><input type="checkbox" id="inv3"> Llanta de refacción</label>
+        <label><input type="checkbox" id="inv4"> Herramientas</label>
+        <label><input type="checkbox" id="inv5"> Manual del propietario</label>
+        <label><input type="checkbox" id="inv6"> Tarjeta de circulación</label>
+        <label><input type="checkbox" id="inv7"> Otros: <input type="text" id="inv_otro" style="width:150px"></label>
+      </div>
+    </div>
+    <div class="card"><h2>8. OBSERVACIONES AL RECIBIR</h2><textarea id="obs_ing" rows="8"></textarea></div>
+    <div class="card"><h2>9. AUTORIZACIÓN PARA PRÁCTICAS</h2>
+      <div class="checks" style="flex-direction:column;align-items:flex-start">
+        <label><input type="checkbox" id="aut1"> Diagnóstico con equipo de escaneo</label>
+        <label><input type="checkbox" id="aut2"> Desmontaje de componentes</label>
+        <label><input type="checkbox" id="aut3"> Prueba de manejo</label>
+        <label><input type="checkbox" id="aut4"> Uso de elevador y herramientas</label>
+        <label><input type="checkbox" id="aut5"> Otras: <input type="text" id="aut_otro" style="width:140px"></label>
+      </div>
+      <label>Firma del propietario / responsable (dibuje con el dedo o mouse)</label>
+      <canvas class="firma" id="fProp" width="600" height="130"></canvas>
+      <button class="btn btn-r" onclick="limpiarFirma('fProp')">Borrar firma</button>
+    </div>
+  </div>
+
+  <div class="card" style="border:2px solid var(--rojo)"><h2 style="background:var(--rojo)">CONTROL DE SALIDA / CIERRE DE PRÁCTICA</h2>
+    <div class="grid3">
+      <div><h3>10. PROCESOS REALIZADOS</h3><textarea id="proc" rows="6"></textarea>
+        <label>Firma alumno(s)</label><canvas class="firma" id="fAlu" width="600" height="130"></canvas><button class="btn btn-r" onclick="limpiarFirma('fAlu')">Borrar</button>
+      </div>
+      <div><h3>11. RECOMENDACIONES FINALES</h3><textarea id="recom" rows="6"></textarea>
+        <label>Firma instructor</label><canvas class="firma" id="fIns" width="600" height="130"></canvas><button class="btn btn-r" onclick="limpiarFirma('fIns')">Borrar</button>
+      </div>
+      <div><h3>12. CONDICIONES AL SALIR</h3>
+        <label>Kilometraje final</label><input type="number" id="km_fin">
+        <label>Combustible final</label><div class="checks"><label><input type="radio" name="comb_fin" value="Vacío">Vacío</label><label><input type="radio" name="comb_fin" value="1/4">1/4</label><label><input type="radio" name="comb_fin" value="1/2">1/2</label><label><input type="radio" name="comb_fin" value="3/4">3/4</label><label><input type="radio" name="comb_fin" value="Lleno">Lleno</label></div>
+        <label>Daños nuevos</label><div class="checks"><label><input type="radio" name="danosN" value="Sí">Sí</label><label><input type="radio" name="danosN" value="No" checked>No</label></div>
+        <label>Observaciones salida</label><textarea id="obs_sal" rows="3"></textarea>
+        <div class="grid2"><div><label>Fecha salida</label><input type="date" id="fecha_sal"></div><div><label>Hora salida</label><input type="time" id="hora_sal"></div></div>
+        <label>Firma propietario salida</label><canvas class="firma" id="fPropSal" width="600" height="130"></canvas><button class="btn btn-r" onclick="limpiarFirma('fPropSal')">Borrar</button>
+      </div>
+    </div>
+  </div>
+  <div class="card"><h2>13. AVISO DE PRIVACIDAD Y EXCLUSIÓN DE RESPONSABILIDADES</h2>
+    <p class="small"><b>AVISO DE PRIVACIDAD SIMPLIFICADO.</b> Responsable: Escuela de Mecánica Automotriz del Grupo Holandés. Los datos personales recabados en este formato (nombre, teléfono, correo, dirección y datos del vehículo) serán utilizados únicamente para el registro, control y seguimiento de las prácticas académicas. No serán transferidos a terceros, salvo requerimiento de autoridad competente. Usted podrá ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) directamente en las instalaciones de la escuela. Al firmar este formato, el propietario o responsable otorga su consentimiento para el tratamiento de sus datos con las finalidades señaladas.</p>
+    <p class="small"><b>EXCLUSIÓN DE RESPONSABILIDADES.</b> El propietario o responsable manifiesta que el vehículo ingresa de manera voluntaria para fines exclusivamente académicos y didácticos. La Escuela de Mecánica Automotriz del Grupo Holandés <b>no se hace responsable</b> por fallas mecánicas preexistentes, desgaste natural derivado del uso didáctico, ni por objetos de valor no declarados en el inventario de accesorios. La responsabilidad directa sobre el resguardo, manejo y cuidado del vehículo durante la práctica corresponde a <b>los alumnos que lo reciben y al profesor que los instruye</b>, quienes deberán devolverlo en las condiciones registradas, salvo el desgaste propio de la actividad autorizada.</p>
+    <div class="checks"><label style="font-weight:bold"><input type="checkbox" id="acepta"> El propietario/responsable manifiesta haber leído el aviso de privacidad y la exclusión de responsabilidades y estar de acuerdo. (Obligatorio para guardar)</label></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn btn-g" onclick="guardar()">💾 Guardar recepción</button>
+    <button class="btn btn-o" onclick="vistaPrevia()">🖨️ Vista previa / Imprimir hoja</button>
+    <button class="btn btn-a" onclick="descargarFicha()">⬇ Descargar ficha</button>
+    <button class="btn btn-a" onclick="vistaPrevia()">Imprimir directo</button>
+  </div>
+  <p class="small">📁 En modo compartido los folios se guardan en <b>recepciones.json</b> de la PC anfitriona y se ven en todos los celulares. Sin servidor, se guarda local. Use <b>Exportar respaldo</b> periódicamente.</p>
+  <footer style="text-align:center;padding:14px;background:linear-gradient(90deg,#0d3f57,#c11f2b);color:#fff;border-radius:10px;font-size:12px;letter-spacing:.4px">DISCIPLINA • CONOCIMIENTO • HABILIDAD • OPORTUNIDADES — <b>MÁS QUE MECÁNICA, FORMAMOS TU FUTURO</b></footer>
+</main>
+
+<div id="modalMarca"><div class="modal-box">
+  <h3 style="margin:0 0 6px">Marcar daño sobre foto <span id="mmCount" class="badge">0 marcas</span></h3>
+  <p class="small">Toque/clic sobre la foto para poner una X roja. Botón deshacer para quitar la última.</p>
+  <canvas id="cvMarca" width="600" height="400"></canvas>
+  <div class="toolbar" style="margin-top:8px">
+    <button class="btn btn-a" onclick="deshacerMarca()">↩ Deshacer última</button>
+    <button class="btn btn-r" onclick="limpiarMarcas()">🗑 Limpiar</button>
+    <button class="btn btn-g" onclick="cerrarMarcador()">✅ Listo</button>
+  </div>
+</div></div>
+
+<!-- HOJA IMPRIMIBLE -->
+<div id="hojaWrap"><div id="hoja"></div></div>
+
+<script>
+const KEY='gh_recepciones_v1';
+const ELEMENTOS=["Carrocería / Pintura","Cristales / Espejos","Llantas","Rines","Luces (delanteras / traseras)","Tablero / Testigos","Interior (asientos, tapetes)","Fugas (aceite, refrigerante, etc.)"];
+const inspBody=document.getElementById('inspBody');
+ELEMENTOS.forEach((e,i)=>{inspBody.innerHTML+=`<tr><td>${e}</td><td style="text-align:center"><input type="checkbox" id="insp_ok_${i}" checked></td><td><input type="text" id="insp_det_${i}"></td></tr>`});
+
+// Firmas
+function firmaPad(id){const c=document.getElementById(id),x=c.getContext('2d');let d=false;
+function pos(e){const r=c.getBoundingClientRect();let cx,cy;if(e.touches){cx=e.touches[0].clientX;cy=e.touches[0].clientY}else{cx=e.clientX;cy=e.clientY}return[(cx-r.left)*(c.width/r.width),(cy-r.top)*(c.height/r.height)]}
+c.addEventListener('mousedown',e=>{d=true;x.beginPath();const[a,b]=pos(e);x.moveTo(a,b)});
+c.addEventListener('mousemove',e=>{if(!d)return;const[a,b]=pos(e);x.lineWidth=2.5;x.lineCap='round';x.strokeStyle='#000';x.lineTo(a,b);x.stroke()});
+window.addEventListener('mouseup',()=>d=false);
+c.addEventListener('touchstart',e=>{e.preventDefault();d=true;x.beginPath();const[a,b]=pos(e);x.moveTo(a,b)},{passive:false});
+c.addEventListener('touchmove',e=>{e.preventDefault();if(!d)return;const[a,b]=pos(e);x.lineWidth=2.5;x.lineTo(a,b);x.stroke()},{passive:false});
+c.addEventListener('touchend',()=>d=false);}
+['fProp','fAlu','fIns','fPropSal'].forEach(firmaPad);
+function limpiarFirma(id){const c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+
+// Daños: diagramas de referencia mejorados (lateral + superior) + puntos
+let ptsAuto=[],ptsMoto=[];
+function rueda(x,cx,cy,r){
+  x.save();x.fillStyle='#1c1e22';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  x.fillStyle='#c7d0d8';x.beginPath();x.arc(cx,cy,r*0.55,0,7);x.fill();
+  x.fillStyle='#0d3f57';x.beginPath();x.arc(cx,cy,r*0.22,0,7);x.fill();x.restore();
+}
+function dibujarAuto(x){
+  // --- LATERAL (izq) ---
+  x.save();
+  x.strokeStyle='#0d3f57';x.lineWidth=2.5;x.fillStyle='#eef3f7';x.lineJoin='round';
+  x.beginPath();
+  x.moveTo(15,150);x.lineTo(20,130);x.lineTo(55,125);x.lineTo(85,100);x.lineTo(150,95);x.lineTo(185,120);x.lineTo(230,125);x.lineTo(235,150);x.closePath();x.fill();x.stroke();
+  // ventanas lateral
+  x.fillStyle='#bcd7e6';x.strokeStyle='#0d3f57';x.lineWidth=2;
+  x.beginPath();x.moveTo(90,104);x.lineTo(115,104);x.lineTo(115,122);x.lineTo(70,123);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(120,104);x.lineTo(148,100);x.lineTo(172,120);x.lineTo(120,122);x.closePath();x.fill();x.stroke();
+  // puerta + manija + luces
+  x.beginPath();x.moveTo(118,100);x.lineTo(118,150);x.stroke();
+  x.fillStyle='#0d3f57';x.fillRect(128,130,14,4);
+  x.fillStyle='#f6c445';x.fillRect(228,132,8,10);
+  x.fillStyle='#c11f2b';x.fillRect(14,134,8,10);
+  rueda(x,65,155,22);rueda(x,190,155,22);
+  x.fillStyle='#0d3f57';x.font='bold 11px Arial';x.fillText('LATERAL',95,195);
+  x.restore();
+  // --- SUPERIOR (der) ---
+  x.save();
+  const cx=375;
+  x.fillStyle='#eef3f7';x.strokeStyle='#0d3f57';x.lineWidth=2.5;
+  // carrocería superior redondeada
+  x.beginPath();
+  x.moveTo(cx-42,25);x.lineTo(cx+42,25);x.quadraticCurveTo(cx+52,25,cx+52,45);
+  x.lineTo(cx+48,120);x.lineTo(cx+55,130);x.lineTo(cx+55,175);x.lineTo(cx+42,195);
+  x.lineTo(cx-42,195);x.lineTo(cx-55,175);x.lineTo(cx-55,130);x.lineTo(cx-48,120);x.lineTo(cx-52,45);
+  x.quadraticCurveTo(cx-52,25,cx-42,25);x.closePath();x.fill();x.stroke();
+  // parabrisas / medallón / techo
+  x.fillStyle='#bcd7e6';x.strokeStyle='#0d3f57';x.lineWidth=2;
+  x.beginPath();x.moveTo(cx-34,55);x.lineTo(cx+34,55);x.lineTo(cx+30,82);x.lineTo(cx-30,82);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(cx-30,138);x.lineTo(cx+30,138);x.lineTo(cx+34,163);x.lineTo(cx-34,163);x.closePath();x.fill();x.stroke();
+  x.strokeRect(cx-28,90,56,42);
+  // faros / calaveras
+  x.fillStyle='#f6c445';x.fillRect(cx-38,22,22,8);x.fillRect(cx+16,22,22,8);
+  x.fillStyle='#c11f2b';x.fillRect(cx-38,190,22,8);x.fillRect(cx+16,190,22,8);
+  // espejos
+  x.fillStyle='#0d3f57';x.fillRect(cx-62,108,10,12);x.fillRect(cx+52,108,10,12);
+  // llantas superiores (4)
+  x.fillStyle='#1c1e22';
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{
+    x.save();x.translate(cx+sx*52,sy>0?168:52);x.fillRect(-6,-16,12,32);x.restore();
+  });
+  x.fillStyle='#0d3f57';x.font='bold 11px Arial';x.fillText('SUPERIOR',cx-28,212);
+  x.restore();
+  // divisoria
+  x.save();x.strokeStyle='#9fb3c3';x.setLineDash([5,4]);x.beginPath();x.moveTo(250,10);x.lineTo(250,210);x.stroke();x.restore();
+}
+function dibujarMoto(x){
+  // --- LATERAL (izq) ---
+  x.save();
+  x.strokeStyle='#0d3f57';x.lineWidth=2.5;x.lineCap='round';x.lineJoin='round';
+  // llantas
+  rueda(x,55,160,26);rueda(x,200,160,26);
+  // horquilla delantera + manillar
+  x.beginPath();x.moveTo(200,160);x.lineTo(178,95);x.stroke();
+  x.beginPath();x.moveTo(178,95);x.lineTo(195,85);x.lineTo(195,75);x.moveTo(178,95);x.lineTo(160,88);x.stroke();
+  // tanque + asiento + chasis
+  x.fillStyle='#eef3f7';
+  x.beginPath();x.moveTo(120,110);x.lineTo(155,105);x.lineTo(145,130);x.lineTo(110,132);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(80,115);x.lineTo(115,112);x.lineTo(112,125);x.lineTo(78,128);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(55,160);x.lineTo(110,130);x.lineTo(145,130);x.lineTo(200,160);x.stroke();
+  // escape
+  x.lineWidth=6;x.strokeStyle='#8a97a3';x.beginPath();x.moveTo(120,165);x.lineTo(195,168);x.stroke();
+  x.lineWidth=2.5;x.strokeStyle='#0d3f57';
+  // faro
+  x.fillStyle='#f6c445';x.beginPath();x.arc(188,110,7,0,7);x.fill();x.stroke();
+  x.fillStyle='#0d3f57';x.font='bold 11px Arial';x.fillText('LATERAL',95,205);
+  x.restore();
+  // --- SUPERIOR (der) ---
+  x.save();
+  const cx=375,cy=110;
+  x.fillStyle='#eef3f7';x.strokeStyle='#0d3f57';x.lineWidth=2.5;
+  x.beginPath();x.ellipse(cx,cy,26,72,0,0,7);x.fill();x.stroke();
+  // asiento / tanque superior
+  x.fillStyle='#bcd7e6';x.beginPath();x.ellipse(cx,cy+25,15,30,0,0,7);x.fill();x.stroke();
+  x.beginPath();x.ellipse(cx,cy-28,12,18,0,0,7);x.fill();x.stroke();
+  // manillar superior
+  x.lineWidth=4;x.beginPath();x.moveTo(cx-38,cy-72);x.lineTo(cx+38,cy-72);x.stroke();
+  x.lineWidth=2.5;x.beginPath();x.moveTo(cx,cy-72);x.lineTo(cx,cy-50);x.stroke();
+  // llantas superior (frente / atrás)
+  x.fillStyle='#1c1e22';x.fillRect(cx-10,cy-102,20,28);x.fillRect(cx-10,cy+74,20,28);
+  // faro / stop
+  x.fillStyle='#f6c445';x.fillRect(cx-9,cy-76,18,7);
+  x.fillStyle='#c11f2b';x.fillRect(cx-9,cy+69,18,7);
+  x.fillStyle='#0d3f57';x.font='bold 11px Arial';x.fillText('SUPERIOR',cx-28,205);
+  x.restore();
+  x.save();x.strokeStyle='#9fb3c3';x.setLineDash([5,4]);x.beginPath();x.moveTo(250,10);x.lineTo(250,210);x.stroke();x.restore();
+}
+// Diagramas eliminados: el marcado de daños ahora es solo sobre fotos.
+// ptsAuto/ptsMoto se conservan por compatibilidad con expedientes antiguos.
+function dibujarDano(){}
+function initDano(){}
+function limpiarCv(){}
+
+// Fotos
+let FOTOS=[];
+function comprimir(file){
+  return new Promise(res=>{
+    const r=new FileReader();
+    r.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const max=1280; let w=img.width,h=img.height;
+        const s=Math.min(1,max/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s);
+        const c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        res(c.toDataURL('image/jpeg',0.72));
+      };
+      img.onerror=()=>res(r.result);
+      img.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+async function onFotosSel(inp){
+  const files=[...(inp.files||[])];
+  for(const f of files){
+    if(FOTOS.length>=12){alert('Máximo 12 fotos por expediente');break}
+    if(!f.type.startsWith('image/'))continue;
+    FOTOS.push({img:await comprimir(f),nota:'',fecha:new Date().toLocaleString(),marcas:[]});
+  }
+  inp.value=''; renderFotos();
+}
+const FOTOS_MIN=4;
+const SUGERENCIAS_FOTO=['Frente del vehículo','Parte trasera','Lateral izquierdo','Lateral derecho'];
+function renderFotos(){
+  const g=document.getElementById('fotosGrid');
+  const bc=document.getElementById('fotoCount2'); if(bc)bc.textContent=FOTOS.length+' fotos';
+  const badge=document.getElementById('fotosBadge'), falta=document.getElementById('fotosFalta');
+  const suf=FOTOS.length>=FOTOS_MIN;
+  if(badge){badge.textContent='📷 '+FOTOS.length+' / '+FOTOS_MIN+' fotos';badge.classList.toggle('ok',suf)}
+  if(falta){
+    falta.textContent = suf
+      ? '✅ Mínimo cumplido. Puedes agregar más fotos de detalles o daños.'
+      : 'Faltan '+(FOTOS_MIN-FOTOS.length)+': '+SUGERENCIAS_FOTO.slice(FOTOS.length,4).join(', ');
+  }
+  g.innerHTML='';
+  FOTOS.forEach((f,i)=>{
+    if(!f.marcas)f.marcas=[];
+    const d=document.createElement('div'); d.className='foto-item';
+    d.innerHTML=`<img src="${f.img}" onclick="abrirMarcador(${i})" title="Tocar para marcar daños"><input placeholder="Nota (ej: golpe puerta)" value="${(f.nota||'').replace(/"/g,'&quot;')}" oninput="FOTOS[${i}].nota=this.value"><button onclick="abrirMarcador(${i})">📍 Marcar (${f.marcas.length})</button><button onclick="borrarFoto(${i})">✕ Quitar</button>`;
+    g.appendChild(d);
+  });
+  renderMarcaGrid();
+  actualizarAvance();
+}
+function renderMarcaGrid(){
+  const g=document.getElementById('marcaFotosGrid'); if(!g)return;
+  g.innerHTML='';
+  if(!FOTOS.length){g.innerHTML='<p class="small">Aún no hay fotos. Use 📷 Tomar foto o 🖼️ Subir fotos; luego toque cada foto para marcar los daños.</p>';return}
+  FOTOS.forEach((f,i)=>{
+    if(!f.marcas)f.marcas=[];
+    const d=document.createElement('div'); d.className='marca-item'; d.onclick=()=>abrirMarcador(i);
+    d.innerHTML=`<img src="${f.img}"><span class="n">${f.marcas.length} X</span><span class="t">Foto ${i+1} · tocar para marcar</span>`;
+    g.appendChild(d);
+  });
+}
+function borrarFoto(i){if(confirm('¿Quitar esta foto?')){FOTOS.splice(i,1);renderFotos()}}
+// Marcador sobre foto
+let IDX_MARCA=-1, IMG_MARCA=null;
+function abrirMarcador(i){
+  IDX_MARCA=i; IMG_MARCA=new Image();
+  IMG_MARCA.onload=dibujarMarcador;
+  IMG_MARCA.src=FOTOS[i].img;
+  document.getElementById('modalMarca').classList.add('open');
+}
+function cerrarMarcador(){document.getElementById('modalMarca').classList.remove('open');renderFotos()}
+function dibujarMarcador(){
+  const c=document.getElementById('cvMarca'),x=c.getContext('2d');
+  if(!IMG_MARCA||!IMG_MARCA.width)return;
+  const s=Math.min(c.width/IMG_MARCA.width,400/IMG_MARCA.height);
+  const w=Math.round(IMG_MARCA.width*s),h=Math.round(IMG_MARCA.height*s);
+  c.width=w;c.height=h;
+  x.drawImage(IMG_MARCA,0,0,w,h);
+  const m=FOTOS[IDX_MARCA].marcas||[];
+  document.getElementById('mmCount').textContent=m.length+' marcas';
+  x.strokeStyle='red';x.lineWidth=3;x.fillStyle='red';x.font='bold 22px Arial';
+  m.forEach(p=>{
+    const px=p.x*w,py=p.y*h;
+    x.beginPath();x.arc(px,py,11,0,7);x.stroke();
+    x.beginPath();x.moveTo(px-7,py-7);x.lineTo(px+7,py+7);x.moveTo(px+7,py-7);x.lineTo(px-7,py+7);x.stroke();
+  });
+}
+function puntoMarca(e){
+  if(IDX_MARCA<0||!IMG_MARCA||!IMG_MARCA.width)return;
+  const c=document.getElementById('cvMarca'),r=c.getBoundingClientRect();
+  let cx,cy; if(e.touches&&e.touches[0]){cx=e.touches[0].clientX;cy=e.touches[0].clientY}else{cx=e.clientX;cy=e.clientY}
+  const px=(cx-r.left)*(c.width/r.width)/c.width, py=(cy-r.top)*(c.height/r.height)/c.height;
+  FOTOS[IDX_MARCA].marcas.push({x:Math.min(1,Math.max(0,px)),y:Math.min(1,Math.max(0,py))});
+  dibujarMarcador();
+}
+function deshacerMarca(){if(IDX_MARCA>=0){FOTOS[IDX_MARCA].marcas.pop();dibujarMarcador()}}
+function limpiarMarcas(){if(IDX_MARCA>=0&&confirm('¿Borrar todas las marcas de esta foto?')){FOTOS[IDX_MARCA].marcas=[];dibujarMarcador()}}
+
+// Datos
+function val(id){return document.getElementById(id).value||''}
+function chk(id){return document.getElementById(id).checked}
+function radio(name){const e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:''}
+function getData(){
+ const insp=ELEMENTOS.map((e,i)=>({el:e,ok:document.getElementById('insp_ok_'+i).checked,det:document.getElementById('insp_det_'+i).value}));
+  const fel=document.getElementById('folio');
+  if(!fel.dataset.uid)fel.dataset.uid=(crypto.randomUUID?crypto.randomUUID():'uid-'+Date.now()+'-'+Math.floor(Math.random()*1e6));
+  return {folio:val('folio'),uid:fel.dataset.uid,fecha_ing:val('fecha_ing'),hora_ing:val('hora_ing'),recibido_por:val('recibido_por'),acepta:document.getElementById('acepta')?.checked||false,
+ prop:{nombre:val('prop_nombre'),tel:val('prop_tel'),correo:val('prop_correo'),dir:val('prop_dir')},
+ tipo:radio('tipo'),marca:val('v_marca'),modelo:val('v_modelo'),ano:val('v_ano'),color:val('v_color'),placas:val('v_placas'),vin:val('v_vin'),
+ km_ing:val('km_ing'),comb_ing:radio('comb_ing'),bat:radio('bat'),llaves:radio('llaves'),llaves_cant:val('llaves_cant'),llega:val('llega'),llega_otro:val('llega_otro'),
+ mot:{d:chk('mot1'),m:chk('mot2'),r:chk('mot3'),p:chk('mot4'),o:chk('mot5'),otro:val('mot_otro')},falla:val('falla_desc'),
+ insp,danos_notas:val('danos_notas'),
+ inv:{i1:chk('inv1'),i2:chk('inv2'),i3:chk('inv3'),i4:chk('inv4'),i5:chk('inv5'),i6:chk('inv6'),i7:chk('inv7'),otro:val('inv_otro')},
+ obs_ing:val('obs_ing'),aut:{a1:chk('aut1'),a2:chk('aut2'),a3:chk('aut3'),a4:chk('aut4'),a5:chk('aut5'),otro:val('aut_otro')},
+ proc:val('proc'),recom:val('recom'),km_fin:val('km_fin'),comb_fin:radio('comb_fin'),danosN:radio('danosN'),obs_sal:val('obs_sal'),fecha_sal:val('fecha_sal'),hora_sal:val('hora_sal'),
+ fProp:document.getElementById('fProp').toDataURL(),fAlu:document.getElementById('fAlu').toDataURL(),fIns:document.getElementById('fIns').toDataURL(),fPropSal:document.getElementById('fPropSal').toDataURL(),
+ maestro:maestroSeleccionado(),
+  ptsAuto,ptsMoto,fotos:FOTOS,updated:new Date().toISOString()};
+}
+function setData(d){
+ const S=(id,v)=>{document.getElementById(id).value=v||''},C=(id,v)=>{document.getElementById(id).checked=!!v};
+  S('folio',d.folio);document.getElementById('folio').dataset.uid=d.uid||'';S('fecha_ing',d.fecha_ing);S('hora_ing',d.hora_ing);S('recibido_por',d.recibido_por);C('acepta',d.acepta);
+ S('prop_nombre',d.prop?.nombre);S('prop_tel',d.prop?.tel);S('prop_correo',d.prop?.correo);S('prop_dir',d.prop?.dir);
+ if(d.tipo)document.querySelector(`input[name="tipo"][value="${d.tipo}"]`).checked=true;
+ S('v_marca',d.marca);S('v_modelo',d.modelo);S('v_ano',d.ano);S('v_color',d.color);S('v_placas',d.placas);S('v_vin',d.vin);
+ S('km_ing',d.km_ing);if(d.comb_ing)document.querySelector(`input[name="comb_ing"][value="${d.comb_ing}"]`)?.click();
+ if(d.bat)document.querySelector(`input[name="bat"][value="${d.bat}"]`)?.click();
+ if(d.llaves)document.querySelector(`input[name="llaves"][value="${d.llaves}"]`)?.click();
+ S('llaves_cant',d.llaves_cant);S('llega',d.llega);S('llega_otro',d.llega_otro);
+ C('mot1',d.mot?.d);C('mot2',d.mot?.m);C('mot3',d.mot?.r);C('mot4',d.mot?.p);C('mot5',d.mot?.o);S('mot_otro',d.mot?.otro);S('falla_desc',d.falla);
+ d.insp?.forEach((r,i)=>{document.getElementById('insp_ok_'+i).checked=r.ok;document.getElementById('insp_det_'+i).value=r.det||''});
+ S('danos_notas',d.danos_notas);
+ C('inv1',d.inv?.i1);C('inv2',d.inv?.i2);C('inv3',d.inv?.i3);C('inv4',d.inv?.i4);C('inv5',d.inv?.i5);C('inv6',d.inv?.i6);C('inv7',d.inv?.i7);S('inv_otro',d.inv?.otro);
+ S('obs_ing',d.obs_ing);C('aut1',d.aut?.a1);C('aut2',d.aut?.a2);C('aut3',d.aut?.a3);C('aut4',d.aut?.a4);C('aut5',d.aut?.a5);S('aut_otro',d.aut?.otro);
+ S('proc',d.proc);S('recom',d.recom);S('km_fin',d.km_fin);
+ if(d.comb_fin)document.querySelector(`input[name="comb_fin"][value="${d.comb_fin}"]`)?.click();
+ if(d.danosN)document.querySelector(`input[name="danosN"][value="${d.danosN}"]`)?.click();
+ S('obs_sal',d.obs_sal);S('fecha_sal',d.fecha_sal);S('hora_sal',d.hora_sal);
+  ptsAuto=d.ptsAuto||[];ptsMoto=d.ptsMoto||[];
+  if(d.folio)EDITANDO=d.folio;
+  try{poblarSelectMaestros();const sm=document.getElementById('v_maestro');if(sm){if(MAESTROS.includes(d.maestro||''))sm.value=d.maestro;else if(d.maestro){sm.value='__otro__';const io=document.getElementById('v_maestro_otro');if(io)io.value=d.maestro;toggleMaestroOtro()}else{sm.value='';toggleMaestroOtro()}}}catch(e){}
+ FOTOS=(d.fotos||[]).map(f=>({...f,marcas:f.marcas||[]}));renderFotos();
+ const load=(id,url)=>{if(url&&url.length>100){const c=document.getElementById(id),x=c.getContext('2d');const im=new Image();im.onload=()=>{x.drawImage(im,0,0,c.width,c.height);try{actualizarAvance()}catch(e){}};im.src=url}};
+ ['fProp','fAlu','fIns','fPropSal'].forEach(id=>limpiarFirma(id));
+ load('fProp',d.fProp);load('fAlu',d.fAlu);load('fIns',d.fIns);load('fPropSal',d.fPropSal);
+}
+function loadAll(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
+// Escritura tolerante: el límite de localStorage es ~5 MB y la base ya la supera;
+// nunca debe tumbar la app ni bloquear el inicio de sesión.
+function setLocal(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function saveAll(a){const ok=setLocal(KEY,JSON.stringify(a));if(!ok)console.warn('localStorage lleno: respaldo local no guardado');return ok}
+// Respaldo local de la lista del servidor. Si no cabe completo, guarda la versión
+// sin fotos ni firmas (el servidor conserva el original y es la fuente de verdad).
+function persistirServidor(arr){
+  if(setLocal(KEY,JSON.stringify(arr||[])))return true;
+  const liviano=(arr||[]).map(r=>{const c={...r};delete c.fotos;['fProp','fAlu','fIns','fPropSal'].forEach(k=>delete c[k]);return c});
+  return setLocal(KEY,JSON.stringify(liviano));
+}
+let MODO_SERVIDOR=false, CACHE_SERVIDOR=[], ROL=null;
+let MAESTROS=[];
+const TOKEN=()=>sessionStorage.getItem('GH_TOKEN')||'';
+function api(p,o={}){const s=p.includes('?')?'&':'?';o.headers={...(o.headers||{}),'X-Token':TOKEN()};return fetch(p+s+'token='+encodeURIComponent(TOKEN()),{cache:'no-store',...o})}
+async function detectarServidor(){
+  try{
+    const r=await api('api/lista');
+    if(r.ok){MODO_SERVIDOR=true;CACHE_SERVIDOR=await r.json();
+      // fusionar a local como respaldo
+      persistirServidor(CACHE_SERVIDOR);
+      document.getElementById('modo').textContent='● COMPARTIDO (PC + celulares)';
+      document.getElementById('modo').style.background='#2e7d32';
+      renderLista(); return;
+    }
+    if(r.status===401||r.status===403){
+      // Sin sesión, o sesión de un rol que no ve la lista (captura): el
+      // servidor está vivo, así que la app funciona en modo compartido.
+      MODO_SERVIDOR=true;CACHE_SERVIDOR=[];
+      let texto=null,fondo=null;
+      if(TOKEN()){
+        try{
+          const rr=await api('api/rol');
+          if(rr.ok){
+            const j=await rr.json();
+            ROL=sessionStorage.getItem('GH_ROL')||j.rol||null;
+            // aplicarRol() ya pintó el indicador con el rol correspondiente
+            if(ROL)aplicarRol();
+          }
+        }catch(e){}
+      }
+      if(!texto){texto='🔒 CONECTADO (inicia sesión)';fondo='#616161'}
+      document.getElementById('modo').textContent=texto;
+      document.getElementById('modo').style.background=fondo;
+      renderLista(); return;
+    }
+  }catch(e){}
+  MODO_SERVIDOR=false;
+  document.getElementById('modo').textContent='● SOLO ESTE EQUIPO';
+  document.getElementById('modo').style.background='#ef6c00';
+}
+function datosActuales(){return MODO_SERVIDOR?CACHE_SERVIDOR:loadAll()}
+async function refrescarServidor(){if(!MODO_SERVIDOR||(ROL!=='admin'&&ROL!=='maestro'))return;try{const r=await api('api/lista');if(r.ok){CACHE_SERVIDOR=await r.json();persistirServidor(CACHE_SERVIDOR);renderLista();renderStats()}}catch(e){}}
+function numFolio(f){const m=/(\d+)\s*$/.exec(f||'');return m?parseInt(m[1],10):0}
+function folioLibre(a,n){const usados=new Set(a.map(x=>x.folio));let f='GH-'+String(n).padStart(4,'0');while(usados.has(f)){n++;f='GH-'+String(n).padStart(4,'0')}return {folio:f,next:n+1}}
+function folioAuto(){const a=datosActuales();let max=0;a.forEach(x=>{max=Math.max(max,numFolio(x.folio))});return folioLibre(a,max+1).folio}
+// Pide folio único al servidor (evita repetidos entre varios celulares). Si no hay servidor, usa local.
+async function folioServidor(){
+  try{const r=await api('api/folio');if(r.ok){const j=await r.json();if(j.folio)return j.folio}}catch(e){}
+  return folioAuto();
+}
+// Validación obligatoria: nombre de quien recibe + firmas correspondientes + aceptación legal
+function firmaVacia(id){
+  const c=document.getElementById(id); if(!c)return true;
+  try{
+    const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    for(let i=3;i<d.length;i+=32){if(d[i]>10)return false}
+    return true;
+  }catch(e){return (c.toDataURL()||'').length<3000}
+}
+function marcarPad(id,vacia){const c=document.getElementById(id);if(c)c.style.border=vacia?'3px solid #c11f2b':''}
+
+// ---------- AVANCE DEL FORMATO (barra de 13 secciones) ----------
+function hayCierrePractica(){
+  return [val('proc'),val('recom'),val('km_fin'),val('fecha_sal'),val('hora_sal'),val('obs_sal')].some(v=>(v||'').trim()!=='');
+}
+function seccionesFormato(){
+  const hayCierre=hayCierrePractica();
+  const inspDet=[...document.querySelectorAll('[id^="insp_det_"]')].some(i=>(i.value||'').trim()!=='');
+  return [
+    {t:'Folio y quien recibe', ok:!!(val('folio')&&val('recibido_por').trim()), id:'recibido_por', opc:false},
+    {t:'1. Propietario', ok:!!val('prop_nombre').trim(), id:'prop_nombre', opc:false},
+    {t:'2. Vehículo', ok:!!(val('v_marca').trim()&&val('v_placas').trim()), id:'v_marca', opc:false},
+    {t:'Maestro responsable', ok:!!maestroSeleccionado(), id:'v_maestro', opc:false},
+    {t:'3. Condiciones de ingreso', ok:!!(val('km_ing')&&radio('comb_ing')&&radio('bat')), id:'km_ing', opc:true},
+    {t:'4. Motivo / falla', ok:!!(chk('mot1')||chk('mot2')||chk('mot3')||chk('mot4')||chk('mot5')||val('falla_desc').trim()), id:'mot1', opc:true},
+    {t:'5. Inspección visual', ok:inspDet, id:'inspBody', opc:true},
+    {t:'6. Fotos (mín. '+FOTOS_MIN+')', ok:FOTOS.length>=FOTOS_MIN, id:'fotosBadge', opc:false},
+    {t:'7. Inventario', ok:!!(chk('inv1')||chk('inv2')||chk('inv3')||chk('inv4')||chk('inv5')||chk('inv6')||chk('inv7')), id:'inv1', opc:true},
+    {t:'8. Observaciones', ok:!!val('obs_ing').trim(), id:'obs_ing', opc:true},
+    {t:'9. Firma propietario', ok:!firmaVacia('fProp'), id:'fProp', opc:false},
+    {t:'13. Aviso de privacidad', ok:!!document.getElementById('acepta')?.checked, id:'acepta', opc:false},
+    {t:'Cierre de práctica', ok:!hayCierre||(!firmaVacia('fAlu')&&!firmaVacia('fIns')&&!firmaVacia('fPropSal')), id:'proc', opc:true}
+  ];
+}
+function actualizarAvance(){
+  const wrap=document.getElementById('avanceWrap'); if(!wrap)return;
+  const secs=seccionesFormato();
+  const hechas=secs.filter(s=>s.ok).length;
+  const total=secs.length;
+  const pct=Math.round(hechas/total*100);
+  document.getElementById('avanceNum').textContent=hechas+'/'+total;
+  document.getElementById('avancePct').textContent=pct+'%';
+  document.getElementById('avanceFill').style.width=pct+'%';
+  const oblig=secs.filter(s=>!s.ok&&!s.opc);
+  document.getElementById('avanceLista').innerHTML=secs.map(s=>{
+    const cls=s.ok?'ok':(s.opc?'opc':'');
+    const mark=s.ok?'✓':(s.opc?'○':'✗');
+    return `<span class="avance-chip ${cls}" onclick="irASeccion('${s.id}')" title="${s.opc?'Recomendado':'Obligatorio'}">${mark} ${s.t}</span>`;
+  }).join('');
+  wrap.classList.toggle('completo',oblig.length===0);
+  wrap.classList.toggle('incompleto',oblig.length>0);
+}
+function irASeccion(id){
+  const el=document.getElementById(id); if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  if(el.tagName==='CANVAS'||el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.tagName==='SELECT'){
+    el.classList.remove('falta-campo'); void el.offsetWidth; el.classList.add('falta-campo');
+    setTimeout(()=>el.classList.remove('falta-campo'),4000);
+    try{el.focus({preventScroll:true})}catch(e){}
+  }else{
+    el.classList.remove('falta-campo'); void el.offsetWidth; el.classList.add('falta-campo');
+    setTimeout(()=>el.classList.remove('falta-campo'),4000);
+  }
+}
+// Actualiza la barra en cada captura (delegación sobre todo el formulario)
+document.addEventListener('input',()=>actualizarAvance());
+document.addEventListener('change',()=>actualizarAvance());
+document.addEventListener('focusout',()=>actualizarAvance());
+
+function validarAntesDeGuardar(){
+  const faltan=[];
+  if(!val('prop_nombre').trim())faltan.push('Nombre del propietario / responsable (sección 1)');
+  if(!val('recibido_por').trim())faltan.push('Nombre de quien realiza la recepción');
+  if(FOTOS.length<FOTOS_MIN)faltan.push('Mínimo '+FOTOS_MIN+' fotos del vehículo — tienes '+FOTOS.length+' (sección 6)');
+  const vP=firmaVacia('fProp');marcarPad('fProp',vP);
+  if(vP)faltan.push('Firma del propietario / responsable (sección 9)');
+  if(!document.getElementById('acepta')?.checked)faltan.push('Aceptación del aviso de privacidad y deslinde (sección 13)');
+  if(!maestroSeleccionado())faltan.push('Maestro responsable de la práctica (sección Maestro)');
+  const hayCierre=[val('proc'),val('recom'),val('km_fin'),val('fecha_sal'),val('hora_sal'),val('obs_sal')].some(v=>(v||'').trim()!=='');
+  const vA=firmaVacia('fAlu'),vI=firmaVacia('fIns'),vS=firmaVacia('fPropSal');
+  marcarPad('fAlu',hayCierre&&vA);marcarPad('fIns',hayCierre&&vI);marcarPad('fPropSal',hayCierre&&vS);
+  if(hayCierre){
+    if(vA)faltan.push('Firma del alumno(s) (cierre de práctica)');
+    if(vI)faltan.push('Firma del instructor (cierre de práctica)');
+    if(vS)faltan.push('Firma del propietario a la salida (cierre de práctica)');
+  }
+  return faltan;
+}
+let EDITANDO=null; // folio del expediente abierto; null = registro nuevo
+async function nuevo(){const f=MODO_SERVIDOR?await folioServidor():folioAuto();EDITANDO=f;setData({folio:f,fecha_ing:new Date().toISOString().slice(0,10),hora_ing:new Date().toTimeString().slice(0,5)});['fProp','fAlu','fIns','fPropSal'].forEach(limpiarFirma);ptsAuto=[];ptsMoto=[];FOTOS=[];renderFotos();window.scrollTo(0,0)}
+async function guardar(){
+ const d=getData();
+ if(!d.folio){d.folio=MODO_SERVIDOR?await folioServidor():folioAuto();document.getElementById('folio').value=d.folio}
+ const faltan=validarAntesDeGuardar();
+ if(faltan.length){
+   actualizarAvance();
+   const f=seccionesFormato().find(s=>!s.ok&&!s.opc);
+   if(f)irASeccion(f.id);
+   alert('❌ No se puede guardar. Faltan '+faltan.length+' cosas:\n• '+faltan.join('\n• ')+'\n\n(arriba está la barra de avance; toca un recuadro rojo para ir al dato)');
+   return
+ }
+  if(MODO_SERVIDOR){
+    try{
+      d.ficha=await fichaHTML(d); // snapshot para archivar como FOLIO_QuienLoGenero.html
+      if(ROL==='admin'||ROL==='maestro')await refrescarServidor();
+      // Si el folio ya existe en el servidor y no es el que estamos editando, pedir uno nuevo (anti-duplicados)
+      if((ROL==='admin'||ROL==='maestro')&&CACHE_SERVIDOR.some(x=>x.folio===d.folio)&&EDITANDO!==d.folio){
+        d.folio=await folioServidor(); EDITANDO=d.folio;
+        document.getElementById('folio').value=d.folio;
+        d.ficha=await fichaHTML(d);
+      }
+      const r=await api('api/guardar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      if(!r.ok)throw 0;
+      EDITANDO=d.folio;if(ROL==='admin'||ROL==='maestro'){await refrescarServidor()}renderLista();try{descargarRespaldo(d)}catch(e){}
+      const av=await avisarMaestro(d);
+      alert('✅ Guardado y compartido '+d.folio+'.\n\n📥 Archivo descargado. Favor de mostrar a su profesor para validación.\n\n'+av);return
+    }catch(e){/* sin red -> cola offline */}
+  }
+  if(location.protocol.startsWith('http')){
+    // Servido por red pero sin conexión: guardar en cola + descargar respaldo,
+    // se envía solo al reconectar (el servidor evita duplicados por uid)
+    try{ d.ficha=d.ficha||await fichaHTML(d); }catch(e){}
+    if(enqueueOutbox(d)){
+      try{ descargarRespaldo(d); }catch(e){}
+      alert('📶 Sin conexión. Guardado en este equipo y DESCARGADO como respaldo (Formato-'+d.folio+'-respaldo.html).\n\n📥 Archivo descargado. Favor de mostrar a su profesor para validación.\n\nAl recuperar conexión se enviará solo a la PC sin duplicarse. También puedes tocar "⏳ por enviar" para reintentarlo.');
+      updateOutboxBadge();
+    }
+    return
+  }
+  let a=loadAll();
+  if(a.some(x=>x.folio===d.folio)&&EDITANDO!==d.folio){d.folio=folioAuto();EDITANDO=d.folio;document.getElementById('folio').value=d.folio}
+  const i=a.findIndex(x=>x.folio===d.folio);if(i>=0)a[i]=d;else a.push(d);
+  if(!saveAll(a))alert('⚠️ El formato se dejó en pantalla, pero NO cabe en la memoria de este equipo.\nUse "🖨 Vista / Imprimir" o "💾 Guardar" en la PC para conservarlo.');
+  EDITANDO=d.folio;renderLista();try{d.ficha=d.ficha||await fichaHTML(d);descargarRespaldo(d)}catch(e){}alert('✅ Guardado '+d.folio+'.\n\n📥 Archivo descargado. Favor de mostrar a su profesor para validación.')}
+// Aviso push al maestro responsable: al guardar, se le avisa para validar/autorizar
+async function avisarMaestro(d){
+  const mae=(d.maestro||'').trim();
+  if(!mae)return '⚠️ Sin maestro asignado: nadie recibirá el aviso de validación.';
+  const veh=[d.marca,d.modelo].filter(Boolean).join(' ');
+  const cuerpo='Formato '+d.folio+' · '+(d.prop?.nombre||'')+(veh?' · '+veh:'')+(d.placas?' · '+d.placas:'')+
+    '. Capturado el '+(d.fecha_ing||'')+'. Entra a la app para VALIDAR y AUTORIZAR la práctica.';
+  try{
+    const r=await api('api/avisar_maestro',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({folio:d.folio,maestro:mae,titulo:'Práctica para validar · '+d.folio,cuerpo:cuerpo,url:'./?abrir='+encodeURIComponent(d.folio)})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok)return '📲 Aviso enviado al celular de '+mae+' para que valide y autorice la práctica.';
+    if(j.error==='sin-celular')
+      return '⚠️ '+(j.mensaje||('Los avisos al celular de '+mae+' se activarán en una próxima fase.'));
+    return '⚠️ No se pudo avisar a '+mae+' ('+(j.error||r.status)+').';
+  }catch(e){
+    return '⚠️ Sin conexión: el aviso a '+mae+' se intentará al reconectar.';
+  }
+}
+// Cola offline: formatos capturados sin conexión, se sincronizan solos
+const KEY_OUT='gh_outbox_v1';
+const ES_SERVIDO=()=>location.protocol.startsWith('http');
+function loadOutbox(){try{return JSON.parse(localStorage.getItem(KEY_OUT)||'[]')}catch(e){return[]}}
+function saveOutbox(a){return setLocal(KEY_OUT,JSON.stringify(a))}
+function updateOutboxBadge(){
+  const n=loadOutbox().length,b=document.getElementById('outboxBadge');
+  if(!b)return; b.hidden=n===0; b.textContent='⏳ '+n+' por enviar';
+}
+function enqueueOutbox(d){
+  try{
+    const out=loadOutbox().filter(x=>x.folio!==d.folio);
+    out.push(d);
+    if(!saveOutbox(out)){alert('❌ Memoria del equipo llena: quite algunas fotos e intente de nuevo.');return false}
+    return true;
+  }catch(e){alert('❌ Memoria del equipo llena: quite algunas fotos e intente de nuevo.');return false}
+}
+// Respaldo local: descarga el HTML del formato en el propio dispositivo
+function descargarRespaldo(d){
+  if(!d||!d.folio||!d.ficha)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([d.ficha],{type:'text/html;charset=utf-8'}));
+  a.download=`Formato-${d.folio}-respaldo.html`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+}
+async function syncOutbox(manual){
+  let out=loadOutbox(); if(!out.length)return;
+  if(!MODO_SERVIDOR){try{await detectarServidor()}catch(e){}}
+  if(!MODO_SERVIDOR){if(manual)alert('📶 Aún sin conexión al servidor.');return}
+  let sent=0;
+  for(const rec of [...out]){
+    try{
+      // Si la cola viene sin ficha (versiones anteriores), generarla para que el servidor sí archive el HTML
+      if(!rec.ficha){ try{ rec.ficha=await fichaHTML(rec); }catch(e){} }
+      const r=await api('api/sincronizar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+      if(!r.ok)continue;
+      const j=await r.json();
+      out=out.filter(x=>x.folio!==rec.folio);saveOutbox(out);sent++;
+      if(j.folio&&j.folio!==rec.folio&&val('folio')===rec.folio){document.getElementById('folio').value=j.folio;EDITANDO=j.folio}
+    }catch(e){break}
+  }
+  updateOutboxBadge();
+  if(sent){renderLista();if(ROL==='admin'||ROL==='maestro'){await refrescarServidor();renderLista()}alert('✅ '+sent+' formato(s) enviado(s) a la PC')}
+}
+function opcionesMaestrosHTML(actual){const a=(actual||'').trim();const arr=MAESTROS.slice();if(a&&!arr.includes(a))arr.unshift(a);let h='<option value="">Sin asignar</option>';for(const n of arr){h+=`<option value="${n.replace(/"/g,'&quot;')}"${n===a?' selected':''}>${n}</option>`}return h}
+function renderLista(){try{const q=(document.getElementById('buscar').value||'').toLowerCase();const a=datosActuales()||[];
+ document.getElementById('statGuardados').textContent=a.length+' guardados';
+ if(typeof poblarFiltroMaestro==='function')poblarFiltroMaestro();
+ const tb=document.getElementById('lista');tb.innerHTML='';
+ // Filtro rápido por maestro (desplegable) + búsqueda por texto
+ const fSel=document.getElementById('filtroMaestro');const fVal=fSel?fSel.value:'';
+ const qLimp=q.replace(/^\s*sin\s+(asignar|maestro)\s*$/i,'__sin_asignar__');
+ const filtrados=a.filter(d=>{
+  const mae=(d.maestro||'').trim();
+  if(fVal==='__sin_asignar__'){if(mae)return false}
+  else if(fVal){if(mae!==fVal)return false}
+  const txt=((d.folio||'')+' '+(d.prop?.nombre||'')+' '+(d.placas||'')+' '+(d.marca||'')+' '+(d.modelo||'')+' '+mae).toLowerCase();
+  if(qLimp==='__sin_asignar__')return !mae;
+  return txt.includes(q);
+ });
+ filtrados.slice().reverse().forEach(d=>{
+  const maestro=(d.maestro||'').trim();
+  const celdaM=(ROL==='admin'||ROL==='maestro')
+    ? `<td><select onchange="asignarMaestroUnico('${d.folio}',this.value)" style="max-width:160px">${opcionesMaestrosHTML(maestro)}</select></td>`
+    : `<td>${maestro||'<span style="opacity:.6">Sin asignar</span>'}</td>`;
+  tb.innerHTML+=`<tr><td><b>${d.folio||''}</b></td><td>${d.fecha_ing||''} ${d.hora_ing||''}</td><td>${d.prop?.nombre||''}</td><td>${d.marca||''} ${d.modelo||''} / ${d.placas||''}</td>${celdaM}<td><button onclick="abrir('${d.folio}')">Abrir</button>${ROL==='admin'?` <button onclick="duplicar('${d.folio}')">Duplicar</button> <button onclick="borrar('${d.folio}')">✕</button>`:''}</td></tr>`})}catch(e){console.warn('renderLista',e)}}
+async function asignarMaestroUnico(folio,nombre){
+  nombre=(nombre||'').trim();
+  if(ROL!=='admin'&&ROL!=='maestro')return;
+  // Reflejar el cambio en pantalla de inmediato
+  const local=(loadAll()||[]).map(r=>{if(r.folio===folio)r.maestro=nombre;return r});saveAll(local);
+  try{
+    if(MODO_SERVIDOR){
+      const r=await api('api/asignar_maestro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({folio:folio,maestro:nombre})});
+      if(!r.ok){alert('No se pudo asignar el maestro ('+r.status+').');return}
+      await refrescarServidor();
+    }
+  }catch(e){alert('Error de conexión. El cambio quedó solo en este equipo.');}
+  renderLista();renderStats();
+}
+function abrir(f){const d=datosActuales().find(x=>x.folio===f);if(d){EDITANDO=f;setData(d);window.scrollTo(0,0)}}
+async function borrar(f){if(ROL!=='admin'){alert('Solo el administrador puede eliminar');return}if(!confirm('Eliminar '+f+'?'))return;if(MODO_SERVIDOR){try{await api('api/eliminar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({folio:f})});await refrescarServidor()}catch(e){}}saveAll(loadAll().filter(x=>x.folio!==f));CACHE_SERVIDOR=CACHE_SERVIDOR.filter(x=>x.folio!==f);renderLista()}
+async function duplicar(f){const d=datosActuales().find(x=>x.folio===f);if(d){const nf=MODO_SERVIDOR?await folioServidor():folioAuto();d.uid='';d.folio=nf;EDITANDO=nf;setData(d);document.getElementById('folio').dataset.uid='';guardar()}}
+function exportar(){const datos=(MODO_SERVIDOR&&CACHE_SERVIDOR.length)?CACHE_SERVIDOR:loadAll();const blob=new Blob([JSON.stringify(datos,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo_recepciones.json';a.click()}
+function importar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const ok=saveAll(j);renderLista();alert(ok?'Importado':'Importado en pantalla, pero no cabe en la memoria de este equipo')}catch{alert('Archivo inválido')}};r.readAsText(f)}
+function X(v){return v?'☑':'☐'}
+function hojaHTML(d){
+ const inspRows=d.insp.map(r=>`<tr><td>${r.el}</td><td style="text-align:center">${r.ok?'☑':'☐'}</td><td>${r.det||''}</td></tr>`).join('');
+ return `
+  <div class="h-head"><div class="h-logo"><img src="logo.png">ESCUELA DE MECÁNICA AUTOMOTRIZ<br>GRUPO HOLANDÉS</div>
+  <div class="h-title"><b>ESCUELA DE MECÁNICA AUTOMOTRIZ DEL GRUPO HOLANDÉS</b><br>APRENDER HACIENDO, UN MEJOR FUTURO<br>FORMATO DE RECEPCIÓN DE VEHÍCULO — PARA PRÁCTICAS ACADÉMICAS</div>
+  <div class="h-side">FOLIO: ${d.folio}<br>FECHA INGRESO: ${d.fecha_ing} <br>HORA INGRESO: ${d.hora_ing}<div class="red">DEL AULA AL TALLER</div></div></div>
+ <div class="row"><div class="sec"><div class="sec-t">1. DATOS DEL PROPIETARIO</div><div class="sec-b">Nombre: <span class="line">${d.prop.nombre}</span><br>Tel: ${d.prop.tel} &nbsp; Correo: ${d.prop.correo}<br>Dirección: ${d.prop.dir}<br>Recibido por: <b>${d.recibido_por||''}</b></div></div>
+ <div class="sec"><div class="sec-t">2. DATOS DEL VEHÍCULO [${d.tipo}]</div><div class="sec-b">Marca: ${d.marca} Modelo: ${d.modelo} Año: ${d.ano} Color: ${d.color}<br>Placas: ${d.placas} VIN: ${d.vin}</div></div></div>
+ <div class="row"><div class="sec"><div class="sec-t">3. CONDICIONES DE INGRESO</div><div class="sec-b">Km: ${d.km_ing} | Combustible: ${d.comb_ing} | Batería: ${d.bat}<br>Llaves: ${d.llaves} (${d.llaves_cant}) | Llega: ${d.llega} ${d.llega_otro}</div></div>
+ <div class="sec"><div class="sec-t">4. MOTIVO DE INGRESO</div><div class="sec-b">${X(d.mot.d)} Diagnóstico ${X(d.mot.m)} Mantenimiento ${X(d.mot.r)} Reparación ${X(d.mot.p)} Didáctica ${X(d.mot.o)} Otro:${d.mot.otro}<br>Falla: ${d.falla}</div></div></div>
+ <div class="sec"><div class="sec-t">5. INSPECCIÓN VISUAL</div><table class="p"><tr><th>ELEMENTO</th><th>OK</th><th>DETALLE</th></tr>${inspRows}</table></div>
+ <div class="row"><div class="sec"><div class="sec-t">7. INVENTARIO</div><div class="sec-b">${X(d.inv.i1)} Llave ${X(d.inv.i2)} Gato ${X(d.inv.i3)} Refacción ${X(d.inv.i4)} Herram. ${X(d.inv.i5)} Manual ${X(d.inv.i6)} Tarjeta ${X(d.inv.i7)} Otros:${d.inv.otro}</div></div>
+ <div class="sec"><div class="sec-t">8. OBSERVACIONES INGRESO</div><div class="sec-b">${d.obs_ing}</div></div>
+ <div class="sec"><div class="sec-t">9. AUTORIZACIÓN</div><div class="sec-b">${X(d.aut.a1)} Escaneo ${X(d.aut.a2)} Desmontaje ${X(d.aut.a3)} Manejo ${X(d.aut.a4)} Elevador ${X(d.aut.a5)} ${d.aut.otro}<br><img src="${d.fProp}" style="height:40px"><br>Firma propietario</div></div></div>
+  <div class="sec"><div class="sec-t">MAESTRO RESPONSABLE</div><div class="sec-b">${d.maestro||'Sin asignar'}</div></div>
+  <div class="sec"><div class="sec-t">6. DAÑOS: ${(d.fotos||[]).reduce((n,f)=>n+(f.marcas||[]).length,0)} marcas en ${(d.fotos||[]).length} fotos</div><div class="sec-b">Notas: ${d.danos_notas}</div></div>
+  <div class="sec"><div class="sec-t">EVIDENCIA FOTOGRÁFICA (${(d.fotos||[]).length} fotos, X = daño marcado)</div><div class="sec-b"><div class="fotos-collage">${(d.fotos||[]).slice(0,12).map(f=>`<figure style="position:relative"><img src="${f.img}">${(f.marcas||[]).map(p=>`<span style="position:absolute;left:${p.x*100}%;top:${p.y*100}%;transform:translate(-50%,-50%);color:red;font-weight:900;font-size:14px;text-shadow:0 0 2px #fff">✕</span>`).join('')}<figcaption>${f.nota||''}${f.marcas?.length?' · '+f.marcas.length+'X':''}</figcaption></figure>`).join('')||'Sin fotos'}</div></div></div>
+ <div class="cierre">CONTROL DE SALIDA / CIERRE DE PRÁCTICA</div>
+ <div class="row"><div class="sec"><div class="sec-t">10. PROCESOS REALIZADOS</div><div class="sec-b">${d.proc}<br><img src="${d.fAlu}" style="height:40px"><br>Firma alumno(s)</div></div>
+ <div class="sec"><div class="sec-t">11. RECOMENDACIONES</div><div class="sec-b">${d.recom}<br><img src="${d.fIns}" style="height:40px"><br>Firma instructor</div></div>
+ <div class="sec"><div class="sec-t">12. CONDICIONES AL SALIR</div><div class="sec-b">Km fin:${d.km_fin} Comb:${d.comb_fin} Daños nuevos:${d.danosN}<br>Obs:${d.obs_sal}<br>Salida:${d.fecha_sal} ${d.hora_sal}<br><img src="${d.fPropSal}" style="height:40px"><br>Firma propietario</div></div></div>
+ <div class="sec"><div class="sec-t">13. AVISO DE PRIVACIDAD Y EXCLUSIÓN DE RESPONSABILIDADES ${d.acepta?'(ACEPTADO)':'(NO ACEPTADO)'}</div><div class="sec-b" style="font-size:8.5px"><b>AVISO DE PRIVACIDAD SIMPLIFICADO.</b> Responsable: Escuela de Mecánica Automotriz del Grupo Holandés. Los datos de este formato se usan solo para registro, control y seguimiento de prácticas académicas, sin transferencias a terceros salvo autoridad competente. Derechos ARCO en las instalaciones de la escuela. La firma implica consentimiento.<br><b>EXCLUSIÓN DE RESPONSABILIDADES.</b> El vehículo ingresa voluntariamente con fines académicos. La escuela <b>no se hace responsable</b> por fallas preexistentes, desgaste didáctico ni objetos no declarados. La responsabilidad del resguardo, manejo y cuidado corresponde a <b>los alumnos que lo reciben y al profesor que los instruye</b>.<br>Recibido por: <b>${d.recibido_por||''}</b></div></div>`;
+}
+async function esperarImagenesHoja(){
+  const imgs=[...document.getElementById('hoja').querySelectorAll('img')];
+  await Promise.all(imgs.map(im=>{
+    if(im.complete&&im.naturalWidth)return Promise.resolve();
+    return new Promise(res=>{im.onload=im.onerror=()=>res();setTimeout(res,4000)});
+  }));
+}
+async function vistaPrevia(){document.getElementById('hoja').innerHTML=hojaHTML(getData());await esperarImagenesHoja();ajustarUnaPagina();window.print()}
+// Ajusta la hoja para que QUEPA EN 1 SOLA PÁGINA A4: mide el alto real y
+// aplica una escala (transform) de forma que quepa exacto en el área útil.
+function ajustarUnaPagina(){
+  const wrap=document.getElementById('hojaWrap'),hoja=document.getElementById('hoja');
+  if(!wrap||!hoja)return;
+  wrap.style.cssText='';hoja.style.cssText='';
+  if(!hoja.innerHTML.trim())return;
+  const toPx=mm=>mm*96/25.4,pageW=toPx(200)-4,pageH=toPx(287)-14;
+  const medir=W=>{wrap.style.cssText='display:block;position:fixed;left:-20000px;top:0;visibility:hidden;overflow:visible;width:'+W+'px';hoja.style.cssText='display:block;transform:none;height:auto;width:'+W+'px';return hoja.getBoundingClientRect().height};
+  let s=1,H=0;
+  for(let i=0;i<6;i++){
+    H=medir(pageW/s);
+    if(H<2)break;
+    const s2=Math.min(1,pageH/H);
+    if(Math.abs(s2-s)<0.004){s=s2;break}
+    s=s2;
+  }
+  if(H<2){wrap.style.cssText='';hoja.style.cssText='';return}
+  const W=pageW/s,H2=medir(W);
+  if(H2<2){wrap.style.cssText='';hoja.style.cssText='';return}
+  s=Math.min(s,pageH/H2);
+  if(s>0.999){wrap.style.cssText='';hoja.style.cssText='';return}
+  if(s<0.45)s=0.45;
+  wrap.style.cssText='overflow:hidden;height:'+Math.ceil(H2*s+1)+'px';
+  hoja.style.cssText='display:block;transform:scale('+s+');transform-origin:top left;width:'+W+'px';
+}
+window.addEventListener('beforeprint',()=>ajustarUnaPagina());
+const FICHA_CSS=`@page{size:A4;margin:5mm}body{font-family:Arial,sans-serif;color:#000;font-size:9.5px;margin:0}#hojaWrap{overflow:hidden}#hoja{font-size:9.5px}.h-head{display:flex;border:2px solid #0d3f57;margin-bottom:4px}.h-logo{width:20%;background:#0d3f57;color:#fff;display:flex;gap:4px;align-items:center;justify-content:center;font-weight:900;text-align:center;font-size:8px;padding:4px}.h-logo img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}.h-title{flex:1;text-align:center;padding:2px}.h-title b{font-size:12px;color:#0d3f57}.h-side{width:24%;background:#0d3f57;color:#fff;padding:4px;font-size:9px}.h-side .red{background:#c11f2b;padding:2px;text-align:center;font-weight:bold;margin-top:2px}.sec{border:1.5px solid #0d3f57;margin-bottom:3px;break-inside:avoid}.sec-t{background:#0d3f57;color:#fff;font-weight:bold;padding:2px 6px;font-size:10px}.sec-b{padding:3px 5px}.sec-b>img{height:40px}.row{display:flex;gap:5px}.row>div{flex:1}.line{border-bottom:1px solid #333;min-height:12px;display:inline-block;min-width:120px}table.p{width:100%;border-collapse:collapse;font-size:8.5px}table.p th{background:#dce8f5;border:1px solid #666;padding:1.5px 3px}table.p td{border:1px solid #666;padding:1.5px 3px}.firmas{display:flex;gap:10px;text-align:center;font-size:9px}.firmas div{flex:1}.firmas img{max-width:100%;height:40px;object-fit:contain}.cierre{background:#c11f2b;color:#fff;font-weight:bold;padding:2px 6px;font-size:10px}.small{font-size:8.5px}.fotos-collage{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;max-height:132px;overflow:hidden}.fotos-collage figure{margin:0;border:1px solid #666;overflow:hidden}.fotos-collage img{width:100%;height:46px !important;object-fit:cover;display:block}.fotos-collage figcaption{font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 2px;background:#eee}`;
+async function logoB64(){try{const r=await fetch('logo.png');const b=await r.blob();return await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>res('logo.png');fr.readAsDataURL(b)})}catch(e){return 'logo.png'}}
+async function fichaHTML(d){
+  const logo=await logoB64();
+  const fn=ajustarUnaPagina.toString();
+  const cuerpo=hojaHTML(d).split('src="logo.png"').join('src="'+logo+'"');
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Formato ${d.folio} - Grupo Holandés</title><style>${FICHA_CSS}</style></head><body><div id="hojaWrap"><div id="hoja">${cuerpo}</div></div><script>window.addEventListener('load',function(){(${fn})()});window.addEventListener('beforeprint',function(){(${fn})()});<\/script></body></html>`;
+}
+async function descargarFicha(){
+  const d=getData();
+  if(!d.folio){alert('Aún no hay folio asignado');return}
+  const html=await fichaHTML(d);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  a.download=`Formato-${d.folio}.html`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+// Login: cuentas del PORTAL (mismo usuario/contraseña de /alumnos y /admin).
+// El servidor mapea el rol del portal al rol de Recepción:
+//   admin, directivo → admin · profesor, encargado → maestro · alumno, asesor → staff
+function rolRecepcion(r){
+  if(r==='admin'||r==='directivo')return 'admin';
+  if(r==='profesor'||r==='encargado')return 'maestro';
+  if(r==='alumno'||r==='asesor')return 'staff';
+  return null;
+}
+async function entrar(){
+  const u=(document.getElementById('lgUser').value||'').trim();
+  const pw=document.getElementById('lgPass').value||'';
+  const e=document.getElementById('lgErr');
+  if(!u||!pw){e.textContent='Escribe tu usuario y tu contraseña.';return}
+  e.textContent='Entrando...';
+  let r,j;
+  try{
+    r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:u,password:pw})});
+    j=await r.json().catch(()=>({}));
+  }catch(err){ e.textContent='Sin conexión con el servidor. Intente de nuevo.'; return }
+  if(!r.ok){
+    e.textContent=(j.error==='Correo o contraseña incorrectos')?'Usuario o contraseña incorrectos.':('No se pudo entrar ('+r.status+'). Intente de nuevo.');
+    return;
+  }
+  const rolPortal=(j.user&&j.user.rol)||'';
+  const rol=rolRecepcion(rolPortal);
+  if(!rol){ e.textContent='Tu cuenta no tiene acceso a Recepción. Pide el alta a administración.'; return }
+  sessionStorage.setItem('GH_TOKEN',j.token);
+  sessionStorage.setItem('GH_ROL',rol);
+  sessionStorage.setItem('GH_PLANTEL',(j.user&&j.user.plantel)||'');
+  sessionStorage.setItem('GH_NOMBRE',(j.user&&j.user.nombre)||'');
+  ROL=rol;aplicarRol();
+  document.getElementById('loginGate').style.display='none';
+  await arranquePostLogin();
+}
+function aplicarRol(){
+  document.body.classList.toggle('rol-staff',ROL==='staff');
+  document.body.classList.toggle('rol-maestro',ROL==='maestro');
+  document.getElementById('btnSalir').hidden=false;
+  document.getElementById('modo').textContent=ROL==='admin'?'● ADMIN — revisa todo':(ROL==='maestro'?'● MAESTRO — revisa y edita':'● CAPTURA — solo nuevos');
+  document.getElementById('modo').style.background=ROL==='admin'?'#2e7d32':(ROL==='maestro'?'#6a1b9a':'#14749e');
+  renderLista();
+}
+async function arranquePostLogin(){
+  if(ROL==='admin'||ROL==='maestro'){await refrescarServidor();renderLista()}
+  try{await cargarMaestros();poblarSelectMaestros();renderStats();renderLista();}catch(e){console.warn('Carga maestros',e)}
+  try{await cargarAviso()}catch(e){}
+  try{actualizarBotonAvisos();refrescarPush();await suscripcionSilenciosa()}catch(e){}
+  const nf=MODO_SERVIDOR?await folioServidor():folioAuto();
+  document.getElementById('folio').value=nf;EDITANDO=nf;
+  abrirDesdeNotificacion();
+}
+// Al tocar una notificación de validación (?abrir=FOLIO) se abre ese formato
+function abrirDesdeNotificacion(){
+  let folio='';
+  try{ folio=new URLSearchParams(location.search).get('abrir')||'' }catch(e){}
+  if(!folio)return;
+  try{ history.replaceState(null,'',location.pathname) }catch(e){}
+  const buscar=()=>(datosActuales()||[]).find(x=>x.folio===folio);
+  if(buscar()){ abrir(folio); setTimeout(()=>{const c=document.getElementById('listaWrap');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},300); return }
+  // Aún no está en pantalla: refrescar desde el servidor y reintentar
+  refrescarServidor().then(()=>{
+    const d=buscar();
+    if(d){ abrir(folio); setTimeout(()=>{const c=document.getElementById('listaWrap');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},300); return }
+    if(ROL==='admin'||ROL==='maestro'){
+      alert('El formato '+folio+' no se encontró. Revisa la lista de folios (puede tardar un momento en sincronizar).');
+    }else{
+      alert('Para ver el formato '+folio+' entra con la cuenta de tu maestro o de administración.');
+    }
+  }).catch(()=>alert('No se pudo cargar '+folio+'. Revisa la conexión.'));
+}
+function salir(){['GH_TOKEN','GH_ROL','GH_PLANTEL','GH_NOMBRE'].forEach(k=>sessionStorage.removeItem(k));location.reload()}
+// Instalación directa (PWA): un toque y queda el icono en el celular
+let PWA_EVT=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA_EVT=e;const b=document.getElementById('btnInstalar');if(b)b.hidden=false});
+async function instalarApp(){
+  if(PWA_EVT){PWA_EVT.prompt();await PWA_EVT.userChoice;PWA_EVT=null;document.getElementById('btnInstalar').hidden=true;return}
+  alert('Para instalarla:\nAndroid: ⋮ > Agregar a pantalla de inicio / Instalar app.\niPhone: Compartir > Agregar a pantalla de inicio.');
+}
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('btnInstalar');if(b)b.hidden=true});
+function normalizarMaestros(a){return [...new Set((a||[]).map(x=>String(x||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"))}
+function persistirMaestros(){try{localStorage.setItem("gh_maestros_v1",JSON.stringify(MAESTROS))}catch(e){}}
+function toggleMaestroOtro(){const s=document.getElementById("v_maestro"),d=document.getElementById("maestroOtro");if(!s||!d)return;d.hidden=s.value!=="__otro__";if(!d.hidden){try{document.getElementById("v_maestro_otro").focus()}catch(e){}}}
+function maestroSeleccionado(){const s=document.getElementById("v_maestro");if(!s)return"";if(s.value==="__otro__")return(document.getElementById("v_maestro_otro").value||"").trim();return(s.value||"").trim()}
+function poblarSelectMaestros(){const s=document.getElementById("v_maestro");if(!s)return;const a=maestroSeleccionado();s.innerHTML="<option value=\"\">— Selecciona maestro —</option>"+MAESTROS.map(n=>"<option value=\""+n.replace(/"/g,"&quot;")+"\">"+n+"</option>").join("")+"<option value=\"__otro__\">Otro / nuevo (escribir)</option>";s.onchange=toggleMaestroOtro;if(a&&MAESTROS.includes(a))s.value=a;else if(a){s.value="__otro__";const o=document.getElementById("v_maestro_otro");if(o)o.value=a}toggleMaestroOtro()}
+async function cargarMaestros(){try{if(MODO_SERVIDOR){const r=await api("api/maestros");if(r.ok){const j=await r.json();MAESTROS=normalizarMaestros(j.maestros||[]);persistirMaestros();poblarSelectMaestros();return}}}catch(e){}try{MAESTROS=normalizarMaestros(JSON.parse(localStorage.getItem("gh_maestros_v1")||"[]"))}catch(e){MAESTROS=[]}const recs=datosActuales();if(!MAESTROS.length)MAESTROS=normalizarMaestros((recs||[]).map(r=>r&&r.maestro).filter(Boolean));persistirMaestros();poblarSelectMaestros()}
+async function guardarMaestrosServidor(){if(!MODO_SERVIDOR)return;try{const r=await api("api/maestros",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({maestros:MAESTROS})});if(r.ok){const j=await r.json();if(Array.isArray(j.maestros)){MAESTROS=normalizarMaestros(j.maestros);persistirMaestros();poblarSelectMaestros()}}}catch(e){console.warn("No se pudo guardar listado en servidor",e)}}
+async function agregarMaestro(){const inp=document.getElementById("teacherNew");if(!inp)return;const n=inp.value.trim();if(!n)return;if(!MAESTROS.includes(n)){MAESTROS=normalizarMaestros(MAESTROS.concat([n]));persistirMaestros();await guardarMaestrosServidor();poblarSelectMaestros();renderTeacherAdmin()}inp.value=""}
+async function quitarMaestro(n){if(!confirm("¿Quitar "+n+" del listado?"))return;MAESTROS=MAESTROS.filter(x=>x!==n);persistirMaestros();await guardarMaestrosServidor();poblarSelectMaestros();renderTeacherAdmin()}
+function renderTeacherAdmin(){const ul=document.getElementById("teacherListAdmin");if(!ul)return;if(!MAESTROS.length){ul.innerHTML="<li class=\"small\">Aún no hay maestros registrados.</li>";return}ul.innerHTML=MAESTROS.map(n=>"<li>"+n+" <button class=\"btn btn-r\" style=\"padding:2px 6px;font-size:11px;margin-left:6px\" onclick=\"quitarMaestro('"+n.replace(/'/g,"\\'")+"')\">Quitar</button></li>").join("")}
+function contarPracticas(){const recs=datosActuales()||[];const map=new Map();let total=0;recs.forEach(r=>{total++;const m=String(r.maestro||"").trim()||"Sin asignar";map.set(m,(map.get(m)||0)+1)});return{total,rows:[...map.entries()].sort((a,b)=>b[1]-a[1])}}
+const EST_COLORES=["#0d3f57","#14749e","#2aa3cf","#c11f2b","#2e7d32","#ef6c00","#6a1b9a","#00838f"];
+function colorEst(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return EST_COLORES[h%EST_COLORES.length]}
+let STATS_BARRAS=[];let STATS_RAF=null;
+function renderStats(){const canvas=document.getElementById("statsChart");if(!canvas)return;canvas.width=canvas.clientWidth||900;if(canvas.width<100)canvas.width=900;const oc=contarPracticas();const t=document.getElementById("statsTotal");if(t)t.textContent=oc.total;const legend=document.getElementById("statsLegend");if(legend)legend.innerHTML=oc.rows.map(r=>r[0]+": "+r[1]).join(" &nbsp; | &nbsp; ");const table=document.getElementById("statsTableWrap");if(table)table.innerHTML="<table class=\"hist-table\"><thead><tr><th>Maestro</th><th>Prácticas</th></tr></thead><tbody>"+(oc.rows.map(r=>"<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td></tr>").join("")||"<tr><td colspan=2>Sin capturas todavía</td></tr>")+"</tbody></table>";const max=oc.rows.reduce((a,b)=>Math.max(a,b[1]),1)||1;const barH=30,gap=16;const existing=new Map(STATS_BARRAS.map(b=>[b.key,b]));const next=[];oc.rows.forEach((r,i)=>{const prev=existing.get(r[0]);const targetW=(r[1]/max)*(canvas.width-180);const targetTop=42+i*(barH+gap);if(prev){prev.target=r[1];prev.targetW=targetW;prev.targetTop=targetTop;next.push(prev)}else next.push({key:r[0],label:r[0],target:r[1],width:0,targetW:targetW,top:targetTop,targetTop:targetTop,color:colorEst(r[0])})});STATS_BARRAS=next;renderTeacherAdmin();if(!STATS_RAF)STATS_RAF=requestAnimationFrame(bucleStats)}
+function bucleStats(){const c=document.getElementById("statsChart");if(!c){STATS_RAF=requestAnimationFrame(bucleStats);return}const ctx=c.getContext("2d");const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);ctx.fillStyle="#f7fafc";ctx.fillRect(0,0,W,H);ctx.fillStyle="#0d3f57";ctx.font="bold 16px Arial";ctx.fillText("Prácticas por maestro",12,28);STATS_BARRAS.forEach(b=>{b.width+=(b.targetW-b.width)*0.12;if(b.targetTop>b.top)b.top+=(b.targetTop-b.top)*0.12;if(b.top+14>H)return;ctx.fillStyle=b.color||"#14749e";ctx.fillRect(160,b.top,b.width,14);ctx.fillStyle="#1a1a1a";ctx.font="bold 12px Arial";ctx.textAlign="right";ctx.fillText(b.key,154,b.top+12);ctx.fillStyle=b.targetW>25?"#fff":"#1a1a1a";ctx.textAlign="left";ctx.font="12px Arial";ctx.fillText(String(b.target),160+b.width+6,b.top+12)});ctx.textAlign="left";STATS_RAF=requestAnimationFrame(bucleStats)}
+function ajaxStatsRefresh(){if((ROL==="admin"||ROL==="maestro")&&document.getElementById("statsCard"))renderStats()}
+
+</script>
+
+<script>
+// init
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let TENIA_SW=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!TENIA_SW){TENIA_SW=true;return}
+    avisoNuevaVersion();
+  });
+}
+function avisoNuevaVersion(){
+  if(document.getElementById('btnActualizar'))return;
+  const b=document.createElement('button');
+  b.id='btnActualizar';b.type='button';
+  b.textContent='Nueva version: tocar para recargar';
+  b.style.cssText='position:fixed;top:56px;right:10px;z-index:99;background:#c11f2b;color:#fff;border:0;border-radius:20px;padding:9px 15px;font-weight:bold;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.45);cursor:pointer';
+  b.onclick=()=>location.reload();
+  document.body.appendChild(b);
+}
+document.getElementById('cvMarca').addEventListener('mousedown',puntoMarca);
+document.getElementById('cvMarca').addEventListener('touchstart',e=>{e.preventDefault();puntoMarca(e)},{passive:false});
+document.getElementById('modalMarca').addEventListener('click',e=>{if(e.target.id==='modalMarca')cerrarMarcador()});
+if(!val('fecha_ing'))document.getElementById('fecha_ing').value=new Date().toISOString().slice(0,10);
+(async()=>{
+  renderLista();
+  await detectarServidor();
+  try{await cargarMaestros();poblarSelectMaestros();renderStats();renderLista();document.getElementById('teacherNew')?.addEventListener('keydown',e=>{if(e.key==='Enter')agregarMaestro()});}catch(e){console.warn(e)}
+  try{await cargarAviso()}catch(e){}
+  try{actualizarBotonAvisos();suscripcionSilenciosa()}catch(e){}
+  try{actualizarAvance()}catch(e){}
+  if(!MODO_SERVIDOR){
+    document.getElementById('loginGate').style.display='flex';
+    if(!val('folio')){document.getElementById('folio').value=folioAuto()}
+    return;
+  }
+  // ¿Ya había sesión en esta pestaña? Se verifica contra el servidor: si el
+  // token venció (o es de otro sitio), se borra y se muestra el login.
+  const t=sessionStorage.getItem('GH_TOKEN');
+  let rolGuardado=sessionStorage.getItem('GH_ROL');
+  if(t){
+    try{
+      const rr=await api('api/rol');
+      if(rr.ok){
+        const j=await rr.json();
+        ROL=rolGuardado||j.rol||null;
+        if(ROL){aplicarRol();document.getElementById('loginGate').style.display='none';await arranquePostLogin();if(!val('folio'))document.getElementById('folio').value=folioAuto();return}
+      }
+    }catch(e){}
+    sessionStorage.removeItem('GH_TOKEN');sessionStorage.removeItem('GH_ROL');ROL=null;
+  }
+  document.getElementById('loginGate').style.display='flex';
+  if(!val('folio'))document.getElementById('folio').value=folioAuto();
+})();
+setInterval(refrescarServidor,15000);
+setInterval(()=>{syncOutbox()},45000);
+window.addEventListener('online',()=>syncOutbox());
+updateOutboxBadge();
+// Si hay pendientes de otra sesión sin conexión, reintentar pronto al abrir
+
+async function cargarAviso(){
+  try{const r=await api("api/aviso");if(r.ok){const j=await r.json();mostrarAviso(j.mensaje,j.actualizado)}}catch(e){console.warn(e)}
+}
+function mostrarAviso(mensaje,actualizado){
+  const card=document.getElementById("avisoCard"),t=document.getElementById("avisoText"),u=document.getElementById("avisoActualizado");
+  const m=document.getElementById("avisoModal"),m2=document.getElementById("avisoText2"),u2=document.getElementById("avisoActualizado2");
+  if(!card||!t)return;
+  if(String(mensaje||"").trim()){card.hidden=false;t.innerHTML=String(mensaje).replace(/\n/g,"<br>");if(u)u.textContent=actualizado?"Publicado: "+actualizado:"";
+    if(m&&m2){m.style.display="flex";m2.innerHTML=String(mensaje).replace(/\n/g,"<br>");if(u2)u2.textContent=actualizado?"Publicado: "+actualizado:""}
+  }else {card.hidden=true;if(m)m.style.display="none"}
+}
+function cerrarAviso(){const m=document.getElementById("avisoModal");if(m)m.style.display="none"}
+async function publicarAviso(){
+  if(ROL!=="admin"){alert("Solo administrador.");return}
+  const ta=document.getElementById("avisoEditor");if(!ta)return;
+  try{
+    const r=await api("api/aviso",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensaje:ta.value})});
+    if(r.ok){const j=await r.json();if(j.aviso)mostrarAviso(j.aviso.mensaje,j.aviso.actualizado);alert("Aviso publicado para todos.")}
+    else alert("No se pudo publicar ("+r.status+").");
+  }catch(e){alert("Error de conexion.")}
+}
+// ---------------- NOTIFICACIONES PUSH A CELULARES ----------------
+function b64urlAUint8Array(base64String){
+  const pad="=".repeat((4-base64String.length%4)%4);
+  const b=(base64String+pad).replace(/-/g,"+").replace(/_/g,"/");
+  const raw=atob(b);const arr=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);
+  return arr;
+}
+function pushSoportado(){return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window}
+function infoDispositivo(){
+  const ua=navigator.userAgent;
+  let disp="Otro";
+  if(/Android/i.test(ua))disp="Android";
+  else if(/iPhone|iPad|iPod/i.test(ua))disp="iPhone/iPad";
+  else if(/Windows/i.test(ua))disp="Windows PC";
+  else if(/Mac/i.test(ua))disp="Mac";
+  else if(/Linux/i.test(ua))disp="Linux";
+  let nav="";
+  if(/Edg\//.test(ua))nav="Edge";
+  else if(/OPR\/|Opera/i.test(ua))nav="Opera";
+  else if(/Chrome\//.test(ua))nav="Chrome";
+  else if(/Firefox\//.test(ua))nav="Firefox";
+  else if(/Safari\//.test(ua))nav="Safari";
+  return {dispositivo:disp+(nav?" · "+nav:""), navegador:nav||"navegador"};
+}
+function actualizarBotonAvisos(){
+  const b=document.getElementById("btnAvisos");if(!b)return;
+  if(!pushSoportado()){b.style.display="none";return}
+  if(Notification.permission==="granted"){b.textContent="🔔 Avisos activados";b.style.opacity=".75";b.title="Toca para desactivar"}
+}
+async function activarNotificaciones(){
+  if(!pushSoportado()){alert("Tu navegador no soporta notificaciones push.\niPhone: usa Safari y toca Compartir > Agregar a pantalla de inicio (iOS 16.4 o posterior).");return}
+  if(Notification.permission==="granted"){
+    // Ya autorizado: volver a tocar apaga los avisos
+    if(confirm("Los avisos están activados.\n\n¿Quieres DESACTIVARLOS en este celular?"))await desactivarNotificaciones();
+    return;
+  }
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){alert("Permiso denegado.\nActívalo en la configuración del navegador para recibir los avisos.");actualizarBotonAvisos();return}
+    const rc=await api("api/push/clave");const clave=await rc.json();
+    if(!clave.clave){alert("El servidor no tiene lista la clave de notificaciones.");return}
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64urlAUint8Array(clave.clave)});
+    const r=await api("api/push/suscribir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:sub.toJSON(),rol:ROL,...infoDispositivo()})});
+    if(!r.ok){alert("No se pudo guardar la suscripción ("+r.status+").");return}
+    actualizarBotonAvisos();refrescarPush();
+    alert("¡Listo! Ya recibirás los avisos de administración en este celular, aunque la app esté cerrada.");
+  }catch(e){console.warn("push",e);alert("Error al activar notificaciones: "+e.message)}
+}
+async function desactivarNotificaciones(){
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription();
+    if(sub){await api("api/push/desuscribir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:sub.toJSON()})});await sub.unsubscribe()}
+    const b=document.getElementById("btnAvisos");if(b){b.textContent="🔔 Avisos al celular";b.style.opacity="1"}
+    refrescarPush();
+  }catch(e){console.warn(e)}
+}
+async function suscripcionSilenciosa(){
+  // Si ya dio permiso antes, re-suscribe sin molestar (app reinstalada / nueva sesión)
+  if(!pushSoportado()||Notification.permission!=="granted")return;
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub){const rc=await api("api/push/clave");const clave=await rc.json();if(!clave.clave)return;
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64urlAUint8Array(clave.clave)})}
+    await api("api/push/suscribir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:sub.toJSON(),rol:ROL,...infoDispositivo()})});
+  }catch(e){console.warn("suscripcionSilenciosa",e)}
+}
+/* Fase 1: sin push real. El envío de avisos a celulares (y el bloque de
+   enlace de alta / dispositivos) se apagó: las cuentas se dan de alta desde
+   /admin/usuarios del portal. */
+function refrescarPush(){/* fase 3 */}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+if(loadOutbox().length){ setTimeout(()=>{syncOutbox()},6000); }
+let _FILTRO_FIRMA='';
+function poblarFiltroMaestro(){
+  const f=document.getElementById("filtroMaestro");if(!f)return;
+  const activo=f.value;
+  const items=["__sin_asignar__",...MAESTROS];
+  const firma=items.join("|");
+  if(firma===_FILTRO_FIRMA && f.options.length) return;
+  _FILTRO_FIRMA=firma;
+  f.innerHTML='<option value="">Todos los maestros</option>'+
+    '<option value="__sin_asignar__">⚠ Solo sin asignar</option>'+
+    MAESTROS.map(n=>'<option value="'+n.replace(/"/g,"&quot;")+'">'+n+'</option>').join("");
+  if(activo && items.includes(activo))f.value=activo;
+}
+function poblarSelectAsignarMaestro(){
+  const ren=document.getElementById("renameOld"); const target=document.getElementById("assignTarget");
+  if(ren)ren.innerHTML=MAESTROS.map(n=>"<option value=\""+n.replace(/"/g,"&quot;")+"\">"+n+"</option>").join("");
+  if(target)target.innerHTML=MAESTROS.map(n=>"<option value=\""+n.replace(/"/g,"&quot;")+"\">"+n+"</option>").join("");
+}
+async function renombrarMaestro(){
+  if(!MODO_SERVIDOR||ROL!=="admin"){alert("Se requiere conexion y rol admin.");return}
+  const old=(document.getElementById("renameOld").value||"").trim();
+  const nw=(document.getElementById("renameNew").value||"").trim();
+  if(!old||!nw||old===nw){alert("Selecciona maestro y nuevo nombre distinto.");return}
+  if(!confirm("Renombrar "+old+" a "+nw+" en las practicas existentes?"))return;
+  try{
+    const r=await api("api/maestro_renombrar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({antiguo:old,nuevo:nw})});
+    if(!r.ok){alert("No se pudo renombrar ("+r.status+").");return}
+    const j=await r.json();
+    MAESTROS=normalizarMaestros(j.maestros||MAESTROS.map(x=>x===old?nw:x));
+    persistirMaestros();poblarSelectMaestros();poblarSelectAsignarMaestro();renderTeacherAdmin();
+    const rr=await api("api/lista");if(rr.ok){CACHE_SERVIDOR=await rr.json();persistirServidor(CACHE_SERVIDOR)}
+    renderLista();renderStats();
+    alert("Renombrado: "+j.actualizados+" practica(s) actualizada(s).");
+    const inp=document.getElementById("renameNew");if(inp)inp.value="";
+  }catch(e){alert("Error de conexion.");}
+}
+function renderPanelAsignacion(){
+  const wrap=document.getElementById("assignPanelWrap");if(!wrap)return;
+  const filtro=document.getElementById("assignFilter")?.value||"sin";
+  let recs=datosActuales()||[];
+  if(filtro==="sin")recs=recs.filter(r=>!String(r.maestro||"").trim());
+  recs=recs.slice().sort((a,b)=>String(a.folio||"").localeCompare(String(b.folio||"")));
+  if(!recs.length){wrap.innerHTML="<p class=\"small\">No hay practicas que mostrar con ese filtro.</p>";return}
+  wrap.innerHTML="<div style=\"max-height:260px;overflow:auto\"><table class=\"hist-table\"><thead><tr><th><input type=\"checkbox\" id=\"assignAll\" onchange=\"toggleAsignarTodos(this.checked)\"></th><th>Folio</th><th>Propietario</th><th>Maestro actual</th><th>Nuevo maestro</th></tr></thead><tbody>"+
+    recs.map(r=>"<tr data-folio=\""+(r.folio||"")+"\"><td><input type=\"checkbox\" class=\"assignChk\" value=\""+(r.folio||"")+"\"></td><td><b>"+(r.folio||"")+"</b></td><td>"+(r.prop?.nombre||"")+"</td><td>"+(r.maestro||"Sin asignar")+"</td><td><select class=\"assignSel\">"+MAESTROS.map(n=>"<option value=\""+n.replace(/"/g,"&quot;")+"\">"+n+"</option>").join("")+"</select></td></tr>").join("")+
+    "</tbody></table></div>";
+  const ms=document.getElementById("assignTarget");
+  document.querySelectorAll(".assignSel").forEach(sel=>{if(ms&&MAESTROS.includes(ms.value))sel.value=ms.value});
+}
+function toggleAsignarTodos(checked){document.querySelectorAll(".assignChk").forEach(c=>c.checked=checked)}
+async function asignarMaestros(){
+  if(!MODO_SERVIDOR||ROL!=="admin"){alert("Se requiere conexion y rol admin.");return}
+  const nm=(document.getElementById("assignTarget").value||"").trim();
+  if(!nm){alert("Selecciona maestro destino en la lista.");return}
+  const folios=[...document.querySelectorAll(".assignChk:checked")].map(c=>c.value);
+  if(!folios.length){alert("Marca al menos una practica.");return}
+  if(!confirm("Asignar "+folios.length+" practica(s) a "+nm+"?"))return;
+  try{
+    const r=await api("api/asignar_maestro",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folios:folios,maestro:nm})});
+    if(!r.ok){alert("No se pudo asignar ("+r.status+").");return}
+    const j=await r.json();
+    const rr=await api("api/lista");if(rr.ok){CACHE_SERVIDOR=await rr.json();persistirServidor(CACHE_SERVIDOR)}
+    renderLista();renderStats();
+    renderPanelAsignacion();
+    alert("Asignadas: "+j.actualizados+" practica(s).");
+  }catch(e){alert("Error de conexion.");}
+}
+
+</script>
+</body>
+</html>

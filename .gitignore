@@ -2,6 +2,11 @@ node_modules/
 data/*.json
 !data/.gitkeep
 
+# recepción de vehículo: datos personales (placas, VIN, firmas, fotos).
+# El repo es PÚBLICO: nunca subir. A producción llegan con
+# `scripts/importar-recepcion.mjs` (endpoint `recepcion/api/importar`).
+data/recepcion/
+
 # reportes temporales de scripts
 out/
 __pycache__/

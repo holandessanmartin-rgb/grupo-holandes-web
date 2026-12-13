@@ -28,8 +28,15 @@ const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : pat
 // (GH_ADMIN_KEY); con el valor por defecto se bloquea /api/admin/*.
 const ADMIN_KEY = process.env.GH_ADMIN_KEY || 'CAMBIAR-ESTA-CLAVE';
 const ADMIN_LOCKED = process.env.NODE_ENV === 'production' && ADMIN_KEY === 'CAMBIAR-ESTA-CLAVE';
+/* ¿La petición trae la llave maestra válida? (sin responder nada: lo usa
+   `requireAdmin` para el 401 y el módulo de Recepción para su `importar`,
+   que además acepta la sesión admin del portal). */
+function esLlaveAdmin(req) {
+  const k = String(req.headers['x-admin-key'] || '');
+  return !ADMIN_LOCKED && !!k && k === ADMIN_KEY;
+}
 function requireAdmin(req, res) {
-  if (ADMIN_LOCKED || req.headers['x-admin-key'] !== ADMIN_KEY) {
+  if (!esLlaveAdmin(req)) {
     sendJSON(res, 401, { error: ADMIN_LOCKED ? 'Servidor sin clave de administración configurada' : 'No autorizado' });
     return false;
   }
@@ -143,6 +150,13 @@ function seedIfEmpty() {
 function getAuthUser(req) {
   const h = req.headers['authorization'] || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : null;
+  if (!token) return null;
+  return usuarioDeToken(token);
+}
+/* Resuelve un token de sesión del portal (el que devuelve /api/auth/login)
+   a su usuario. Compartido por el Bearer del panel y por el `X-Token`/`?token=`
+   que manda la app de Recepción (`/recepcion/api/*`). */
+function usuarioDeToken(token) {
   if (!token) return null;
   const sessions = loadJSON('sessions.json', {});
   const sess = sessions[token];
@@ -771,11 +785,32 @@ async function handleAPI(req, res) {
         fotos++;
       }
     } catch (e) { /* aún no hay carpeta de fotos */ }
+    /* Recepción de vehículo: los .json de `data/recepcion/` (incluye los
+       registros con sus fotos en base64) y los formatos archivados. Van por
+       `ruta` como las fotos: se vuelcan desde disco, sin cargarlos enteros
+       en memoria. */
+    let recepcionJson = 0, recepcionFormatos = 0;
+    try {
+      const rd = path.join(DATA_DIR, 'recepcion');
+      for (const e of fs.readdirSync(rd, { withFileTypes: true })) {
+        if (!e.isFile() || path.extname(e.name) !== '.json') continue;
+        const ruta = path.join(rd, e.name);
+        archivos.push({ nombre: 'data/recepcion/' + e.name, ruta, mtime: fs.statSync(ruta).mtime });
+        recepcionJson++;
+      }
+      const fm = path.join(rd, 'formatos');
+      for (const e of fs.readdirSync(fm, { withFileTypes: true })) {
+        if (!e.isFile() || path.extname(e.name) !== '.html') continue;
+        const ruta = path.join(fm, e.name);
+        archivos.push({ nombre: 'data/recepcion/formatos/' + e.name, ruta, mtime: fs.statSync(ruta).mtime });
+        recepcionFormatos++;
+      }
+    } catch (e) { /* aún no hay carpeta de recepción */ }
     if (!archivos.length) return sendJSON(res, 404, { error: 'No hay archivos que respaldar' });
     /* Resumen legible en el manifiesto: sirve para saber si un respaldo es válido
        antes de restaurarlo (un ZIP vacío o corrupto se detecta de un vistazo). */
     const conteo = {};
-    for (const n of ['leads.json', 'users.json', 'citas.json', 'posts.json', 'banco.json']) {
+    for (const n of ['leads.json', 'users.json', 'citas.json', 'posts.json', 'banco.json', 'recepcion/recepciones.json']) {
       try {
         const v = JSON.parse(fs.readFileSync(path.join(DATA_DIR, n), 'utf8'));
         conteo[n] = Array.isArray(v) ? v.length : Object.keys(v).length;
@@ -783,7 +818,7 @@ async function handleAPI(req, res) {
     }
     archivos.push({
       nombre: 'respaldo-manifest.json',
-      datos: Buffer.from(JSON.stringify({ generadoEn: ahoraMX(), archivos: archivos.map(a => a.nombre), conteo, fotos }, null, 2), 'utf8'),
+      datos: Buffer.from(JSON.stringify({ generadoEn: ahoraMX(), archivos: archivos.map(a => a.nombre), conteo, fotos, recepcion: { json: recepcionJson, formatos: recepcionFormatos } }, null, 2), 'utf8'),
       mtime: new Date()
     });
     /* El tamaño se conoce antes de volcar nada → el navegador muestra la barra
@@ -1486,7 +1521,7 @@ async function handleAPI(req, res) {
 }
 
 /* ---------- páginas / URLs amigables ---------- */
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml; charset=utf-8', '.ico': 'image/x-icon', '.xml': 'text/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml; charset=utf-8', '.ico': 'image/x-icon', '.xml': 'text/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 
 /* Directorios que el navegador puede leer y archivos sueltos de la raíz.
    ⚠️ Sin esta lista, `resolvePage` devolvía tal cual CUALQUIER archivo con
@@ -1496,7 +1531,7 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
    el resto solo desde estas carpetas. Lo que no entre responde 404 y no 403:
    contestar 403 confirmaría que el archivo existe. */
 const CARPETAS_PUBLICAS = ['/js/', '/css/', '/img/', '/admin/', '/alumnos/',
-  '/especialidades/', '/planteles/', '/blog/', '/campanas/', '/data/'];
+  '/especialidades/', '/planteles/', '/blog/', '/campanas/', '/data/', '/recepcion/'];
 const ARCHIVOS_RAIZ = ['/robots.txt', '/sitemap.xml', '/favicon.ico', '/llms.txt', '/BingSiteAuth.xml'];
 /* Plantillas que el servidor rellena a mano y que NO son páginas por sí solas.
    ⚠️ `foro.html` no está en la lista: `/foro` las intercepta antes y la rama
@@ -1731,7 +1766,26 @@ function sitemapConHilos() {
   return base.replace('</urlset>', entradas.join('\n') + '\n</urlset>');
 }
 
+/* ---------- recepción de vehículo (`/recepcion/api/*`) ----------
+   Port de `recepcion-taller/servidor.py`: mismas rutas relativas que llama
+   la app (que vive en `/recepcion/`). Los datos quedan en
+   `data/recepcion/` — fuera de git: el repo es público y aquí hay placas,
+   VIN, firmas y fotos. La migración a producción se hace con
+   `scripts/importar-recepcion.mjs` (endpoint `importar`). */
+const recepcion = require('./recepcion')({
+  dataDir: DATA_DIR,
+  authPorToken: usuarioDeToken,
+  parseBody,
+  esLlaveAdmin,
+  ahoraMX
+});
+
 const server = http.createServer((req, res) => {
+  /* Recepción: va ANTES de `/api/` (prefijo distinto) y de todo lo estático. */
+  if (req.url.startsWith('/recepcion/api/')) {
+    recepcion.manejar(req, res).catch(() => { try { sendJSON(res, 500, { error: 'Error interno' }); } catch (e) { /* noop */ } });
+    return;
+  }
   if (req.url.startsWith('/api/')) {
     handleAPI(req, res).catch(() => { try { sendJSON(res, 500, { error: 'Error interno' }); } catch (e) { /* noop */ } });
     return;
@@ -1795,6 +1849,16 @@ const server = http.createServer((req, res) => {
       try { html = paginaHilo(decodeURIComponent(partes[1])); } catch (e) { console.error('/foro/<slug>: ' + (e && e.stack || e)); html = null; }
     }
     if (html) return respondHTML(res, html);
+  }
+
+  /* `/recepcion` sin barra final: la app usa rutas RELATIVAS (`api/lista`,
+     `logo.png`…), que desde `/recepcion` resolverían a `/api/lista` — la API
+     del portal — y al sitio raíz. Con la barra final resuelven bajo
+     `/recepcion/`. Mismo motivo por `/recepcion/index` (el 301 de `.html`). */
+  if (relLimpia === 'recepcion' || relLimpia === 'recepcion/index') {
+    res.writeHead(301, { Location: '/recepcion/', 'Cache-Control': 'no-cache' });
+    res.end();
+    return;
   }
 
   /* Sitemap con los hilos del foro (ver `sitemapConHilos`). Va ANTES de
